@@ -36,3 +36,5 @@ caveats section before quoting any of it.
 `harness/` holds the code used to produce the test262, performance and feature runs: the runner scripts (`harness/run/`), the compiler-wrapper shims (`harness/bin/`), the quench source patches (`harness/patches/`, marked PATCH(jsbench)), the benchmark programs (`harness/bench/`, rewritten for this run) and the test262 sampler (`harness/sample.py`). Results data lands in this repo at milestones. Run in progress: see report for coverage.
 
 Note: much of this repo was produced with AI assistance and may contain mistakes. Treat numbers as a snapshot and check the harness before relying on them.
+
+`harness/run/reaper.sh`: background loop that kills hung per-test compiler children (zig clang/cc/ld older than 10 minutes). Added after three hung porffor-spawned zig clang processes held workers for 2-4 hours.
