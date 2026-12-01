@@ -1097,24 +1097,6 @@
    "correct": true
   }
  },
- "perf|js2wasm|strings": {
-  "build": {
-   "rc": 0,
-   "wall": 2.25,
-   "size": 2761,
-   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
-  },
-  "run": {
-   "wall": 1.327,
-   "rss": 176.5,
-   "rc": 1,
-   "timeout": false,
-   "out": "",
-   "err": "                   ^\n\nRangeError: WebAssembly.instantiate(): Out of memory: Cannot allocate Wasm memory for new instance\n    at lazyllhttp (node:internal/deps/undici/undici:6054:32)\n\nNode.js v22.23.5\n",
-   "n": 1,
-   "correct": false
-  }
- },
  "perf|node|nbody": {
   "build": {
    "rc": 0,
@@ -1304,24 +1286,6 @@
    "correct": true
   }
  },
- "perf|js2wasm|nbody": {
-  "build": {
-   "rc": 0,
-   "wall": 2.51,
-   "size": 6527,
-   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
-  },
-  "run": {
-   "wall": 1.267,
-   "rss": 179.3,
-   "rc": 1,
-   "timeout": false,
-   "out": "",
-   "err": "                   ^\n\nRangeError: WebAssembly.instantiate(): Out of memory: Cannot allocate Wasm memory for new instance\n    at lazyllhttp (node:internal/deps/undici/undici:6054:32)\n\nNode.js v22.23.5\n",
-   "n": 1,
-   "correct": false
-  }
- },
  "perf|node|poly": {
   "build": {
    "rc": 0,
@@ -1509,24 +1473,6 @@
    "err": "",
    "n": 3,
    "correct": true
-  }
- },
- "perf|js2wasm|poly": {
-  "build": {
-   "rc": 0,
-   "wall": 2.32,
-   "size": 5011,
-   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
-  },
-  "run": {
-   "wall": 1.206,
-   "rss": 179.2,
-   "rc": 1,
-   "timeout": false,
-   "out": "",
-   "err": "                   ^\n\nRangeError: WebAssembly.instantiate(): Out of memory: Cannot allocate Wasm memory for new instance\n    at lazyllhttp (node:internal/deps/undici/undici:6054:32)\n\nNode.js v22.23.5\n",
-   "n": 1,
-   "correct": false
   }
  },
  "perf|node|app": {
@@ -1932,24 +1878,6 @@
    "err": "",
    "n": 3,
    "correct": true
-  }
- },
- "perf|js2wasm|asyncp": {
-  "build": {
-   "rc": 0,
-   "wall": 2.12,
-   "size": 5121,
-   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
-  },
-  "run": {
-   "wall": 1.238,
-   "rss": 176.6,
-   "rc": 1,
-   "timeout": false,
-   "out": "",
-   "err": "                   ^\n\nRangeError: WebAssembly.instantiate(): Out of memory: Cannot allocate Wasm memory for new instance\n    at lazyllhttp (node:internal/deps/undici/undici:6054:32)\n\nNode.js v22.23.5\n",
-   "n": 1,
-   "correct": false
   }
  },
  "perf|node|lib_acorn": {
@@ -2938,6 +2866,78 @@
    "timeout": false,
    "out": "",
    "err": " panicked at crates/quench-runtime/src/heap.rs:1857:13:\nfunction records exhausted: the function space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|js2wasm|strings": {
+  "build": {
+   "rc": 0,
+   "wall": 2.13,
+   "size": 2761,
+   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
+  },
+  "run": {
+   "wall": 1.356,
+   "rss": 212.9,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|js2wasm|nbody": {
+  "build": {
+   "rc": 0,
+   "wall": 2.42,
+   "size": 6527,
+   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
+  },
+  "run": {
+   "wall": 60.013,
+   "rss": 187.9,
+   "rc": "timeout",
+   "timeout": true,
+   "out": "NaN\n",
+   "err": "",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|js2wasm|poly": {
+  "build": {
+   "rc": 0,
+   "wall": 2.42,
+   "size": 5011,
+   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
+  },
+  "run": {
+   "wall": 60.018,
+   "rss": 272.2,
+   "rc": "timeout",
+   "timeout": true,
+   "out": "",
+   "err": "",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|js2wasm|asyncp": {
+  "build": {
+   "rc": 0,
+   "wall": 2.27,
+   "size": 5121,
+   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
+  },
+  "run": {
+   "wall": 1.138,
+   "rss": 181.6,
+   "rc": 1,
+   "timeout": false,
+   "out": "450000 0\n",
+   "err": "ules/@loopdive/js2/dist/runtime-bqepnT-R.js:407709:20)\n    at main (wasm://wasm/44ea1ae6:wasm-function[20]:0x8ce)\n    at __module_init (wasm://wasm/44ea1ae6:wasm-function[22]:0xa29)\n\nNode.js v22.23.5\n",
    "n": 1,
    "correct": false
   }

@@ -29,7 +29,7 @@ Note on authorship: this page and the harness were produced with AI assistance a
 | scriptc | 0.002s / 0MB | 0.482s / 2MB | 0.161s / 2MB | 0.458s / 12MB | 0.046s / 18MB | 0.142s / 2MB | 0.173s / 2MB | 0.146s / 112MB | 0.004s / 0MB | build fail | build fail | build fail | build fail |
 | scriptgo | 0.002s / 0MB | 0.619s / 2MB | 0.449s / 2MB | 2.968s / 66MB | crash rc=sig:SIGABRT | 1.671s WRONG OUT | timeout | crash rc=1 | 0.225s / 54MB | build fail | build fail | build fail | build fail |
 | visaljs | 0.003s / 0MB | 0.945s / 3MB | 0.228s / 2MB | 0.918s / 58MB | 0.193s / 27MB | 3.199s / 8MB | 8.291s / 8MB | 1.361s / 127MB | 0.056s / 8MB | 0.493s / 56MB | 0.894s / 10MB | 1.200s / 15MB | 0.903s / 8MB |
-| js2wasm (wasm in node) | 1.011s / 174MB | 2.172s / 171MB | 1.475s / 168MB | 12.59s / 530MB | crash rc=1 | crash rc=1 | crash rc=1 | build fail | crash rc=1 | build fail | build fail | build fail | build fail |
+| js2wasm (wasm in node) | 1.011s / 174MB | 2.172s / 171MB | 1.475s / 168MB | 12.59s / 530MB | 1.356s / 213MB | timeout | timeout | build fail | crash rc=1 | build fail | build fail | build fail | build fail |
 | oseo (TS input) | 0.002s / 0MB | crash rc=1 | 55.33s / 4712MB | timeout | crash rc=1 | build fail | build fail | timeout | 3.352s / 1220MB | build fail | build fail | build fail | crash rc=1 |
 | oseo (JS input) | 0.002s / 0MB | crash rc=1 | 55.56s / 4711MB | timeout | crash rc=1 | timeout | crash rc=1 | timeout | 3.143s / 1220MB | build fail | build fail | build fail | crash rc=1 |
 | quench (AOT, --build-aot) | 0.002s / 0MB | 0.002s / 0MB | build fail | build fail | build fail | build fail | build fail | build fail | build fail | build fail | build fail | build fail | build fail |
@@ -171,66 +171,63 @@ Each compile is a separate process of 0.3 to 21 s, so the full 45,063 tests per 
 | perry | 12,865 | 28.5% | 11270 | 130 | 1465 | 87.6% (87.0-88.2) | 7.5s |
 | scriptc | 2,997 | 6.7% | 0 | 2997 | 0 | 0.0% (0.0-0.1) | 0.1s |
 | scriptgo | 2,997 | 6.7% | 0 | 2997 | 0 | 0.0% (0.0-0.1) | 0.2s |
-| visaljs | 4,082 | 9.1% | 3268 | 138 | 676 | 80.1% (78.8-81.3) | 4.5s |
-| js2wasm (wasm in node) | 5,777 | 12.8% | 0 | 1561 | 4216 | 0.0% (-0.0-0.1) | 6.5s |
+| visaljs | 4,463 | 9.9% | 3570 | 146 | 747 | 80.0% (78.8-81.1) | 4.5s |
+| js2wasm (wasm in node) | 1,815 | 4.0% | 181 | 1561 | 73 | 10.0% (8.7-11.4) | 4.1s |
 
 Rates in this table are on each compiler's own test set, so they are not directly comparable across rows. Use the intersection tables below to compare.
 
 
-### Comparison A: All compilers with a full-size run, baseline included (same 256 tests for every row)
+### Comparison A: All compilers with a full-size run, baseline included (same 114 tests for every row)
 
 | tool | PASS | compile fail | run fail | pass rate (95% CI) | standard tests | excl. host-hook tests | draft tests PASS/tested |
 |---|---|---|---|---|---|---|---|
-| node 22 (JIT baseline) | 204 | 0 | 52 | 79.7% (74.3-84.2) | 86.6% (81.7-90.4) | 81.6% (76.3-85.9) | 3/24 |
-| scriptc | 0 | 256 | 0 | 0.0% (0.0-1.5) | 0.0% (0.0-1.6) | 0.0% (0.0-1.5) | 0/24 |
-| scriptgo | 0 | 256 | 0 | 0.0% (0.0-1.5) | 0.0% (0.0-1.6) | 0.0% (0.0-1.5) | 0/24 |
-| porffor | 233 | 0 | 23 | 91.0% (86.9-93.9) | 91.8% (87.6-94.7) | 93.2% (89.4-95.7) | 20/24 |
-| perry | 206 | 2 | 48 | 80.5% (75.2-84.9) | 82.8% (77.4-87.1) | 82.4% (77.2-86.6) | 14/24 |
-| bun-aot (canary 1.4.6) | 207 | 7 | 42 | 80.9% (75.6-85.2) | 83.2% (77.8-87.5) | 82.8% (77.6-87.0) | 14/24 |
-| visaljs | 190 | 10 | 56 | 74.2% (68.5-79.2) | 78.9% (73.2-83.6) | 76.0% (70.3-80.9) | 7/24 |
-| js2wasm (wasm in node) | 0 | 84 | 172 | 0.0% (0.0-1.5) | 0.0% (0.0-1.6) | 0.0% (0.0-1.5) | 0/24 |
+| node 22 (JIT baseline) | 88 | 0 | 26 | 77.2% (68.7-83.9) | 86.3% (78.3-91.6) | 78.6% (70.1-85.2) | 0/12 |
+| scriptc | 0 | 114 | 0 | 0.0% (0.0-3.3) | 0.0% (0.0-3.6) | 0.0% (0.0-3.3) | 0/12 |
+| scriptgo | 0 | 114 | 0 | 0.0% (0.0-3.3) | 0.0% (0.0-3.6) | 0.0% (0.0-3.3) | 0/12 |
+| porffor | 102 | 0 | 12 | 89.5% (82.5-93.9) | 91.2% (84.1-95.3) | 91.1% (84.3-95.1) | 9/12 |
+| perry | 85 | 2 | 27 | 74.6% (65.9-81.7) | 77.5% (68.4-84.5) | 75.9% (67.2-82.9) | 6/12 |
+| bun-aot (canary 1.4.6) | 85 | 4 | 25 | 74.6% (65.9-81.7) | 78.4% (69.5-85.3) | 75.9% (67.2-82.9) | 5/12 |
+| visaljs | 81 | 3 | 30 | 71.1% (62.1-78.6) | 75.5% (66.3-82.8) | 72.3% (63.4-79.8) | 4/12 |
+| js2wasm (wasm in node) | 11 | 92 | 11 | 9.6% (5.5-16.5) | 10.8% (6.1-18.3) | 9.8% (5.6-16.7) | 0/12 |
 
 | tool | language | built-ins | annexB | staging |
 |---|---|---|---|---|
-| node 22 (JIT baseline) | 95/109 | 106/142 | 1/2 | 2/3 |
-| scriptc | 0/109 | 0/142 | 0/2 | 0/3 |
-| scriptgo | 0/109 | 0/142 | 0/2 | 0/3 |
-| porffor | 100/109 | 130/142 | 1/2 | 2/3 |
-| perry | 89/109 | 115/142 | 1/2 | 1/3 |
-| bun-aot (canary 1.4.6) | 95/109 | 109/142 | 2/2 | 1/3 |
-| visaljs | 90/109 | 99/142 | 0/2 | 1/3 |
-| js2wasm (wasm in node) | 0/109 | 0/142 | 0/2 | 0/3 |
+| node 22 (JIT baseline) | 27/32 | 61/82 | 0/0 | 0/0 |
+| scriptc | 0/32 | 0/82 | 0/0 | 0/0 |
+| scriptgo | 0/32 | 0/82 | 0/0 | 0/0 |
+| porffor | 27/32 | 75/82 | 0/0 | 0/0 |
+| perry | 21/32 | 64/82 | 0/0 | 0/0 |
+| bun-aot (canary 1.4.6) | 26/32 | 59/82 | 0/0 | 0/0 |
+| visaljs | 24/32 | 57/82 | 0/0 | 0/0 |
+| js2wasm (wasm in node) | 6/32 | 5/82 | 0/0 | 0/0 |
 
 
-### Comparison B: Leading compilers (no baseline), larger intersection (same 4,082 tests for every row)
+### Comparison B: Leading compilers (no baseline), larger intersection (same 1,470 tests for every row)
 
 | tool | PASS | compile fail | run fail | pass rate (95% CI) | standard tests | excl. host-hook tests | draft tests PASS/tested |
 |---|---|---|---|---|---|---|---|
-| porffor | 3821 | 7 | 254 | 93.6% (92.8-94.3) | 93.7% (92.9-94.4) | 95.1% (94.4-95.7) | 183/200 |
-| perry | 3563 | 40 | 479 | 87.3% (86.2-88.3) | 87.4% (86.3-88.4) | 88.7% (87.7-89.6) | 169/200 |
-| bun-aot (canary 1.4.6) | 3731 | 14 | 337 | 91.4% (90.5-92.2) | 91.5% (90.6-92.4) | 92.9% (92.0-93.6) | 178/200 |
-| visaljs | 3268 | 138 | 676 | 80.1% (78.8-81.3) | 83.4% (82.2-84.5) | 81.4% (80.1-82.5) | 30/200 |
-| js2wasm (wasm in node) | 0 | 1112 | 2970 | 0.0% (0.0-0.1) | 0.0% (0.0-0.1) | 0.0% (0.0-0.1) | 0/200 |
+| porffor | 1374 | 2 | 94 | 93.5% (92.1-94.6) | 93.9% (92.5-95.0) | 95.5% (94.4-96.5) | 59/69 |
+| perry | 1253 | 10 | 207 | 85.2% (83.3-87.0) | 85.7% (83.7-87.4) | 87.1% (85.3-88.8) | 53/69 |
+| bun-aot (canary 1.4.6) | 1290 | 10 | 170 | 87.8% (86.0-89.3) | 88.2% (86.4-89.7) | 89.7% (88.0-91.2) | 55/69 |
+| visaljs | 1208 | 26 | 236 | 82.2% (80.1-84.0) | 85.5% (83.6-87.3) | 84.0% (82.0-85.8) | 10/69 |
+| js2wasm (wasm in node) | 181 | 1216 | 73 | 12.3% (10.7-14.1) | 12.9% (11.3-14.8) | 12.6% (11.0-14.4) | 0/69 |
 
 | tool | language | built-ins | annexB | staging |
 |---|---|---|---|---|
-| porffor | 1789/1876 | 1912/2047 | 70/96 | 38/51 |
-| perry | 1640/1876 | 1803/2047 | 76/96 | 33/51 |
-| bun-aot (canary 1.4.6) | 1774/1876 | 1825/2047 | 81/96 | 40/51 |
-| visaljs | 1605/1876 | 1605/2047 | 24/96 | 23/51 |
-| js2wasm (wasm in node) | 0/1876 | 0/2047 | 0/96 | 0/51 |
+| porffor | 455/474 | 892/961 | 13/15 | 5/11 |
+| perry | 407/474 | 825/961 | 7/15 | 6/11 |
+| bun-aot (canary 1.4.6) | 445/474 | 822/961 | 8/15 | 7/11 |
+| visaljs | 422/474 | 769/961 | 5/15 | 5/11 |
+| js2wasm (wasm in node) | 115/474 | 63/961 | 3/15 | 0/11 |
 
-Draft / experimental proposal features on the same 4,082 tests (PASS / tested); only features with tests in the intersection appear.
+Draft / experimental proposal features on the same 1,470 tests (PASS / tested); only features with tests in the intersection appear.
 
 | feature | porffor | perry | bun-aot | visaljs | js2wasm |
 |---|---|---|---|---|---|
-| Temporal | 135/135 | 133/135 | 135/135 | 0/135 | 0/135 |
-| await-dictionary | 2/2 | 1/2 | 1/2 | 1/2 | 0/2 |
-| decorators | 1/1 | 1/1 | 1/1 | 1/1 | 0/1 |
+| Temporal | 48/48 | 46/48 | 48/48 | 0/48 | 0/48 |
 | error-stack-accessor | 1/2 | 0/2 | 0/2 | 0/2 | 0/2 |
 | immutable-arraybuffer | 3/5 | 0/5 | 0/5 | 4/5 | 0/5 |
 | import-defer | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 |
-| legacy-regexp | 1/1 | 0/1 | 1/1 | 0/1 | 0/1 |
 | source-phase-imports | 2/2 | 1/2 | 0/2 | 1/2 | 0/2 |
 | source-phase-imports-module-source | 1/1 | 1/1 | 0/1 | 1/1 | 0/1 |
 
@@ -266,17 +263,19 @@ Draft / experimental proposal features on the same 4,082 tests (PASS / tested); 
   - compile fail x144: +NxNea
   - compile fail x1: N   for await ([ x = 'x' in {} ] of [[]]) {
 - **visaljs**
-  - compile fail x29: error: Could not resolve '. in t.js
-  - compile fail x23: SyntaxError: 'with' statements are not allowed
-  - compile fail x19: SyntaxError: Invalid function declaration
+  - compile fail x31: error: Could not resolve '. in t.js
+  - compile fail x24: SyntaxError: 'with' statements are not allowed
+  - compile fail x19: SyntaxError: Cannot assign to 'arguments' in strict mode
   - run fail x121: rc=N Uncaught ReferenceError: Temporal is not defined
-  - run fail x82: rc=N Uncaught TypeError: eval() isn't supported: code can't be compiled at run time
-  - run fail x62: rc=N Uncaught ReferenceError: Iterator is not defined
+  - run fail x94: rc=N Uncaught TypeError: eval() isn't supported: code can't be compiled at run time
+  - run fail x66: rc=N Uncaught ReferenceError: Iterator is not defined
 - **js2wasm (wasm in node)**
   - compile fail x1379: - error: Cannot find name 'console'. Do you need to change your target library? Try changi
   - compile fail x106: - warning: Expected N arguments, but got N.
   - compile fail x11: - error: Invalid regular expression:
-  - run fail x4216: RangeError: WebAssembly.instantiate(): Out of memory: Cannot allocate Wasm memory for new 
+  - run fail x39: Exception [WebAssembly.Exception] {}
+  - run fail x5: N:N
+  - run fail x4: TestN:AsyncTestFailure:TestNError: [object WebAssembly.Exception]
 
 
 ## Per-tool notes
