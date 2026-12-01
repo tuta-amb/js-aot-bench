@@ -30,3 +30,9 @@ at the account owner's request. The benchmark ran once on one small 2 vCPU /
 and AssemblyScript were not benchmarked at all, and test262 was not
 re-measured. Numbers are directional, not absolute. Read the report's
 caveats section before quoting any of it.
+
+## Harness and patches
+
+`harness/` holds the code used to produce the test262, performance and feature runs: the runner scripts (`harness/run/`), the compiler-wrapper shims (`harness/bin/`), the quench source patches (`harness/patches/`, marked PATCH(jsbench)), the benchmark programs (`harness/bench/`, rewritten for this run) and the test262 sampler (`harness/sample.py`). Results data lands in this repo at milestones. Run in progress: see report for coverage.
+
+Note: much of this repo was produced with AI assistance and may contain mistakes. Treat numbers as a snapshot and check the harness before relying on them.

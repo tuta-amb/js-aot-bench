@@ -1,0 +1,27 @@
+#!/bin/sh
+case "$1" in --version|-v|-dumpversion) echo "clang version 22.1.8"; exit 0;; esac
+want=; defs=; zflag=
+for a; do
+  shift
+  if [ -n "$zflag" ]; then zflag=; [ "$a" = start-stop-gc ] || set -- "$@" -Wl,-z,"$a"; continue; fi
+  if [ -n "$want" ]; then defs="$defs $a"; want=; continue; fi
+  case "$a" in
+    -l:lib*|-Wl,-l:lib*) ;;
+    --defsym) want=1;;
+    --defsym=*) defs="$defs ${a#--defsym=}";;
+    -Wl,--defsym=*) defs="$defs ${a#-Wl,--defsym=}";;
+    -Wl,--defsym,*) defs="$defs ${a#-Wl,--defsym,}";;
+    -Wl,--defsym) want=1;;
+    -z) zflag=1;;
+-Wl,-z,start-stop-gc|-Wl,-znostart-stop-gc|--allow-multiple-definition|-Wl,--allow-multiple-definition|-zmuldefs|-Wl,-zmuldefs) ;;
+    --target=*|-target|x86_64-unknown-linux-gnu|x86_64-pc-linux-gnu) set -- "$@" "$(printf %s "$a" | sed "s/x86_64-unknown-linux-gnu/x86_64-linux-gnu/;s/x86_64-pc-linux-gnu/x86_64-linux-gnu/")";;
+    *) set -- "$@" "$a";;
+  esac
+done
+if [ -n "$defs" ]; then
+  d=/tmp/defsym_$$
+  : > "$d.s"
+  for pair in $defs; do sym=${pair%%=*}; val=${pair#*=}; printf '.globl %s\n.set %s, %s\n' "$sym" "$sym" "$val" >> "$d.s"; done
+  /root/jsbench/zig/ziglang/zig cc -c "$d.s" -o "$d.o" && set -- "$@" "$d.o" /root/jsbench/lib/libunwind.a
+fi
+if [ -n "$NOOPENSSL" ]; then exec /root/jsbench/zig/ziglang/zig c++ "$@"; else exec /root/jsbench/zig/ziglang/zig c++ -L/root/jsbench/openssl/lib -I/root/jsbench/openssl/include "$@"; fi

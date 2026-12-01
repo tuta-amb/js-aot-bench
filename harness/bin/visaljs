@@ -1,0 +1,3 @@
+#!/bin/sh
+export NOOPENSSL=1
+exec /root/jsbench/npm/bin/visaljs "$@"
