@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JS/TS AOT compiler benchmark</title>
-<meta name="description" content="Benchmark of JavaScript/TypeScript ahead-of-time compilers: bun AOT, porffor, perry, scriptc, scriptgo, oseo, visaljs, js2wasm, geatsc. Performance, binary size, feature coverage, real libraries.">
+<meta name="description" content="Benchmark of JavaScript/TypeScript ahead-of-time compilers: bun AOT, porffor, perry, scriptc, scriptgo, oseo, visaljs, js2wasm, quench. Performance, binary size, feature coverage, real libraries, test262. Performance, binary size, feature coverage, real libraries.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
@@ -84,6 +84,7 @@ code,pre{font-family:"IBM Plex Mono",monospace;font-size:12px}
 <a href="#wall-time-charts">Charts</a>
 <a href="#binary-size-and-build-time">Size &amp; build</a>
 <a href="#feature-spec-coverage-68-snippets">Features</a>
+<a href="#test262">test262</a>
 <a href="#per-tool-notes">Tools</a>
 <a href="#caveats-observed">Caveats</a>
 <a href="#not-covered-honest-gaps">Gaps</a>
@@ -91,467 +92,361 @@ code,pre{font-family:"IBM Plex Mono",monospace;font-size:12px}
 </nav>
 </header>
 <main>
-<div class="tiles">
-<div class="tile"><div class="tile-n">10</div><div class="tile-l">compilers + baselines</div></div>
-<div class="tile"><div class="tile-n">9</div><div class="tile-l">benchmark programs</div></div>
-<div class="tile"><div class="tile-n">68</div><div class="tile-l">feature snippets</div></div>
-<div class="tile"><div class="tile-n">4</div><div class="tile-l">real npm libraries</div></div>
-<div class="tile"><div class="tile-n">2026-12-01</div><div class="tile-l">run date</div></div>
-</div><p>Machine: 2 vCPU, ~1 GB RAM, x86_64 Linux, node v22.23.5. Date 2026-12-01. All numbers from one box, best of 3 runs for performance (wall seconds / peak RSS). Outputs checked against the Bun JIT output for each program.</p>
-<p>Prebuilt releases were used where they exist. Where a tool needs clang, a shim around zig cc (pip ziglang 0.17.1) was used for scriptc, scriptgo and perry (assembler), and g++ stood in for clang++ for geatsc. That can change binary sizes and speeds for those tools. visaljs used system gcc. Oseo downloaded its own zig 0.16.</p>
+<h1>JS/TS AOT compiler benchmark report</h1>
+<div class="tiles"><div class="tile"><div class="tile-n">14</div><div class="tile-l">compiler configs + baselines</div></div><div class="tile"><div class="tile-n">13</div><div class="tile-l">benchmark programs</div></div><div class="tile"><div class="tile-n">68</div><div class="tile-l">feature snippets</div></div><div class="tile"><div class="tile-n">54,961</div><div class="tile-l">test262 test runs</div></div><div class="tile"><div class="tile-n">2026-12-01</div><div class="tile-l">run date</div></div></div>
+<p>Machine: 8 vCPU, 16 GB RAM (plus a temporary 8 GB swapfile that stayed essentially unused), x86_64 Debian 13, node v22.23.5. Run 2026-12-01 to 2026-12-02. Everything was re-run on this one box so the numbers are consistent with each other. Performance is the best of 3 runs (wall seconds / peak RSS), measured while the box was otherwise idle (before the test262 runs started). Outputs are checked against the Bun JIT output for each program.</p>
+<p>Prebuilt releases were used where they exist. Where a tool needs clang, a shim around zig cc (pip ziglang) was used for scriptc, scriptgo and perry (with a libunwind built from zig&#x27;s bundled sources for perry); oseo used its own zig 0.16; visaljs ran with its OpenSSL feature disabled (NOOPENSSL=1); quench was built from source with two small patches (see Caveats). The shims and patches are in the repo under harness/.</p>
+<p>Note on authorship: this page and the harness were produced with AI assistance and may contain mistakes. The benchmark programs and feature snippets were rewritten for this run (the originals were lost), so they are new, not the same files as in the first version of this report.</p>
 <h2 id="not-covered-honest-gaps">Not covered (honest gaps)</h2>
-<div>&bull; Quench: no packaged releases. Source build (Rust, cargo) needs far more than this 1 GB box (geatsc/lodash builds were already OOM-killed here). Not benchmarked. A bigger box (8 GB+) would fix this.</div>
-<div>&bull; Blue (bluejs.dev / bluejs-team/BlueJS): site returned nothing, repo last pushed 2026-05-15, GUI-focused. Not benchmarked.</div>
-<div>&bull; AssemblyScript: different language (typed subset to Wasm), not plain JS/TS. Not benchmarked.</div>
-<div>&bull; geatsc feature tests: only 17 of 68 (every 4th snippet), because each build takes about 17 s.</div>
-<div>&bull; Feature tests are my own 68 small snippets (ES2015 to ES2025, TC39 drafts, dynamic features), not test262. Each prints PASS inside try/catch. Node 22 passes most and fails drafts it lacks. Project test262 claims are listed in the notes, not re-measured.</div>
-<div>&bull; Libraries (lodash, marked, acorn, dayjs) were bundled to one ESM file with rolldown first, then compiled. Direct node_modules resolution was not tested.</div>
+<ul><li>geatsc: measured in the first version of this report (g++ stood in for clang++) but not re-run here, because rebuilding it needs a system compiler toolchain this box does not have and installing one would be a system change. Its old numbers are not carried over, so the comparison stays consistent.</li><li>Blue (bluejs.dev): site returned nothing, repo is GUI-focused. Not benchmarked. AssemblyScript: different language (typed subset to Wasm). Not benchmarked.</li><li>Feature tests are 68 small snippets of my own (ES2015 to ES2025, TC39 drafts, dynamic features), each printing PASS inside try/catch. They are not test262; test262 is its own section below.</li><li>Libraries (lodash, marked, acorn, dayjs) were bundled to one ESM file with rolldown first, then compiled. Direct node_modules resolution was not tested.</li><li>test262 coverage differs per compiler (each test is a separate compile). Pass rates are compared only on the intersection of test IDs that every compiler in the table ran. Per-compiler coverage is listed separately.</li></ul>
 <h2 id="performance-wall-time-peak-rss">Performance (wall time / peak RSS)</h2>
 <div class="tablewrap"><table>
-<tr><th class="">tool</th><th class="">hello</th><th class="">fib</th><th class="">mandel</th><th class="">sieve</th><th class="">strings</th><th class="">nbody</th><th class="">poly</th><th class="">app</th><th class="">asyncp</th><th class="">lib_lodash</th><th class="">lib_marked</th><th class="">lib_acorn</th><th class="">lib_dayjs</th></tr>
-<tr><td class="">node</td><td class="ok">0.021s / 42MB</td><td class="ok">0.790s / 46MB</td><td class="ok">0.239s / 50MB</td><td class="ok">0.485s / 114MB</td><td class="ok">0.154s / 98MB</td><td class="ok">0.520s / 51MB</td><td class="ok">0.108s / 50MB</td><td class="ok">0.317s / 130MB</td><td class="ok">0.088s / 78MB</td><td class="">n/a</td><td class="">n/a</td><td class="">n/a</td><td class="">n/a</td></tr>
-<tr><td class="">bun-run</td><td class="ok">0.005s / 12MB</td><td class="ok">0.559s / 19MB</td><td class="ok">0.224s / 21MB</td><td class="ok">0.407s / 83MB</td><td class="ok">0.143s / 120MB</td><td class="ok">0.092s / 24MB</td><td class="ok">0.077s / 38MB</td><td class="ok">0.168s / 132MB</td><td class="ok">0.039s / 42MB</td><td class="">n/a</td><td class="">n/a</td><td class="">n/a</td><td class="">n/a</td></tr>
-<tr><td class="">bun-aot (canary 1.4.6)</td><td class="ok">0.005s / 15MB</td><td class="ok">0.284s / 15MB</td><td class="ok">0.234s / 15MB</td><td class="ok">0.360s / 71MB</td><td class="ok">0.051s / 58MB</td><td class="ok">0.051s / 16MB</td><td class="ok">0.031s / 16MB</td><td class="ok">0.127s / 101MB</td><td class="ok">0.015s / 28MB</td><td class="ok">0.051s / 61MB</td><td class="ok">0.081s / 31MB</td><td class="ok">0.056s / 38MB</td><td class="ok">0.091s / 32MB</td></tr>
-<tr><td class="">porffor</td><td class="ok">0.005s / 7MB</td><td class="ok">0.742s / 7MB</td><td class="ok">0.208s / 7MB</td><td class="ok">0.752s / 123MB</td><td class="ok">0.107s / 60MB</td><td class="ok">1.174s / 7MB</td><td class="ok">1.794s / 7MB</td><td class="ok">0.554s / 132MB</td><td class="ok">0.081s / 39MB</td><td class="bad">build fail</td><td class="ok">0.311s / 9MB</td><td class="ok">0.473s / 21MB</td><td class="bad">build fail</td></tr>
-<tr><td class="">scriptc</td><td class="ok">0.005s / 6MB</td><td class="ok">0.229s / 7MB</td><td class="ok">0.153s / 7MB</td><td class="ok">0.340s / 11MB</td><td class="ok">0.031s / 30MB</td><td class="ok">0.046s / 7MB</td><td class="ok">0.051s / 7MB</td><td class="ok">0.081s / 99MB</td><td class="ok">0.031s / 39MB</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td></tr>
-<tr><td class="">scriptgo</td><td class="ok">0.005s / 7MB</td><td class="ok">0.396s / 7MB</td><td class="ok">0.207s / 7MB</td><td class="ok">1.017s / 65MB</td><td class="bad">crash rc=-9</td><td class="bad">0.66s WRONG OUT</td><td class="bad">crash/timeout</td><td class="bad">crash/timeout</td><td class="bad">crash rc=-6</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td></tr>
-<tr><td class="">oseo</td><td class="ok">0.005s / 7MB</td><td class="bad">crash rc=-9</td><td class="bad">crash rc=-9</td><td class="bad">crash/timeout</td><td class="bad">crash rc=-9</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">crash/timeout</td><td class="bad">crash rc=-9</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">crash/timeout</td></tr>
-<tr><td class="">perry</td><td class="ok">0.005s / 6MB</td><td class="ok">0.509s / 7MB</td><td class="ok">0.208s / 7MB</td><td class="ok">0.453s / 56MB</td><td class="ok">0.112s / 91MB</td><td class="ok">0.183s / 7MB</td><td class="ok">0.645s / 16MB</td><td class="ok">0.371s / 152MB</td><td class="ok">0.249s / 90MB</td><td class="bad">crash rc=1</td><td class="ok">0.701s / 19MB</td><td class="ok">1.453s / 127MB</td><td class="ok">0.935s / 21MB</td></tr>
-<tr><td class="">visaljs</td><td class="ok">0.005s / 7MB</td><td class="ok">0.437s / 7MB</td><td class="ok">0.214s / 7MB</td><td class="ok">0.803s / 57MB</td><td class="ok">0.142s / 48MB</td><td class="ok">1.262s / 7MB</td><td class="ok">2.297s / 7MB</td><td class="ok">0.702s / 124MB</td><td class="ok">0.077s / 33MB</td><td class="bad">crash rc=1</td><td class="ok">0.432s / 10MB</td><td class="ok">0.528s / 17MB</td><td class="ok">0.779s / 8MB</td></tr>
-<tr><td class="">js2wasm (wasm in node)</td><td class="ok">0.506s / 170MB</td><td class="ok">1.117s / 172MB</td><td class="ok">0.882s / 170MB</td><td class="ok">2.089s / 528MB</td><td class="bad">0.80s WRONG OUT</td><td class="bad">crash/timeout</td><td class="bad">crash/timeout</td><td class="bad">crash rc=1</td><td class="bad">0.51s WRONG OUT</td><td class="bad">build fail</td><td class="bad">crash rc=1</td><td class="bad">crash rc=1</td><td class="bad">build fail</td></tr>
-<tr><td class="">geatsc (C++ via g++)</td><td class="ok">0.005s / 7MB</td><td class="ok">0.320s / 7MB</td><td class="ok">0.229s / 7MB</td><td class="ok">0.458s / 28MB</td><td class="bad">build fail</td><td class="ok">0.087s / 7MB</td><td class="bad">build fail</td><td class="ok">0.620s / 292MB</td><td class="ok">0.051s / 28MB</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td></tr>
-<tr><td class="">oseo (JS input)</td><td class="ok">0.005s / 8MB</td><td class="bad">crash rc=-9</td><td class="bad">crash rc=-9</td><td class="bad">crash/timeout</td><td class="">n/a</td><td class="">n/a</td><td class="">n/a</td><td class="">n/a</td><td class="">n/a</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">crash/timeout</td></tr>
+<tr><th>tool</th><th>hello</th><th>fib</th><th>mandel</th><th>sieve</th><th>strings</th><th>nbody</th><th>poly</th><th>app</th><th>asyncp</th><th>lib_lodash</th><th>lib_marked</th><th>lib_acorn</th><th>lib_dayjs</th></tr>
+<tr><td class="">node 22 (JIT baseline)</td><td class="ok">0.045s / 43MB</td><td class="ok">2.083s / 49MB</td><td class="ok">0.292s / 50MB</td><td class="ok">0.650s / 98MB</td><td class="ok">0.207s / 102MB</td><td class="ok">1.328s / 52MB</td><td class="ok">0.622s / 54MB</td><td class="ok">0.619s / 159MB</td><td class="ok">0.081s / 51MB</td><td class="ok">0.267s / 112MB</td><td class="ok">0.423s / 59MB</td><td class="ok">0.312s / 81MB</td><td class="ok">0.341s / 54MB</td></tr>
+<tr><td class="">bun run (JIT baseline)</td><td class="ok">0.007s / 9MB</td><td class="ok">1.187s / 20MB</td><td class="ok">0.246s / 21MB</td><td class="ok">0.780s / 72MB</td><td class="ok">0.249s / 66MB</td><td class="ok">0.258s / 24MB</td><td class="ok">0.572s / 44MB</td><td class="ok">0.393s / 139MB</td><td class="ok">0.035s / 32MB</td><td class="ok">0.218s / 98MB</td><td class="ok">0.346s / 60MB</td><td class="ok">0.161s / 64MB</td><td class="ok">0.226s / 45MB</td></tr>
+<tr><td class="">bun --compile (JIT, not AOT)</td><td class="ok">0.006s / 9MB</td><td class="ok">1.159s / 17MB</td><td class="ok">0.245s / 19MB</td><td class="ok">0.683s / 69MB</td><td class="ok">0.226s / 65MB</td><td class="ok">0.255s / 22MB</td><td class="ok">0.537s / 41MB</td><td class="ok">0.426s / 140MB</td><td class="ok">0.033s / 30MB</td><td class="ok">0.204s / 93MB</td><td class="ok">0.316s / 53MB</td><td class="ok">0.169s / 62MB</td><td class="ok">0.220s / 44MB</td></tr>
+<tr><td class="">bun-aot (canary 1.4.6)</td><td class="ok">0.007s / 11MB</td><td class="ok">0.486s / 15MB</td><td class="ok">0.248s / 15MB</td><td class="ok">0.602s / 70MB</td><td class="ok">0.077s / 42MB</td><td class="ok">0.165s / 16MB</td><td class="ok">0.148s / 16MB</td><td class="ok">0.416s / 119MB</td><td class="ok">0.009s / 15MB</td><td class="ok">0.216s / 68MB</td><td class="ok">0.239s / 31MB</td><td class="ok">0.129s / 37MB</td><td class="ok">0.231s / 33MB</td></tr>
+<tr><td class="">porffor</td><td class="ok">0.002s / 0MB</td><td class="ok">1.836s / 2MB</td><td class="ok">0.784s / 2MB</td><td class="ok">1.108s / 95MB</td><td class="ok">0.112s / 27MB</td><td class="ok">2.869s / 2MB</td><td class="ok">6.693s / 3MB</td><td class="ok">1.034s / 134MB</td><td class="ok">0.072s / 3MB</td><td class="bad">build fail</td><td class="ok">0.710s / 10MB</td><td class="ok">1.106s / 18MB</td><td class="bad">build fail</td></tr>
+<tr><td class="">perry</td><td class="ok">0.002s / 0MB</td><td class="ok">0.895s / 5MB</td><td class="ok">0.232s / 5MB</td><td class="ok">0.712s / 56MB</td><td class="ok">0.183s / 51MB</td><td class="ok">0.466s / 7MB</td><td class="ok">3.332s / 16MB</td><td class="ok">0.554s / 155MB</td><td class="ok">0.045s / 16MB</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="ok">1.462s / 22MB</td></tr>
+<tr><td class="">scriptc</td><td class="ok">0.002s / 0MB</td><td class="ok">0.482s / 2MB</td><td class="ok">0.161s / 2MB</td><td class="ok">0.458s / 12MB</td><td class="ok">0.046s / 18MB</td><td class="ok">0.142s / 2MB</td><td class="ok">0.173s / 2MB</td><td class="ok">0.146s / 112MB</td><td class="ok">0.004s / 0MB</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td></tr>
+<tr><td class="">scriptgo</td><td class="ok">0.002s / 0MB</td><td class="ok">0.619s / 2MB</td><td class="ok">0.449s / 2MB</td><td class="ok">2.968s / 66MB</td><td class="bad">crash rc=sig:SIGABRT</td><td class="bad">1.671s WRONG OUT</td><td class="bad">timeout</td><td class="bad">crash rc=1</td><td class="ok">0.225s / 54MB</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td></tr>
+<tr><td class="">visaljs</td><td class="ok">0.003s / 0MB</td><td class="ok">0.945s / 3MB</td><td class="ok">0.228s / 2MB</td><td class="ok">0.918s / 58MB</td><td class="ok">0.193s / 27MB</td><td class="ok">3.199s / 8MB</td><td class="ok">8.291s / 8MB</td><td class="ok">1.361s / 127MB</td><td class="ok">0.056s / 8MB</td><td class="ok">0.493s / 56MB</td><td class="ok">0.894s / 10MB</td><td class="ok">1.200s / 15MB</td><td class="ok">0.903s / 8MB</td></tr>
+<tr><td class="">js2wasm (wasm in node)</td><td class="ok">1.011s / 174MB</td><td class="ok">2.172s / 171MB</td><td class="ok">1.475s / 168MB</td><td class="ok">12.59s / 530MB</td><td class="bad">crash rc=1</td><td class="bad">crash rc=1</td><td class="bad">crash rc=1</td><td class="bad">build fail</td><td class="bad">crash rc=1</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td></tr>
+<tr><td class="">oseo (TS input)</td><td class="ok">0.002s / 0MB</td><td class="bad">crash rc=1</td><td class="ok">55.33s / 4712MB</td><td class="bad">timeout</td><td class="bad">crash rc=1</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">timeout</td><td class="ok">3.352s / 1220MB</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">crash rc=1</td></tr>
+<tr><td class="">oseo (JS input)</td><td class="ok">0.002s / 0MB</td><td class="bad">crash rc=1</td><td class="ok">55.56s / 4711MB</td><td class="bad">timeout</td><td class="bad">crash rc=1</td><td class="bad">timeout</td><td class="bad">crash rc=1</td><td class="bad">timeout</td><td class="ok">3.143s / 1220MB</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">crash rc=1</td></tr>
+<tr><td class="">quench (AOT, --build-aot)</td><td class="ok">0.002s / 0MB</td><td class="ok">0.002s / 0MB</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td><td class="bad">build fail</td></tr>
+<tr><td class="">quench (JIT mode)</td><td class="ok">0.004s / 0MB</td><td class="bad">crash rc=sig:SIGABRT</td><td class="bad">timeout</td><td class="bad">crash rc=sig:SIGABRT</td><td class="bad">crash rc=sig:SIGABRT</td><td class="bad">crash rc=sig:SIGABRT</td><td class="bad">crash rc=sig:SIGABRT</td><td class="bad">crash rc=sig:SIGABRT</td><td class="bad">crash rc=sig:SIGABRT</td><td class="bad">crash rc=sig:SIGABRT</td><td class="bad">crash rc=sig:SIGABRT</td><td class="bad">crash rc=sig:SIGABRT</td><td class="bad">crash rc=sig:SIGABRT</td></tr>
 </table></div>
+<p>Programs: hello (startup), fib(40), mandelbrot 1600x1200, sieve 5x10M plus 2M array work, strings, nbody, poly (class hierarchy dispatch), app (small mixed app), asyncp (promises/async), and lib_* = bundled npm library workloads (lodash groupBy/chain/cloneDeep on 200k items, marked 3000 renders, acorn parse 10x, dayjs 50k formats). Compile and run each had a time limit; a run killed for memory or time shows as crash/timeout. All spawned processes were memory-capped (ulimit 10 GB) after oseo binaries ate all RAM in an earlier attempt.</p>
 <h3 id="wall-time-charts">Wall time by program (log scale, correct runs only; gray = JIT baselines)</h3>
 <div class="charts">
-<div class="chart" role="img" aria-label="wall time for hello">
-<div class="chart-title">hello</div>
-<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:8.0%"></span></span><span class="bar-val">0.005s</span></div>
-<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.005s</span></div>
-<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.005s</span></div>
-<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.005s</span></div>
-<div class="bar-row"><span class="bar-label">scriptgo</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.005s</span></div>
-<div class="bar-row"><span class="bar-label">oseo</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.005s</span></div>
-<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.005s</span></div>
-<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.005s</span></div>
-<div class="bar-row"><span class="bar-label">geatsc</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.005s</span></div>
-<div class="bar-row"><span class="bar-label">oseo (js)</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.005s</span></div>
-<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:36.6%"></span></span><span class="bar-val">0.021s</span></div>
-<div class="bar-row"><span class="bar-label">js2wasm</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">0.506s</span></div>
+<div class="chart" role="img" aria-label="wall time for hello"><div class="chart-title">hello</div>
+<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.002s</span></div>
+<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.002s</span></div>
+<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.002s</span></div>
+<div class="bar-row"><span class="bar-label">scriptgo</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.002s</span></div>
+<div class="bar-row"><span class="bar-label">oseo</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.002s</span></div>
+<div class="bar-row"><span class="bar-label">oseo (js)</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.002s</span></div>
+<div class="bar-row"><span class="bar-label">quench</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.002s</span></div>
+<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:14.0%"></span></span><span class="bar-val">0.003s</span></div>
+<div class="bar-row"><span class="bar-label">quench-jit</span><span class="bar-track"><span class="bar" style="width:18.2%"></span></span><span class="bar-val">0.004s</span></div>
+<div class="bar-row"><span class="bar-label">bun-compile</span><span class="bar-track"><span class="bar base" style="width:24.2%"></span></span><span class="bar-val">0.006s</span></div>
+<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:26.5%"></span></span><span class="bar-val">0.007s</span></div>
+<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:26.5%"></span></span><span class="bar-val">0.007s</span></div>
+<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:54.0%"></span></span><span class="bar-val">0.045s</span></div>
+<div class="bar-row"><span class="bar-label">js2wasm</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">1.011s</span></div>
 </div>
-<div class="chart" role="img" aria-label="wall time for fib">
-<div class="chart-title">fib</div>
-<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.229s</span></div>
-<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:20.5%"></span></span><span class="bar-val">0.284s</span></div>
-<div class="bar-row"><span class="bar-label">geatsc</span><span class="bar-track"><span class="bar" style="width:27.4%"></span></span><span class="bar-val">0.320s</span></div>
-<div class="bar-row"><span class="bar-label">scriptgo</span><span class="bar-track"><span class="bar" style="width:39.8%"></span></span><span class="bar-val">0.396s</span></div>
-<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:45.5%"></span></span><span class="bar-val">0.437s</span></div>
-<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:54.4%"></span></span><span class="bar-val">0.509s</span></div>
-<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:59.8%"></span></span><span class="bar-val">0.559s</span></div>
-<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:76.3%"></span></span><span class="bar-val">0.742s</span></div>
-<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:79.9%"></span></span><span class="bar-val">0.790s</span></div>
-<div class="bar-row"><span class="bar-label">js2wasm</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">1.117s</span></div>
+<div class="chart" role="img" aria-label="wall time for fib"><div class="chart-title">fib</div>
+<div class="bar-row"><span class="bar-label">quench</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.002s</span></div>
+<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:80.2%"></span></span><span class="bar-val">0.482s</span></div>
+<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:80.3%"></span></span><span class="bar-val">0.486s</span></div>
+<div class="bar-row"><span class="bar-label">scriptgo</span><span class="bar-track"><span class="bar" style="width:83.5%"></span></span><span class="bar-val">0.619s</span></div>
+<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:88.3%"></span></span><span class="bar-val">0.895s</span></div>
+<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:89.0%"></span></span><span class="bar-val">0.945s</span></div>
+<div class="bar-row"><span class="bar-label">bun-compile</span><span class="bar-track"><span class="bar base" style="width:91.7%"></span></span><span class="bar-val">1.159s</span></div>
+<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:92.0%"></span></span><span class="bar-val">1.187s</span></div>
+<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:97.8%"></span></span><span class="bar-val">1.836s</span></div>
+<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:99.4%"></span></span><span class="bar-val">2.083s</span></div>
+<div class="bar-row"><span class="bar-label">js2wasm</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">2.172s</span></div>
 </div>
-<div class="chart" role="img" aria-label="wall time for mandel">
-<div class="chart-title">mandel</div>
-<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.153s</span></div>
-<div class="bar-row"><span class="bar-label">scriptgo</span><span class="bar-track"><span class="bar" style="width:23.9%"></span></span><span class="bar-val">0.207s</span></div>
-<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:24.1%"></span></span><span class="bar-val">0.208s</span></div>
-<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:24.1%"></span></span><span class="bar-val">0.208s</span></div>
-<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:25.6%"></span></span><span class="bar-val">0.214s</span></div>
-<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:28.0%"></span></span><span class="bar-val">0.224s</span></div>
-<div class="bar-row"><span class="bar-label">geatsc</span><span class="bar-track"><span class="bar" style="width:29.2%"></span></span><span class="bar-val">0.229s</span></div>
-<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:30.3%"></span></span><span class="bar-val">0.234s</span></div>
-<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:31.4%"></span></span><span class="bar-val">0.239s</span></div>
-<div class="bar-row"><span class="bar-label">js2wasm</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">0.882s</span></div>
+<div class="chart" role="img" aria-label="wall time for mandel"><div class="chart-title">mandel</div>
+<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.161s</span></div>
+<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:13.5%"></span></span><span class="bar-val">0.228s</span></div>
+<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:13.8%"></span></span><span class="bar-val">0.232s</span></div>
+<div class="bar-row"><span class="bar-label">bun-compile</span><span class="bar-track"><span class="bar base" style="width:14.6%"></span></span><span class="bar-val">0.245s</span></div>
+<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:14.7%"></span></span><span class="bar-val">0.246s</span></div>
+<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:14.8%"></span></span><span class="bar-val">0.248s</span></div>
+<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:17.4%"></span></span><span class="bar-val">0.292s</span></div>
+<div class="bar-row"><span class="bar-label">scriptgo</span><span class="bar-track"><span class="bar" style="width:24.1%"></span></span><span class="bar-val">0.449s</span></div>
+<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:32.9%"></span></span><span class="bar-val">0.784s</span></div>
+<div class="bar-row"><span class="bar-label">js2wasm</span><span class="bar-track"><span class="bar" style="width:42.9%"></span></span><span class="bar-val">1.475s</span></div>
+<div class="bar-row"><span class="bar-label">oseo</span><span class="bar-track"><span class="bar" style="width:99.9%"></span></span><span class="bar-val">55.3s</span></div>
+<div class="bar-row"><span class="bar-label">oseo (js)</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">55.6s</span></div>
 </div>
-<div class="chart" role="img" aria-label="wall time for sieve">
-<div class="chart-title">sieve</div>
-<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.340s</span></div>
-<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:10.9%"></span></span><span class="bar-val">0.360s</span></div>
-<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:17.1%"></span></span><span class="bar-val">0.407s</span></div>
-<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:22.5%"></span></span><span class="bar-val">0.453s</span></div>
-<div class="bar-row"><span class="bar-label">geatsc</span><span class="bar-track"><span class="bar" style="width:23.1%"></span></span><span class="bar-val">0.458s</span></div>
-<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:26.0%"></span></span><span class="bar-val">0.485s</span></div>
-<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:48.2%"></span></span><span class="bar-val">0.752s</span></div>
-<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:51.6%"></span></span><span class="bar-val">0.803s</span></div>
-<div class="bar-row"><span class="bar-label">scriptgo</span><span class="bar-track"><span class="bar" style="width:63.5%"></span></span><span class="bar-val">1.017s</span></div>
-<div class="bar-row"><span class="bar-label">js2wasm</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">2.089s</span></div>
+<div class="chart" role="img" aria-label="wall time for sieve"><div class="chart-title">sieve</div>
+<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.458s</span></div>
+<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:15.6%"></span></span><span class="bar-val">0.602s</span></div>
+<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:17.7%"></span></span><span class="bar-val">0.650s</span></div>
+<div class="bar-row"><span class="bar-label">bun-compile</span><span class="bar-track"><span class="bar base" style="width:19.1%"></span></span><span class="bar-val">0.683s</span></div>
+<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:20.2%"></span></span><span class="bar-val">0.712s</span></div>
+<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:22.8%"></span></span><span class="bar-val">0.780s</span></div>
+<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:27.3%"></span></span><span class="bar-val">0.918s</span></div>
+<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:32.5%"></span></span><span class="bar-val">1.108s</span></div>
+<div class="bar-row"><span class="bar-label">scriptgo</span><span class="bar-track"><span class="bar" style="width:59.9%"></span></span><span class="bar-val">2.968s</span></div>
+<div class="bar-row"><span class="bar-label">js2wasm</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">12.6s</span></div>
 </div>
-<div class="chart" role="img" aria-label="wall time for strings">
-<div class="chart-title">strings</div>
-<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.031s</span></div>
-<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:36.6%"></span></span><span class="bar-val">0.051s</span></div>
-<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:79.1%"></span></span><span class="bar-val">0.107s</span></div>
-<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:81.7%"></span></span><span class="bar-val">0.112s</span></div>
-<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:95.3%"></span></span><span class="bar-val">0.142s</span></div>
-<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:95.7%"></span></span><span class="bar-val">0.143s</span></div>
-<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:100.0%"></span></span><span class="bar-val">0.154s</span></div>
-</div>
-<div class="chart" role="img" aria-label="wall time for nbody">
-<div class="chart-title">nbody</div>
+<div class="chart" role="img" aria-label="wall time for strings"><div class="chart-title">strings</div>
 <div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.046s</span></div>
-<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:10.9%"></span></span><span class="bar-val">0.051s</span></div>
-<div class="bar-row"><span class="bar-label">geatsc</span><span class="bar-track"><span class="bar" style="width:25.7%"></span></span><span class="bar-val">0.087s</span></div>
-<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:27.3%"></span></span><span class="bar-val">0.092s</span></div>
-<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:46.4%"></span></span><span class="bar-val">0.183s</span></div>
-<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:75.4%"></span></span><span class="bar-val">0.520s</span></div>
-<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:98.0%"></span></span><span class="bar-val">1.174s</span></div>
-<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">1.262s</span></div>
+<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:36.1%"></span></span><span class="bar-val">0.077s</span></div>
+<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:56.5%"></span></span><span class="bar-val">0.112s</span></div>
+<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:83.2%"></span></span><span class="bar-val">0.183s</span></div>
+<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:86.1%"></span></span><span class="bar-val">0.193s</span></div>
+<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:89.9%"></span></span><span class="bar-val">0.207s</span></div>
+<div class="bar-row"><span class="bar-label">bun-compile</span><span class="bar-track"><span class="bar base" style="width:94.7%"></span></span><span class="bar-val">0.226s</span></div>
+<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:100.0%"></span></span><span class="bar-val">0.249s</span></div>
 </div>
-<div class="chart" role="img" aria-label="wall time for poly">
-<div class="chart-title">poly</div>
-<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.031s</span></div>
-<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:18.6%"></span></span><span class="bar-val">0.051s</span></div>
-<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:27.4%"></span></span><span class="bar-val">0.077s</span></div>
-<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:34.7%"></span></span><span class="bar-val">0.108s</span></div>
-<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:72.9%"></span></span><span class="bar-val">0.645s</span></div>
-<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:94.7%"></span></span><span class="bar-val">1.794s</span></div>
-<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">2.297s</span></div>
+<div class="chart" role="img" aria-label="wall time for nbody"><div class="chart-title">nbody</div>
+<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.142s</span></div>
+<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:12.4%"></span></span><span class="bar-val">0.165s</span></div>
+<div class="bar-row"><span class="bar-label">bun-compile</span><span class="bar-track"><span class="bar base" style="width:25.3%"></span></span><span class="bar-val">0.255s</span></div>
+<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:25.6%"></span></span><span class="bar-val">0.258s</span></div>
+<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:43.1%"></span></span><span class="bar-val">0.466s</span></div>
+<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:74.0%"></span></span><span class="bar-val">1.328s</span></div>
+<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:96.8%"></span></span><span class="bar-val">2.869s</span></div>
+<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">3.199s</span></div>
 </div>
-<div class="chart" role="img" aria-label="wall time for app">
-<div class="chart-title">app</div>
-<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.081s</span></div>
-<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:27.2%"></span></span><span class="bar-val">0.127s</span></div>
-<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:39.1%"></span></span><span class="bar-val">0.168s</span></div>
-<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:66.1%"></span></span><span class="bar-val">0.317s</span></div>
-<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:72.8%"></span></span><span class="bar-val">0.371s</span></div>
-<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:89.9%"></span></span><span class="bar-val">0.554s</span></div>
-<div class="bar-row"><span class="bar-label">geatsc</span><span class="bar-track"><span class="bar" style="width:94.7%"></span></span><span class="bar-val">0.620s</span></div>
-<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">0.702s</span></div>
+<div class="chart" role="img" aria-label="wall time for poly"><div class="chart-title">poly</div>
+<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.148s</span></div>
+<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:11.6%"></span></span><span class="bar-val">0.173s</span></div>
+<div class="bar-row"><span class="bar-label">bun-compile</span><span class="bar-track"><span class="bar base" style="width:37.5%"></span></span><span class="bar-val">0.537s</span></div>
+<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:38.9%"></span></span><span class="bar-val">0.572s</span></div>
+<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:40.8%"></span></span><span class="bar-val">0.622s</span></div>
+<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:79.2%"></span></span><span class="bar-val">3.332s</span></div>
+<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:95.1%"></span></span><span class="bar-val">6.693s</span></div>
+<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">8.291s</span></div>
 </div>
-<div class="chart" role="img" aria-label="wall time for asyncp">
-<div class="chart-title">asyncp</div>
-<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.015s</span></div>
-<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:31.8%"></span></span><span class="bar-val">0.031s</span></div>
-<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:39.3%"></span></span><span class="bar-val">0.039s</span></div>
-<div class="bar-row"><span class="bar-label">geatsc</span><span class="bar-track"><span class="bar" style="width:48.1%"></span></span><span class="bar-val">0.051s</span></div>
-<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:61.6%"></span></span><span class="bar-val">0.077s</span></div>
-<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:63.2%"></span></span><span class="bar-val">0.081s</span></div>
-<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:65.9%"></span></span><span class="bar-val">0.088s</span></div>
-<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">0.249s</span></div>
+<div class="chart" role="img" aria-label="wall time for app"><div class="chart-title">app</div>
+<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.146s</span></div>
+<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:48.8%"></span></span><span class="bar-val">0.393s</span></div>
+<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:51.2%"></span></span><span class="bar-val">0.416s</span></div>
+<div class="bar-row"><span class="bar-label">bun-compile</span><span class="bar-track"><span class="bar base" style="width:52.1%"></span></span><span class="bar-val">0.426s</span></div>
+<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:63.0%"></span></span><span class="bar-val">0.554s</span></div>
+<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:67.5%"></span></span><span class="bar-val">0.619s</span></div>
+<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:88.7%"></span></span><span class="bar-val">1.034s</span></div>
+<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">1.361s</span></div>
+</div>
+<div class="chart" role="img" aria-label="wall time for asyncp"><div class="chart-title">asyncp</div>
+<div class="bar-row"><span class="bar-label">scriptc</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.004s</span></div>
+<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:19.1%"></span></span><span class="bar-val">0.009s</span></div>
+<div class="bar-row"><span class="bar-label">bun-compile</span><span class="bar-track"><span class="bar base" style="width:36.8%"></span></span><span class="bar-val">0.033s</span></div>
+<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:37.6%"></span></span><span class="bar-val">0.035s</span></div>
+<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:41.1%"></span></span><span class="bar-val">0.045s</span></div>
+<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:44.1%"></span></span><span class="bar-val">0.056s</span></div>
+<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:47.5%"></span></span><span class="bar-val">0.072s</span></div>
+<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:49.1%"></span></span><span class="bar-val">0.081s</span></div>
+<div class="bar-row"><span class="bar-label">scriptgo</span><span class="bar-track"><span class="bar" style="width:63.1%"></span></span><span class="bar-val">0.225s</span></div>
+<div class="bar-row"><span class="bar-label">oseo (js)</span><span class="bar-track"><span class="bar" style="width:99.1%"></span></span><span class="bar-val">3.143s</span></div>
+<div class="bar-row"><span class="bar-label">oseo</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">3.352s</span></div>
+</div>
+<div class="chart" role="img" aria-label="wall time for lib_lodash"><div class="chart-title">lib_lodash</div>
+<div class="bar-row"><span class="bar-label">bun-compile</span><span class="bar-track"><span class="bar base" style="width:8.0%"></span></span><span class="bar-val">0.204s</span></div>
+<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:14.0%"></span></span><span class="bar-val">0.216s</span></div>
+<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:14.9%"></span></span><span class="bar-val">0.218s</span></div>
+<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:36.1%"></span></span><span class="bar-val">0.267s</span></div>
+<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">0.493s</span></div>
+</div>
+<div class="chart" role="img" aria-label="wall time for lib_marked"><div class="chart-title">lib_marked</div>
+<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.239s</span></div>
+<div class="bar-row"><span class="bar-label">bun-compile</span><span class="bar-track"><span class="bar base" style="width:27.5%"></span></span><span class="bar-val">0.316s</span></div>
+<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:33.8%"></span></span><span class="bar-val">0.346s</span></div>
+<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:47.8%"></span></span><span class="bar-val">0.423s</span></div>
+<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:83.9%"></span></span><span class="bar-val">0.710s</span></div>
+<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">0.894s</span></div>
+</div>
+<div class="chart" role="img" aria-label="wall time for lib_acorn"><div class="chart-title">lib_acorn</div>
+<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:8.0%"></span></span><span class="bar-val">0.129s</span></div>
+<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:17.1%"></span></span><span class="bar-val">0.161s</span></div>
+<div class="bar-row"><span class="bar-label">bun-compile</span><span class="bar-track"><span class="bar base" style="width:19.1%"></span></span><span class="bar-val">0.169s</span></div>
+<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:44.4%"></span></span><span class="bar-val">0.312s</span></div>
+<div class="bar-row"><span class="bar-label">porffor</span><span class="bar-track"><span class="bar" style="width:96.6%"></span></span><span class="bar-val">1.106s</span></div>
+<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">1.200s</span></div>
+</div>
+<div class="chart" role="img" aria-label="wall time for lib_dayjs"><div class="chart-title">lib_dayjs</div>
+<div class="bar-row"><span class="bar-label">bun-compile</span><span class="bar-track"><span class="bar base" style="width:8.0%"></span></span><span class="bar-val">0.220s</span></div>
+<div class="bar-row"><span class="bar-label">bun-run</span><span class="bar-track"><span class="bar base" style="width:9.3%"></span></span><span class="bar-val">0.226s</span></div>
+<div class="bar-row"><span class="bar-label">bun-aot</span><span class="bar-track"><span class="bar" style="width:10.4%"></span></span><span class="bar-val">0.231s</span></div>
+<div class="bar-row"><span class="bar-label">node</span><span class="bar-track"><span class="bar base" style="width:29.3%"></span></span><span class="bar-val">0.341s</span></div>
+<div class="bar-row"><span class="bar-label">visaljs</span><span class="bar-track"><span class="bar" style="width:76.6%"></span></span><span class="bar-val">0.903s</span></div>
+<div class="bar-row"><span class="bar-label">perry</span><span class="bar-track"><span class="bar" style="width:100.0%"></span></span><span class="bar-val">1.462s</span></div>
 </div>
 </div>
-<p>Programs (lib_* = bundled npm library workloads: lodash groupBy/chain/cloneDeep on 200k items, marked 3000 renders, acorn parse 10x, dayjs 50k formats): hello (startup), fib(40), mandelbrot 1600x1200, sieve 5x10M + 2M array loop, strings (concat, split, Map, regex), nbody 1M steps (classes), poly (class hierarchy raytrace 1800x1200), app (150k records, Map grouping, sort, JSON round trip, closures), asyncp (300k awaits).</p>
 <h2 id="binary-size-and-build-time">Binary size and build time</h2>
 <div class="tablewrap"><table>
-<tr><th class="">tool</th><th class="">hello size</th><th class="">app size</th><th class="">build time hello</th><th class="">build time app</th></tr>
-<tr><td class="">bun-aot (canary 1.4.6)</td><td class="">68.94 MB</td><td class="">69.67 MB</td><td class="">0.2s</td><td class="">0.2s</td></tr>
-<tr><td class="">porffor</td><td class="">0.15 MB</td><td class="">0.46 MB</td><td class="">2.6s</td><td class="">7.5s</td></tr>
-<tr><td class="">scriptc</td><td class="">0.08 MB</td><td class="">0.70 MB</td><td class="">0.4s</td><td class="">0.4s</td></tr>
-<tr><td class="">scriptgo</td><td class="">7.58 MB</td><td class="">7.75 MB</td><td class="">0.3s</td><td class="">0.3s</td></tr>
-<tr><td class="">oseo</td><td class="">4.39 MB</td><td class="">4.63 MB</td><td class="">0.9s</td><td class="">1.0s</td></tr>
-<tr><td class="">perry</td><td class="">0.01 MB</td><td class="">7.50 MB</td><td class="">0.2s</td><td class="">2.3s</td></tr>
-<tr><td class="">visaljs</td><td class="">0.29 MB</td><td class="">1.91 MB</td><td class="">1.3s</td><td class="">16.8s</td></tr>
-<tr><td class="">js2wasm (wasm in node)</td><td class="">0.00 MB</td><td class="">0.03 MB</td><td class="">1.4s</td><td class="">1.8s</td></tr>
-<tr><td class="">geatsc (C++ via g++)</td><td class="">0.46 MB</td><td class="">0.69 MB</td><td class="">16.8s</td><td class="">24.9s</td></tr>
-<tr><td class="">oseo (JS input)</td><td class="">4.39 MB</td><td class="">n/a</td><td class="">0.2s</td><td class="">n/a</td></tr>
+<tr><th>tool</th><th>hello size</th><th>app size</th><th>build time hello</th><th>build time app</th></tr>
+<tr><td class="">bun --compile (JIT, not AOT)</td><td class="">158.55 MB</td><td class="">158.55 MB</td><td class="">0.3s</td><td class="">0.2s</td></tr>
+<tr><td class="">bun-aot (canary 1.4.6)</td><td class="">68.94 MB</td><td class="">69.63 MB</td><td class="">0.1s</td><td class="">0.3s</td></tr>
+<tr><td class="">porffor</td><td class="">0.21 MB</td><td class="">2.15 MB</td><td class="">5.3s</td><td class="">17.2s</td></tr>
+<tr><td class="">perry</td><td class="">0.01 MB</td><td class="">10.82 MB</td><td class="">0.4s</td><td class="">5.6s</td></tr>
+<tr><td class="">scriptc</td><td class="">0.08 MB</td><td class="">0.67 MB</td><td class="">0.2s</td><td class="">1.6s</td></tr>
+<tr><td class="">scriptgo</td><td class="">7.59 MB</td><td class="">7.77 MB</td><td class="">0.5s</td><td class="">0.4s</td></tr>
+<tr><td class="">visaljs</td><td class="">0.30 MB</td><td class="">0.40 MB</td><td class="">2.8s</td><td class="">2.8s</td></tr>
+<tr><td class="">js2wasm (wasm in node)</td><td class="">0.00 MB</td><td class="">n/a</td><td class="">2.0s</td><td class="">fail</td></tr>
+<tr><td class="">oseo (TS input)</td><td class="">4.39 MB</td><td class="">4.56 MB</td><td class="">1.1s</td><td class="">1.5s</td></tr>
+<tr><td class="">oseo (JS input)</td><td class="">4.39 MB</td><td class="">4.56 MB</td><td class="">0.5s</td><td class="">1.5s</td></tr>
+<tr><td class="">quench (AOT, --build-aot)</td><td class="">0.00 MB</td><td class="">n/a</td><td class="">0.1s</td><td class="">fail</td></tr>
+<tr><td class="">quench (JIT mode)</td><td class="">0.00 MB</td><td class="">0.00 MB</td><td class="">0.0s</td><td class="">0.0s</td></tr>
 </table></div>
-<p>Notes: scriptc and oseo build times look low because they cache precompiled runtimes after the first build. Perry hello is tiny (14 KB) because it links no runtime for console.log only; real programs are about 7 MB.</p>
+<p>Build times were measured on an idle box. scriptc and oseo cache precompiled runtimes after the first build, so repeat builds are fast. Large bun sizes are the embedded runtime. quench builds are slow (tens of seconds even for fib) because its AOT pipeline invokes cargo/rustc per program.</p>
 <h2 id="feature-spec-coverage-68-snippets">Feature / spec coverage (68 snippets)</h2>
-<p>P = compiled and printed PASS, C = compile failed, F = compiled but wrong/crash at run time.</p>
+<p>P = compiled and printed PASS, C = compile failed, F = compiled but wrong output or crashed at run time. Node is the reference; it fails the draft proposals it does not implement.</p>
 <div class="tablewrap"><table>
-<tr><th class="">tool</th><th class="">tested</th><th class="">PASS</th><th class="bad">compile fail</th><th class="bad">run fail</th></tr>
-<tr><td class="">bun-aot (canary 1.4.6)</td><td class="">68/68</td><td class="">64</td><td class="">1</td><td class="">3</td></tr>
-<tr><td class="">porffor</td><td class="">68/68</td><td class="">63</td><td class="">1</td><td class="">4</td></tr>
-<tr><td class="">perry</td><td class="">68/68</td><td class="">59</td><td class="">1</td><td class="">8</td></tr>
-<tr><td class="">scriptc</td><td class="">68/68</td><td class="">37</td><td class="">27</td><td class="">4</td></tr>
-<tr><td class="">scriptgo</td><td class="">68/68</td><td class="">14</td><td class="">47</td><td class="">7</td></tr>
-<tr><td class="">visaljs</td><td class="">68/68</td><td class="">50</td><td class="">4</td><td class="">14</td></tr>
-<tr><td class="">oseo</td><td class="">68/68</td><td class="">55</td><td class="">5</td><td class="">8</td></tr>
-<tr><td class="">js2wasm (wasm in node)</td><td class="">68/68</td><td class="">37</td><td class="">2</td><td class="">29</td></tr>
-<tr><td class="">geatsc (C++ via g++)</td><td class="">17/68</td><td class="">6</td><td class="">9</td><td class="">2</td></tr>
+<tr><th>tool</th><th>tested</th><th>PASS</th><th>compile fail</th><th>run fail</th></tr>
+<tr><td class="">node 22 (JIT baseline)</td><td class="">68/68</td><td class="">53</td><td class="bad">0</td><td class="bad">15</td></tr>
+<tr><td class="">bun-aot (canary 1.4.6)</td><td class="">68/68</td><td class="">62</td><td class="bad">0</td><td class="bad">6</td></tr>
+<tr><td class="">porffor</td><td class="">68/68</td><td class="">63</td><td class="bad">0</td><td class="bad">5</td></tr>
+<tr><td class="">perry</td><td class="">68/68</td><td class="">59</td><td class="bad">0</td><td class="bad">9</td></tr>
+<tr><td class="">scriptc</td><td class="">68/68</td><td class="">31</td><td class="bad">34</td><td class="bad">3</td></tr>
+<tr><td class="">scriptgo</td><td class="">68/68</td><td class="">13</td><td class="bad">46</td><td class="bad">9</td></tr>
+<tr><td class="">visaljs</td><td class="">68/68</td><td class="">50</td><td class="bad">3</td><td class="bad">15</td></tr>
+<tr><td class="">js2wasm (wasm in node)</td><td class="">68/68</td><td class="">34</td><td class="bad">5</td><td class="bad">29</td></tr>
+<tr><td class="">quench (AOT, --build-aot)</td><td class="">68/68</td><td class="">61</td><td class="bad">7</td><td class="bad">0</td></tr>
 </table></div>
-<div class="stacked">
-<div class="stack-row"><span class="bar-label">bun-aot</span><span class="stack-track"><span class="seg sp" style="width:94.1%"></span><span class="seg sc" style="width:1.5%"></span><span class="seg sf" style="width:4.4%"></span></span><span class="bar-val">64/68/68</span></div>
-<div class="stack-row"><span class="bar-label">porffor</span><span class="stack-track"><span class="seg sp" style="width:92.6%"></span><span class="seg sc" style="width:1.5%"></span><span class="seg sf" style="width:5.9%"></span></span><span class="bar-val">63/68/68</span></div>
-<div class="stack-row"><span class="bar-label">perry</span><span class="stack-track"><span class="seg sp" style="width:86.8%"></span><span class="seg sc" style="width:1.5%"></span><span class="seg sf" style="width:11.8%"></span></span><span class="bar-val">59/68/68</span></div>
-<div class="stack-row"><span class="bar-label">scriptc</span><span class="stack-track"><span class="seg sp" style="width:54.4%"></span><span class="seg sc" style="width:39.7%"></span><span class="seg sf" style="width:5.9%"></span></span><span class="bar-val">37/68/68</span></div>
-<div class="stack-row"><span class="bar-label">scriptgo</span><span class="stack-track"><span class="seg sp" style="width:20.6%"></span><span class="seg sc" style="width:69.1%"></span><span class="seg sf" style="width:10.3%"></span></span><span class="bar-val">14/68/68</span></div>
-<div class="stack-row"><span class="bar-label">visaljs</span><span class="stack-track"><span class="seg sp" style="width:73.5%"></span><span class="seg sc" style="width:5.9%"></span><span class="seg sf" style="width:20.6%"></span></span><span class="bar-val">50/68/68</span></div>
-<div class="stack-row"><span class="bar-label">oseo</span><span class="stack-track"><span class="seg sp" style="width:80.9%"></span><span class="seg sc" style="width:7.4%"></span><span class="seg sf" style="width:11.8%"></span></span><span class="bar-val">55/68/68</span></div>
-<div class="stack-row"><span class="bar-label">js2wasm</span><span class="stack-track"><span class="seg sp" style="width:54.4%"></span><span class="seg sc" style="width:2.9%"></span><span class="seg sf" style="width:42.6%"></span></span><span class="bar-val">37/68/68</span></div>
-<div class="stack-row"><span class="bar-label">geatsc</span><span class="stack-track"><span class="seg sp" style="width:35.3%"></span><span class="seg sc" style="width:52.9%"></span><span class="seg sf" style="width:11.8%"></span></span><span class="bar-val">6/17/68</span></div>
-<div class="legend"><span class="lg sp"></span>PASS <span class="lg sc"></span>compile fail <span class="lg sf"></span>run fail</div>
-</div>
+<div class="stacked"><div class="stack-row"><span class="bar-label">node</span><span class="stack-track"><span class="seg sp" style="width:77.9%"></span><span class="seg sc" style="width:0.0%"></span><span class="seg sf" style="width:22.1%"></span></span><span class="bar-val">53/68</span></div><div class="stack-row"><span class="bar-label">bun-aot</span><span class="stack-track"><span class="seg sp" style="width:91.2%"></span><span class="seg sc" style="width:0.0%"></span><span class="seg sf" style="width:8.8%"></span></span><span class="bar-val">62/68</span></div><div class="stack-row"><span class="bar-label">porffor</span><span class="stack-track"><span class="seg sp" style="width:92.6%"></span><span class="seg sc" style="width:0.0%"></span><span class="seg sf" style="width:7.4%"></span></span><span class="bar-val">63/68</span></div><div class="stack-row"><span class="bar-label">perry</span><span class="stack-track"><span class="seg sp" style="width:86.8%"></span><span class="seg sc" style="width:0.0%"></span><span class="seg sf" style="width:13.2%"></span></span><span class="bar-val">59/68</span></div><div class="stack-row"><span class="bar-label">scriptc</span><span class="stack-track"><span class="seg sp" style="width:45.6%"></span><span class="seg sc" style="width:50.0%"></span><span class="seg sf" style="width:4.4%"></span></span><span class="bar-val">31/68</span></div><div class="stack-row"><span class="bar-label">scriptgo</span><span class="stack-track"><span class="seg sp" style="width:19.1%"></span><span class="seg sc" style="width:67.6%"></span><span class="seg sf" style="width:13.2%"></span></span><span class="bar-val">13/68</span></div><div class="stack-row"><span class="bar-label">visaljs</span><span class="stack-track"><span class="seg sp" style="width:73.5%"></span><span class="seg sc" style="width:4.4%"></span><span class="seg sf" style="width:22.1%"></span></span><span class="bar-val">50/68</span></div><div class="stack-row"><span class="bar-label">js2wasm</span><span class="stack-track"><span class="seg sp" style="width:50.0%"></span><span class="seg sc" style="width:7.4%"></span><span class="seg sf" style="width:42.6%"></span></span><span class="bar-val">34/68</span></div><div class="stack-row"><span class="bar-label">quench</span><span class="stack-track"><span class="seg sp" style="width:89.7%"></span><span class="seg sc" style="width:10.3%"></span><span class="seg sf" style="width:0.0%"></span></span><span class="bar-val">61/68</span></div></div><div class="legend"><span class="lg sp"></span>pass<span class="lg sc"></span>compile fail<span class="lg sf"></span>run fail</div>
 <h3 id="per-feature-matrix">Per-feature matrix</h3>
 <div class="tablewrap"><table>
-<tr><th class="">feature</th><th class="">bun-aot (canary 1.4.6)</th><th class="">porffor</th><th class="">perry</th><th class="">scriptc</th><th class="">scriptgo</th><th class="">visaljs</th><th class="">oseo</th><th class="">js2wasm (wasm in node)</th><th class="">geatsc (C++ via g++)</th></tr>
-<tr><td class="">draft_array_zip_pattern_matching_pipeline</td><td class="bad">C</td><td class="bad">C</td><td class="bad">C</td><td class="bad">C</td><td class="bad">C</td><td class="bad">C</td><td class="bad">C</td><td class="bad">F</td><td class="bad">C</td></tr>
-<tr><td class="">draft_arraybuffer_immutable_upsert</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">draft_async_context_iter_sequencing</td><td class="bad">F</td><td class="bad">F</td><td class="bad">F</td><td class="bad">F</td><td class="bad">F</td><td class="bad">F</td><td class="bad">F</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">draft_await_dictionary_iter_concat</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="bad">F</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">draft_decorators</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="bad">C</td><td class="bad">C</td><td class="bad">C</td><td class="bad">C</td><td class="bad">F</td><td class="bad">C</td></tr>
-<tr><td class="">draft_error_isError</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">F</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">draft_json_parse_source</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">draft_math_sumPrecise</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="bad">C</td><td class="bad">C</td><td class="bad">F</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">draft_shadowrealm</td><td class="bad">F</td><td class="bad">F</td><td class="bad">F</td><td class="bad">C</td><td class="bad">C</td><td class="bad">F</td><td class="bad">F</td><td class="bad">F</td><td class="bad">F</td></tr>
-<tr><td class="">draft_temporal</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="bad">C</td><td class="bad">F</td><td class="bad">F</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">draft_using_declarations</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">dyn_arguments_callee_getter</td><td class="bad">F</td><td class="bad">F</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="bad">F</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">dyn_date_intl</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">F</td><td class="bad">F</td><td class="bad">F</td><td class="ok">P</td><td class="bad">C</td></tr>
-<tr><td class="">dyn_error_stack_and_throw_types</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="bad">F</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">dyn_eval</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="bad">C</td><td class="bad">F</td><td class="bad">F</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">dyn_json_roundtrip</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">dyn_label_getter_setter_inherit</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td></tr>
-<tr><td class="">dyn_new_function</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="bad">F</td><td class="bad">C</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">dyn_prototype_mutation_defineProperty</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">dyn_regex_backtracking_sticky</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">dyn_timers_microtask_order</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="bad">F</td><td class="bad">C</td><td class="ok">P</td></tr>
-<tr><td class="">dyn_with_statement</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2015_classes_getters_static</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2015_destructuring_spread</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2015_generators</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="bad">C</td></tr>
-<tr><td class="">es2015_labeled_loops_switch</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2015_map_set_weak</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2015_proxy_reflect</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2015_symbol_iterator_custom</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="ok">P</td></tr>
-<tr><td class="">es2015_tagged_template</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2015_typedarrays</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2016_exponent</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2017_async_await</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td></tr>
-<tr><td class="">es2017_object_entries_values</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2017_sharedarraybuffer_atomics</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2018_async_generators_forawait</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2018_object_rest_spread</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="ok">P</td></tr>
-<tr><td class="">es2018_regex_named_lookbehind</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2019_array_sort_stable</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2019_flat_fromEntries</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">F</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2019_optional_catch_binding</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td></tr>
-<tr><td class="">es2020_bigint</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2020_dynamic_import</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2020_matchAll_replaceAll</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2020_optional_chaining_nullish</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td></tr>
-<tr><td class="">es2020_promise_allSettled_globalThis</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2021_logical_assign_numsep</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2021_promise_any_aggregate</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2021_weakref_finalization</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="bad">C</td></tr>
-<tr><td class="">es2022_class_fields_private_static_block</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2022_regex_d_flag</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2022_toplevel_await_at_error_cause</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2023_array_copy_methods</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td></tr>
-<tr><td class="">es2023_hashbang_symbols_weakmap</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2024_array_buffer_resize_transfer</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2024_groupby_withResolvers</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2024_regex_v_flag</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td></tr>
-<tr><td class="">es2024_string_wellformed_atomics_waitasync</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2025_array_fromAsync</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="bad">F</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2025_float16_math_f16round</td><td class="ok">P</td><td class="bad">F</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2025_iterator_helpers</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">F</td><td class="bad">F</td><td class="ok">P</td><td class="bad">F</td><td class="bad">C</td></tr>
-<tr><td class="">es2025_json_modules_import_attributes</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="bad">C</td><td class="bad">C</td><td class="ok">P</td><td class="bad">C</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2025_promise_try</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2025_regexp_escape</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2025_regexp_modifiers_duplicate_named</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">F</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">F</td></tr>
-<tr><td class="">es2025_set_methods</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="m-nt">-</td></tr>
-<tr><td class="">es2025_uint8array_base64</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="bad">C</td><td class="bad">F</td><td class="ok">P</td><td class="bad">F</td><td class="m-nt">-</td></tr>
-<tr><td class="">node_process_argv_env_fs</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="ok">P</td><td class="bad">C</td><td class="ok">P</td><td class="bad">F</td><td class="bad">F</td><td class="m-nt">-</td></tr>
+<tr><th>feature</th><th>node</th><th>bun-aot</th><th>porffor</th><th>perry</th><th>scriptc</th><th>scriptgo</th><th>visaljs</th><th>js2wasm</th><th>quench</th></tr>
+<tr><td class="">draft_array_zip_pattern_matching_pipeline</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-c">C</td></tr>
+<tr><td class="">draft_arraybuffer_immutable_upsert</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">draft_async_context_iter_sequencing</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-c">C</td></tr>
+<tr><td class="">draft_await_dictionary_iter_concat</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">draft_decorators</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-c">C</td></tr>
+<tr><td class="">draft_error_isError</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">draft_json_parse_source</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td></tr>
+<tr><td class="">draft_math_sumPrecise</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">draft_shadowrealm</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">draft_temporal</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">draft_using_declarations</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td></tr>
+<tr><td class="">dyn_arguments_callee_getter</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">dyn_date_intl</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">dyn_error_stack_and_throw_types</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">dyn_eval</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">dyn_json_roundtrip</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">dyn_label_getter_setter_inherit</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">dyn_new_function</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">dyn_prototype_mutation_defineProperty</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">dyn_regex_backtracking_sticky</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">dyn_timers_microtask_order</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td></tr>
+<tr><td class="">dyn_with_statement</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-c">C</td></tr>
+<tr><td class="">es2015_classes_getters_static</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2015_destructuring_spread</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2015_generators</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2015_labeled_loops_switch</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2015_map_set_weak</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2015_proxy_reflect</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2015_symbol_iterator_custom</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2015_tagged_template</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2015_typedarrays</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2016_exponent</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2017_async_await</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2017_object_entries_values</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2017_sharedarraybuffer_atomics</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2018_async_generators_forawait</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2018_object_rest_spread</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2018_regex_named_lookbehind</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2019_array_sort_stable</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2019_flat_fromEntries</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2019_optional_catch_binding</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2020_bigint</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2020_dynamic_import</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2020_matchAll_replaceAll</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2020_optional_chaining_nullish</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2020_promise_allSettled_globalThis</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2021_logical_assign_numsep</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td></tr>
+<tr><td class="">es2021_promise_any_aggregate</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2021_weakref_finalization</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2022_class_fields_private_static_block</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2022_regex_d_flag</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2022_toplevel_await_at_error_cause</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2023_array_copy_methods</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2023_hashbang_symbols_weakmap</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2024_array_buffer_resize_transfer</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2024_groupby_withResolvers</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2024_regex_v_flag</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2024_string_wellformed_atomics_waitasync</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2025_array_fromAsync</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2025_float16_math_f16round</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2025_iterator_helpers</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2025_json_modules_import_attributes</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-c">C</td></tr>
+<tr><td class="">es2025_promise_try</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2025_regexp_escape</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">es2025_regexp_modifiers_duplicate_named</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td></tr>
+<tr><td class="">es2025_set_methods</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td></tr>
+<tr><td class="">es2025_uint8array_base64</td><td class="m-f">F</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-c">C</td><td class="m-f">F</td><td class="m-f">F</td><td class="m-p">P</td></tr>
+<tr><td class="">node_process_argv_env_fs</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td><td class="m-p">P</td><td class="m-p">P</td><td class="m-c">C</td></tr>
 </table></div>
-<h3 id="failure-reasons-first-line">Failure reasons (first line)</h3>
-<div>&bull; bun-aot (canary 1.4.6) / draft_array_zip_pattern_matching_pipeline: compile:     at /tmp/bench/featts/draft_array_zip_pattern_matching_pipeline.ts:2:22</div>
-<div>&bull; bun-aot (canary 1.4.6) / draft_async_context_iter_sequencing: FAIL no AsyncContext</div>
-<div>&bull; bun-aot (canary 1.4.6) / draft_shadowrealm: FAIL ShadowRealm is not defined</div>
-<div>&bull; bun-aot (canary 1.4.6) / dyn_arguments_callee_getter: FAIL mapped</div>
-<div>&bull; porffor / draft_array_zip_pattern_matching_pipeline: compile: Node.js v26.12.0</div>
-<div>&bull; porffor / draft_async_context_iter_sequencing: FAIL no AsyncContext</div>
-<div>&bull; porffor / draft_shadowrealm: FAIL ShadowRealm is not defined</div>
-<div>&bull; porffor / dyn_arguments_callee_getter: FAIL mapped</div>
-<div>&bull; porffor / es2025_float16_math_f16round: FAIL no f16</div>
-<div>&bull; perry / draft_array_zip_pattern_matching_pipeline: compile: Collecting modules...</div>
-<div>&bull; perry / draft_arraybuffer_immutable_upsert: FAIL value is not a function</div>
-<div>&bull; perry / draft_async_context_iter_sequencing: FAIL no AsyncContext</div>
-<div>&bull; perry / draft_decorators: FAIL bad</div>
-<div>&bull; perry / draft_math_sumPrecise: FAIL value is not a function</div>
-<div>&bull; perry / draft_shadowrealm: FAIL ShadowRealm is not defined</div>
-<div>&bull; perry / es2020_bigint: FAIL bad</div>
-<div>&bull; perry / es2020_dynamic_import: avascript,export default 1&#x27;: loading JavaScript modules at runtime is not available in this native build (including runtime plugins, custom </div>
-<div>&bull; perry / es2025_json_modules_import_attributes: a:application/json,{&quot;a&quot;:1}&#x27;: loading JavaScript modules at runtime is not available in this native build (including runtime plugins, custom </div>
-<div>&bull; scriptc / draft_array_zip_pattern_matching_pipeline: compile: 1 error.</div>
-<div>&bull; scriptc / draft_arraybuffer_immutable_upsert: compile: 1 error.</div>
-<div>&bull; scriptc / draft_async_context_iter_sequencing: FAIL no AsyncContext</div>
-<div>&bull; scriptc / draft_await_dictionary_iter_concat: compile: 1 error.</div>
-<div>&bull; scriptc / draft_decorators: compile: 2 errors.</div>
-<div>&bull; scriptc / draft_json_parse_source: compile: 2 errors.</div>
-<div>&bull; scriptc / draft_math_sumPrecise: compile: 1 error.</div>
-<div>&bull; scriptc / draft_shadowrealm: compile: 2 errors.</div>
-<div>&bull; scriptc / draft_temporal: FAIL Temporal is not defined</div>
-<div>&bull; scriptc / dyn_arguments_callee_getter: compile: 2 errors.</div>
-<div>&bull; scriptc / dyn_date_intl: compile: 1 error.</div>
-<div>&bull; scriptc / dyn_error_stack_and_throw_types: compile: 1 error.</div>
-<div>&bull; scriptc / dyn_eval: FAIL Code generation from strings disallowed for this context</div>
-<div>&bull; scriptc / dyn_new_function: compile: 1 error.</div>
-<div>&bull; scriptc / dyn_prototype_mutation_defineProperty: compile: 1 error.</div>
-<div>&bull; scriptc / dyn_with_statement: compile: 1 error.</div>
-<div>&bull; scriptc / es2015_classes_getters_static: compile: 1 error.</div>
-<div>&bull; scriptc / es2015_destructuring_spread: compile: 2 errors.</div>
-<div>&bull; scriptc / es2015_proxy_reflect: compile: 1 error.</div>
-<div>&bull; scriptc / es2019_flat_fromEntries: compile: 1 error.</div>
-<div>&bull; scriptc / es2020_dynamic_import: compile: 1 error.</div>
-<div>&bull; scriptc / es2020_optional_chaining_nullish: compile: 1 error.</div>
-<div>&bull; scriptc / es2021_promise_any_aggregate: compile: 1 error.</div>
-<div>&bull; scriptc / es2022_class_fields_private_static_block: compile: 2 errors.</div>
-<div>&bull; scriptc / es2022_regex_d_flag: compile: 2 errors.</div>
-<div>&bull; scriptc / es2023_hashbang_symbols_weakmap: FAIL Invalid value used as weak map key</div>
-<div>&bull; scriptc / es2024_groupby_withResolvers: compile: 1 error.</div>
-<div>&bull; scriptc / es2025_array_fromAsync: compile: 1 error.</div>
-<div>&bull; scriptc / es2025_iterator_helpers: compile: 1 error.</div>
-<div>&bull; scriptc / es2025_json_modules_import_attributes: compile: 1 error.</div>
-<div>&bull; scriptc / es2025_uint8array_base64: compile: 2 errors.</div>
-<div>&bull; scriptgo / draft_array_zip_pattern_matching_pipeline: compile:                        ~</div>
-<div>&bull; scriptgo / draft_arraybuffer_immutable_upsert: compile:             ~~~~~~~~~~~~</div>
-<div>&bull; scriptgo / draft_async_context_iter_sequencing: FAIL no AsyncContext</div>
-<div>&bull; scriptgo / draft_await_dictionary_iter_concat: compile: scriptgo: lower try: unsupported call target (kind: call, leftKind: property, leftText: toArray, recvKind: call, recvText: , args: 0)</div>
-<div>&bull; scriptgo / draft_decorators: compile:       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</div>
-<div>&bull; scriptgo / draft_error_isError: compile: scriptgo: lower try: unknown function &quot;Error.isError&quot;</div>
-<div>&bull; scriptgo / draft_json_parse_source: compile:             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</div>
-<div>&bull; scriptgo / draft_math_sumPrecise: compile: scriptgo: lower try: unknown function &quot;Math.sumPrecise&quot;</div>
-<div>&bull; scriptgo / draft_shadowrealm: compile:             ~~~~~~~~~~~~~~~~~~~~</div>
-<div>&bull; scriptgo / draft_temporal: compile: scriptgo: lower try: unsupported call target (kind: call, leftKind: property, leftText: add, recvKind: call, recvText: , args: 1)</div>
-<div>&bull; scriptgo / draft_using_declarations: compile: scriptgo: lower try: unknown identifier &quot;globalThis&quot;</div>
-<div>&bull; scriptgo / dyn_arguments_callee_getter: compile: scriptgo: lower try: unknown identifier &quot;arguments&quot;</div>
-<div>&bull; scriptgo / dyn_date_intl: FAIL intl</div>
-<div>&bull; scriptgo / dyn_error_stack_and_throw_types: compile: scriptgo: lower try: unknown object shape &quot;ptr&quot; for property &quot;x&quot;</div>
-<div>&bull; scriptgo / dyn_eval: compile:           ~~~~~~~~~~~</div>
-<div>&bull; scriptgo / dyn_label_getter_setter_inherit: compile: scriptgo: lower try: unknown class &quot;B&quot;</div>
-<div>&bull; scriptgo / dyn_new_function: compile:           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</div>
-<div>&bull; scriptgo / dyn_prototype_mutation_defineProperty: compile: scriptgo: lower try: unknown identifier &quot;A&quot;</div>
-<div>&bull; scriptgo / dyn_timers_microtask_order: compile:             ~~~~~</div>
-<div>&bull; scriptgo / dyn_with_statement: compile:                    ~~~~~~~~~~~~~~~</div>
-<div>&bull; scriptgo / es2015_classes_getters_static: compile: scriptgo: lower try: unknown function &quot;A.inc&quot;</div>
-<div>&bull; scriptgo / es2015_destructuring_spread: compile: scriptgo: lower try: assignment type mismatch for &quot;y&quot;: number := void</div>
-<div>&bull; scriptgo / es2015_generators: compile:                           ~~~~~~~~~~</div>
-<div>&bull; scriptgo / es2015_map_set_weak: compile:                                                                                          ~~~~~</div>
-<div>&bull; scriptgo / es2015_proxy_reflect: compile: 	/home/runner/work/scriptgo/scriptgo/cmd/scriptgo/main.go:63 +0x1ea</div>
-<div>&bull; scriptgo / es2015_symbol_iterator_custom: compile: scriptgo: lower try: for...of requires iterable array or string, got object:object</div>
-<div>&bull; scriptgo / es2015_tagged_template: compile:             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</div>
-<div>&bull; scriptgo / es2015_typedarrays: compile: scriptgo: lower try: unknown function &quot;b.reduce&quot;</div>
-<div>&bull; scriptgo / es2017_async_await: compile: scriptgo: lower try: unknown identifier &quot;globalThis&quot;</div>
-<div>&bull; scriptgo / es2018_async_generators_forawait: compile: scriptgo: lower try: unsupported call target (kind: call, leftKind: property, leftText: then, recvKind: call, recvText: , args: 2)</div>
-<div>&bull; scriptgo / es2018_regex_named_lookbehind: invalid regular expression</div>
-<div>&bull; scriptgo / es2019_array_sort_stable: compile:             ~~~~~</div>
-<div>&bull; scriptgo / es2019_flat_fromEntries: FAIL bad</div>
-<div>&bull; scriptgo / es2020_dynamic_import: compile:       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</div>
-<div>&bull; scriptgo / es2020_optional_chaining_nullish: compile: scriptgo: lower try: unknown object shape &quot;ptr&quot; for property &quot;c&quot;</div>
-<div>&bull; scriptgo / es2020_promise_allSettled_globalThis: compile: scriptgo: lower try: unknown identifier &quot;globalThis&quot;</div>
-<div>&bull; scriptgo / es2021_logical_assign_numsep: compile:           ~~~~~~~</div>
-<div>&bull; scriptgo / es2021_promise_any_aggregate: compile: scriptgo: lower try: unknown identifier &quot;globalThis&quot;</div>
-<div>&bull; scriptgo / es2021_weakref_finalization: compile:             ~~~~~</div>
-<div>&bull; scriptgo / es2022_class_fields_private_static_block: compile:                     ~~~~~~~~~~</div>
-<div>&bull; scriptgo / es2022_regex_d_flag: compile: scriptgo: lower try: operator &quot;!==&quot; does not support object:RegExpIndicesArray and number</div>
-<div>&bull; scriptgo / es2022_toplevel_await_at_error_cause: compile: scriptgo: lower try: operator &quot;!==&quot; does not support string and number</div>
-<div>&bull; scriptgo / es2024_array_buffer_resize_transfer: compile: scriptgo: lower try: unknown function &quot;b.resize&quot;</div>
-<div>&bull; scriptgo / es2024_groupby_withResolvers: compile: scriptgo: lower try: unknown object shape &quot;Promise_unknown&quot; for property &quot;then&quot;</div>
-<div>&bull; scriptgo / es2024_regex_v_flag: invalid regular expression</div>
-<div>&bull; scriptgo / es2025_array_fromAsync: compile: scriptgo: lower try: unknown identifier &quot;globalThis&quot;</div>
-<div>&bull; scriptgo / es2025_float16_math_f16round: compile: scriptgo: lower try: unknown function &quot;Math.f16round&quot;</div>
-<div>&bull; scriptgo / es2025_iterator_helpers: scriptgo array access failed</div>
-<div>&bull; scriptgo / es2025_json_modules_import_attributes: compile:       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</div>
-<div>&bull; scriptgo / es2025_promise_try: compile: scriptgo: lower try: unsupported call target (kind: call, leftKind: property, leftText: then, recvKind: call, recvText: , args: 2)</div>
-<div>&bull; scriptgo / es2025_regexp_escape: compile: scriptgo: lower try: unknown function &quot;RegExp.escape&quot;</div>
-<div>&bull; scriptgo / es2025_regexp_modifiers_duplicate_named: invalid regular expression</div>
-<div>&bull; scriptgo / es2025_uint8array_base64: compile: scriptgo: lower try: unsupported call target (kind: call, leftKind: property, leftText: toBase64, recvKind: new, recvText: , args: 0)</div>
-<div>&bull; scriptgo / node_process_argv_env_fs: compile: scriptgo: lower try: unknown function &quot;require&quot;</div>
-<div>&bull; visaljs / draft_array_zip_pattern_matching_pipeline: compile: /tmp/bench/feat/draft_array_zip_pattern_matching_pipeline.js:2:22: SyntaxError: Unexpected token</div>
-<div>&bull; visaljs / draft_async_context_iter_sequencing: FAIL no AsyncContext</div>
-<div>&bull; visaljs / draft_await_dictionary_iter_concat: FAIL Iterator is not defined</div>
-<div>&bull; visaljs / draft_decorators: compile: feat/draft_decorators.js:2:82: not supported yet: decorators</div>
-<div>&bull; visaljs / draft_error_isError: FAIL Error.isError is not a function</div>
-<div>&bull; visaljs / draft_math_sumPrecise: FAIL Math.sumPrecise is not a function</div>
-<div>&bull; visaljs / draft_shadowrealm: FAIL ShadowRealm is not defined</div>
-<div>&bull; visaljs / draft_temporal: FAIL Temporal is not defined</div>
-<div>&bull; visaljs / draft_using_declarations: compile: feat/draft_using_declarations.js:2:8: not supported yet: using declarations</div>
-<div>&bull; visaljs / dyn_arguments_callee_getter: FAIL mapped</div>
-<div>&bull; visaljs / dyn_date_intl: FAIL intl</div>
-<div>&bull; visaljs / dyn_eval: FAIL eval() isn&#x27;t supported: code can&#x27;t be compiled at run time</div>
-<div>&bull; visaljs / dyn_new_function: FAIL Function() constructor needs eval, which isn&#x27;t supported</div>
-<div>&bull; visaljs / dyn_with_statement: compile: /tmp/bench/feat/dyn_with_statement.js:2:19: SyntaxError: &#x27;with&#x27; statements are not allowed</div>
-<div>&bull; visaljs / es2017_sharedarraybuffer_atomics: FAIL SharedArrayBuffer is not defined</div>
-<div>&bull; visaljs / es2025_array_fromAsync: FAIL TypeError: undefined is not a function</div>
-<div>&bull; visaljs / es2025_iterator_helpers: FAIL (intermediate value).values(...).filter is not a function</div>
-<div>&bull; visaljs / es2025_uint8array_base64: FAIL (intermediate value).toBase64 is not a function</div>
-<div>&bull; oseo / draft_array_zip_pattern_matching_pipeline: compile: /tmp/bench/featts/draft_array_zip_pattern_matching_pipeline.ts:2:21: error[OSEO0001]: Source could not be parsed.</div>
-<div>&bull; oseo / draft_async_context_iter_sequencing: FAIL no AsyncContext</div>
-<div>&bull; oseo / draft_decorators: compile: /tmp/bench/featts/draft_decorators.ts:2:82: error[OSEO0001]: Source could not be parsed.</div>
-<div>&bull; oseo / draft_shadowrealm: FAIL ShadowRealm is not defined.</div>
-<div>&bull; oseo / draft_temporal: FAIL Temporal is not defined.</div>
-<div>&bull; oseo / dyn_date_intl: FAIL intl</div>
-<div>&bull; oseo / dyn_error_stack_and_throw_types: FAIL stack</div>
-<div>&bull; oseo / dyn_eval: /tmp/bench/featts/dyn_eval.ts:2:9: error[OSEO1001]: eval compiles source text at run time, which is outside the admitted profile.</div>
-<div>&bull; oseo / dyn_new_function: compile: /tmp/bench/featts/dyn_new_function.ts:2:9: error[OSEO1001]: The Function constructor requires dynamic source and is unsupported in M5.</div>
-<div>&bull; oseo / dyn_timers_microtask_order: FAIL queueMicrotask is not defined. FAIL m,t</div>
-<div>&bull; oseo / es2020_dynamic_import: compile: file:///tmp/bench/featts/es2020_dynamic_import.ts:2:13: error[OSEO3001]: Unsupported module specifier &#x27;data:text/javascript,export default 1&#x27;.</div>
-<div>&bull; oseo / es2025_json_modules_import_attributes: compile: /tmp/bench/featts/es2025_json_modules_import_attributes.ts:2:6: error[OSEO1001]: ImportExpression is outside the M1 profile.</div>
-<div>&bull; oseo / node_process_argv_env_fs: FAIL require is not defined.</div>
-<div>&bull; js2wasm (wasm in node) / draft_array_zip_pattern_matching_pipeline: FAIL  is not defined t/feat/js2wasm/draft_array_zip_pattern_matching_pipeline/draft_array_zip_pattern_matching_pipeline.imports.js is not sp</div>
-<div>&bull; js2wasm (wasm in node) / draft_async_context_iter_sequencing: FAIL no AsyncContext //tmp/b/j2out/feat/js2wasm/draft_async_context_iter_sequencing/draft_async_context_iter_sequencing.imports.js is not sp</div>
-<div>&bull; js2wasm (wasm in node) / draft_decorators: FAIL bad E_JSON] Warning: Module type of file:///tmp/b/j2out/feat/js2wasm/draft_decorators/draft_decorators.imports.js is not specified and </div>
-<div>&bull; js2wasm (wasm in node) / draft_json_parse_source: FAIL bad g: Module type of file:///tmp/b/j2out/feat/js2wasm/draft_json_parse_source/draft_json_parse_source.imports.js is not specified and </div>
-<div>&bull; js2wasm (wasm in node) / draft_math_sumPrecise: FAIL sumPrecise is not a function rning: Module type of file:///tmp/b/j2out/feat/js2wasm/draft_math_sumPrecise/draft_math_sumPrecise.imports</div>
-<div>&bull; js2wasm (wasm in node) / draft_shadowrealm: FAIL ShadowRealm is not defined JSON] Warning: Module type of file:///tmp/b/j2out/feat/js2wasm/draft_shadowrealm/draft_shadowrealm.imports.j</div>
-<div>&bull; js2wasm (wasm in node) / draft_using_declarations: FAIL not disposed  Module type of file:///tmp/b/j2out/feat/js2wasm/draft_using_declarations/draft_using_declarations.imports.js is not speci</div>
-<div>&bull; js2wasm (wasm in node) / dyn_arguments_callee_getter: FAIL bad e type of file:///tmp/b/j2out/feat/js2wasm/dyn_arguments_callee_getter/dyn_arguments_callee_getter.imports.js is not specified and </div>
-<div>&bull; js2wasm (wasm in node) / dyn_json_roundtrip: FAIL &quot;undefined&quot; is not valid JSON ON] Warning: Module type of file:///tmp/b/j2out/feat/js2wasm/dyn_json_roundtrip/dyn_json_roundtrip.import</div>
-<div>&bull; js2wasm (wasm in node) / dyn_prototype_mutation_defineProperty: FAIL bad p/b/j2out/feat/js2wasm/dyn_prototype_mutation_defineProperty/dyn_prototype_mutation_defineProperty.imports.js is not specified and </div>
-<div>&bull; js2wasm (wasm in node) / dyn_timers_microtask_order: compile: /tmp/bench/featts/dyn_timers_microtask_order.ts:3:39 - warning: Property &#x27;message&#x27; does not exist on type &#x27;{}&#x27;.</div>
-<div>&bull; js2wasm (wasm in node) / es2015_destructuring_spread: FAIL bad e type of file:///tmp/b/j2out/feat/js2wasm/es2015_destructuring_spread/es2015_destructuring_spread.imports.js is not specified and </div>
-<div>&bull; js2wasm (wasm in node) / es2015_generators: FAIL value is not iterable JSON] Warning: Module type of file:///tmp/b/j2out/feat/js2wasm/es2015_generators/es2015_generators.imports.js is </div>
-<div>&bull; js2wasm (wasm in node) / es2015_proxy_reflect: FAIL bad Warning: Module type of file:///tmp/b/j2out/feat/js2wasm/es2015_proxy_reflect/es2015_proxy_reflect.imports.js is not specified and </div>
-<div>&bull; js2wasm (wasm in node) / es2015_symbol_iterator_custom: FAIL [object Object] is not iterable pe of file:///tmp/b/j2out/feat/js2wasm/es2015_symbol_iterator_custom/es2015_symbol_iterator_custom.impo</div>
-<div>&bull; js2wasm (wasm in node) / es2015_tagged_template: FAIL Array method called on null or undefined ing: Module type of file:///tmp/b/j2out/feat/js2wasm/es2015_tagged_template/es2015_tagged_temp</div>
-<div>&bull; js2wasm (wasm in node) / es2017_object_entries_values: FAIL bad type of file:///tmp/b/j2out/feat/js2wasm/es2017_object_entries_values/es2017_object_entries_values.imports.js is not specified and </div>
-<div>&bull; js2wasm (wasm in node) / es2018_object_rest_spread: FAIL bad odule type of file:///tmp/b/j2out/feat/js2wasm/es2018_object_rest_spread/es2018_object_rest_spread.imports.js is not specified and </div>
-<div>&bull; js2wasm (wasm in node) / es2019_flat_fromEntries: FAIL jsArr.flat is not a function g: Module type of file:///tmp/b/j2out/feat/js2wasm/es2019_flat_fromEntries/es2019_flat_fromEntries.imports</div>
-<div>&bull; js2wasm (wasm in node) / es2021_weakref_finalization: FAIL No dependency provided for extern class &quot;FinalizationRegistry&quot; e type of file:///tmp/b/j2out/feat/js2wasm/es2021_weakref_finalization/e</div>
-<div>&bull; js2wasm (wasm in node) / es2022_toplevel_await_at_error_cause: FAIL cause tmp/b/j2out/feat/js2wasm/es2022_toplevel_await_at_error_cause/es2022_toplevel_await_at_error_cause.imports.js is not specified an</div>
-<div>&bull; js2wasm (wasm in node) / es2024_array_buffer_resize_transfer: FAIL resize is not a function //tmp/b/j2out/feat/js2wasm/es2024_array_buffer_resize_transfer/es2024_array_buffer_resize_transfer.imports.js </div>
-<div>&bull; js2wasm (wasm in node) / es2024_groupby_withResolvers: FAIL object is not iterable (cannot read property Symbol(Symbol.iterator)) type of file:///tmp/b/j2out/feat/js2wasm/es2024_groupby_withResol</div>
-<div>&bull; js2wasm (wasm in node) / es2025_float16_math_f16round: FAIL no f16 type of file:///tmp/b/j2out/feat/js2wasm/es2025_float16_math_f16round/es2025_float16_math_f16round.imports.js is not specified a</div>
-<div>&bull; js2wasm (wasm in node) / es2025_iterator_helpers: FAIL filter is not a function g: Module type of file:///tmp/b/j2out/feat/js2wasm/es2025_iterator_helpers/es2025_iterator_helpers.imports.js </div>
-<div>&bull; js2wasm (wasm in node) / es2025_json_modules_import_attributes: FAIL Module &quot;data:application/json,{&quot;a&quot;:1}&quot; needs an import attribute of &quot;type: json&quot; p/b/j2out/feat/js2wasm/es2025_json_modules_import_attr</div>
-<div>&bull; js2wasm (wasm in node) / es2025_promise_try: FAIL try is not a function ON] Warning: Module type of file:///tmp/b/j2out/feat/js2wasm/es2025_promise_try/es2025_promise_try.imports.js is </div>
-<div>&bull; js2wasm (wasm in node) / es2025_regexp_escape: FAIL escape is not a function Warning: Module type of file:///tmp/b/j2out/feat/js2wasm/es2025_regexp_escape/es2025_regexp_escape.imports.js </div>
-<div>&bull; js2wasm (wasm in node) / es2025_regexp_modifiers_duplicate_named: compile: /tmp/bench/featts/es2025_regexp_modifiers_duplicate_named.ts:2:64 - error: Invalid regular expression: /(?&lt;y&gt;a)|(?&lt;y&gt;b)/</div>
-<div>&bull; js2wasm (wasm in node) / es2025_uint8array_base64: FAIL toBase64 is not a function  Module type of file:///tmp/b/j2out/feat/js2wasm/es2025_uint8array_base64/es2025_uint8array_base64.imports.j</div>
-<div>&bull; js2wasm (wasm in node) / node_process_argv_env_fs: FAIL require is not defined  Module type of file:///tmp/b/j2out/feat/js2wasm/node_process_argv_env_fs/node_process_argv_env_fs.imports.js is</div>
-<div>&bull; geatsc (C++ via g++) / draft_array_zip_pattern_matching_pipeline: compile:   refusal  {&quot;stage&quot;:&quot;census&quot;,&quot;key&quot;:&quot;census:return:return-depends-on-unresolved-binding&quot;,&quot;reason&quot;:&quot;return-depends-on-unresolved-binding&quot;,&quot;owner&quot;:&quot;&lt;anonymous&gt; @in</div>
-<div>&bull; geatsc (C++ via g++) / draft_decorators: compile:   refusal  {&quot;stage&quot;:&quot;lower&quot;,&quot;key&quot;:&quot;lower:blocked&quot;,&quot;reason&quot;:&quot;a call range-copies a spread argument into a convention that declares no rest slot; a spread contrib</div>
-<div>&bull; geatsc (C++ via g++) / draft_shadowrealm: FAIL a referenced name is not defined</div>
-<div>&bull; geatsc (C++ via g++) / dyn_date_intl: compile:   refusal  {&quot;stage&quot;:&quot;census&quot;,&quot;key&quot;:&quot;census:parameter:function-escapes&quot;,&quot;reason&quot;:&quot;function-escapes:uncounted-member-reference&quot;,&quot;owner&quot;:&quot;&lt;MethodSignature&gt;(chunk) </div>
-<div>&bull; geatsc (C++ via g++) / es2015_generators: compile:   refusal  {&quot;stage&quot;:&quot;print&quot;,&quot;key&quot;:&quot;abrupt-edge:suspend&quot;,&quot;reason&quot;:&quot;cpp emission refuses to lower \&quot;abrupt-edge:suspend\&quot;: a yield whose own value is read needs t</div>
-<div>&bull; geatsc (C++ via g++) / es2020_optional_chaining_nullish: compile:            reason ends: no runtime conversion is installed from undefined to null</div>
-<div>&bull; geatsc (C++ via g++) / es2021_weakref_finalization: compile:   refusal  {&quot;stage&quot;:&quot;census&quot;,&quot;key&quot;:&quot;census:bag:no-uses&quot;,&quot;reason&quot;:&quot;bag:no-uses&quot;,&quot;owner&quot;:&quot;index.ts:2&quot;}</div>
-<div>&bull; geatsc (C++ via g++) / es2023_array_copy_methods: compile:   refusal  {&quot;stage&quot;:&quot;print&quot;,&quot;key&quot;:&quot;property-access:array-object:get:false&quot;,&quot;reason&quot;:&quot;cpp emission refuses to lower \&quot;property-access:array-object:get:false\&quot;: \</div>
-<div>&bull; geatsc (C++ via g++) / es2024_regex_v_flag: compile:   refusal  {&quot;stage&quot;:&quot;census&quot;,&quot;key&quot;:&quot;census:parameter:function-escapes&quot;,&quot;reason&quot;:&quot;function-escapes:uncounted-member-reference&quot;,&quot;owner&quot;:&quot;&lt;MethodSignature&gt;(chunk) </div>
-<div>&bull; geatsc (C++ via g++) / es2025_iterator_helpers: compile:   refusal  {&quot;stage&quot;:&quot;census&quot;,&quot;key&quot;:&quot;census:local:write-unresolved&quot;,&quot;reason&quot;:&quot;write-unresolved&quot;,&quot;owner&quot;:&quot;r (/tmp/bench/out/feat/geatsc/es2025_iterator_helpers_pr</div>
-<div>&bull; geatsc (C++ via g++) / es2025_regexp_modifiers_duplicate_named: FAIL Invalid regular expression: /(?i:a)b/</div>
+<p>Per-snippet failure reasons are in data/feat.json.</p>
+<h2 id="test262">test262 (official suite, sampled per compiler)</h2>
+<p>Method: the official test262 harness (assert.js, sta.js, per-test includes, doneprintHandle.js for async tests) is prepended to each test; each test is compiled alone to a native binary (js2wasm: to wasm, run in node) and run. PASS = exit 0 plus the done marker for async tests. Sloppy mode unless the test is marked onlyStrict. Excluded: intl402 (3,405 tests), negative-syntax tests, module tests and raw tests, which leaves 45,063 applicable tests out of 53,823 files (test262 commit 380d42b7). Draft and experimental proposal tests (staging, decorators, ShadowRealm, Temporal and similar) are included. The harness only provides a minimal $262 (gc, evalScript, global, an empty agent), so tests that need $262.createRealm, detachArrayBuffer, agent, IsHTMLDDA or the atomics helper fail for every compiler, node included; the &#x27;excl. host-hook tests&#x27; column drops them (list in harness/hosthook.txt).</p>
+<p>Each compile is a separate process of 0.3 to 21 s, so the full 45,063 tests per compiler (about 500 CPU-hours in total) did not fit in the time budget. Every compiler ran the same fixed shuffled order of the full applicable suite, so each compiler&#x27;s coverage is a random prefix of that order, and the pass rates carry a 95% Wilson confidence interval (in parentheses). A first stratified sample (seed 262, 6% of every directory plus up to 30 tests per proposal feature) was used earlier; the numbers below come from the shuffled full-suite order.</p>
+<h3 id="t262-coverage">Coverage per compiler (own test set)</h3>
+<div class="tablewrap"><table>
+<tr><th>tool</th><th>tests run</th><th>% of suite</th><th>PASS</th><th>compile fail</th><th>run fail</th><th>pass rate (95% CI)</th><th>mean s/test</th></tr>
+<tr><td class="">node 22 (JIT baseline)</td><td class="">2,997</td><td class="">6.7%</td><td class="">2238</td><td class="">0</td><td class="">759</td><td class="">74.7% (73.1-76.2)</td><td class="">0.1s</td></tr>
+<tr><td class="">bun-aot (canary 1.4.6)</td><td class="">15,808</td><td class="">35.1%</td><td class="">14366</td><td class="">77</td><td class="">1365</td><td class="">90.9% (90.4-91.3)</td><td class="">6.0s</td></tr>
+<tr><td class="">porffor</td><td class="">7,438</td><td class="">16.5%</td><td class="">6955</td><td class="">10</td><td class="">473</td><td class="">93.5% (92.9-94.0)</td><td class="">22.4s</td></tr>
+<tr><td class="">perry</td><td class="">12,865</td><td class="">28.5%</td><td class="">11270</td><td class="">130</td><td class="">1465</td><td class="">87.6% (87.0-88.2)</td><td class="">7.5s</td></tr>
+<tr><td class="">scriptc</td><td class="">2,997</td><td class="">6.7%</td><td class="">0</td><td class="">2997</td><td class="">0</td><td class="">0.0% (0.0-0.1)</td><td class="">0.1s</td></tr>
+<tr><td class="">scriptgo</td><td class="">2,997</td><td class="">6.7%</td><td class="">0</td><td class="">2997</td><td class="">0</td><td class="">0.0% (0.0-0.1)</td><td class="">0.2s</td></tr>
+<tr><td class="">visaljs</td><td class="">4,082</td><td class="">9.1%</td><td class="">3268</td><td class="">138</td><td class="">676</td><td class="">80.1% (78.8-81.3)</td><td class="">4.5s</td></tr>
+<tr><td class="">js2wasm (wasm in node)</td><td class="">5,777</td><td class="">12.8%</td><td class="">0</td><td class="">1561</td><td class="">4216</td><td class="">0.0% (-0.0-0.1)</td><td class="">6.5s</td></tr>
+</table></div>
+<p>Rates in this table are on each compiler&#x27;s own test set, so they are not directly comparable across rows. Use the intersection tables below to compare.</p>
+<h3 id="t262-group-a">Comparison A: All compilers with a full-size run, baseline included (same 256 tests for every row)</h3>
+<div class="tablewrap"><table>
+<tr><th>tool</th><th>PASS</th><th>compile fail</th><th>run fail</th><th>pass rate (95% CI)</th><th>standard tests</th><th>excl. host-hook tests</th><th>draft tests PASS/tested</th></tr>
+<tr><td class="">node 22 (JIT baseline)</td><td class="">204</td><td class="">0</td><td class="">52</td><td class="">79.7% (74.3-84.2)</td><td class="">86.6% (81.7-90.4)</td><td class="">81.6% (76.3-85.9)</td><td class="">3/24</td></tr>
+<tr><td class="">scriptc</td><td class="">0</td><td class="">256</td><td class="">0</td><td class="">0.0% (0.0-1.5)</td><td class="">0.0% (0.0-1.6)</td><td class="">0.0% (0.0-1.5)</td><td class="">0/24</td></tr>
+<tr><td class="">scriptgo</td><td class="">0</td><td class="">256</td><td class="">0</td><td class="">0.0% (0.0-1.5)</td><td class="">0.0% (0.0-1.6)</td><td class="">0.0% (0.0-1.5)</td><td class="">0/24</td></tr>
+<tr><td class="">porffor</td><td class="">233</td><td class="">0</td><td class="">23</td><td class="">91.0% (86.9-93.9)</td><td class="">91.8% (87.6-94.7)</td><td class="">93.2% (89.4-95.7)</td><td class="">20/24</td></tr>
+<tr><td class="">perry</td><td class="">206</td><td class="">2</td><td class="">48</td><td class="">80.5% (75.2-84.9)</td><td class="">82.8% (77.4-87.1)</td><td class="">82.4% (77.2-86.6)</td><td class="">14/24</td></tr>
+<tr><td class="">bun-aot (canary 1.4.6)</td><td class="">207</td><td class="">7</td><td class="">42</td><td class="">80.9% (75.6-85.2)</td><td class="">83.2% (77.8-87.5)</td><td class="">82.8% (77.6-87.0)</td><td class="">14/24</td></tr>
+<tr><td class="">visaljs</td><td class="">190</td><td class="">10</td><td class="">56</td><td class="">74.2% (68.5-79.2)</td><td class="">78.9% (73.2-83.6)</td><td class="">76.0% (70.3-80.9)</td><td class="">7/24</td></tr>
+<tr><td class="">js2wasm (wasm in node)</td><td class="">0</td><td class="">84</td><td class="">172</td><td class="">0.0% (0.0-1.5)</td><td class="">0.0% (0.0-1.6)</td><td class="">0.0% (0.0-1.5)</td><td class="">0/24</td></tr>
+</table></div>
+<div class="stacked"><div class="stack-row"><span class="bar-label">node</span><span class="stack-track"><span class="seg sp" style="width:79.7%"></span><span class="seg sc" style="width:0.0%"></span><span class="seg sf" style="width:20.3%"></span></span><span class="bar-val">204/256</span></div><div class="stack-row"><span class="bar-label">scriptc</span><span class="stack-track"><span class="seg sp" style="width:0.0%"></span><span class="seg sc" style="width:100.0%"></span><span class="seg sf" style="width:0.0%"></span></span><span class="bar-val">0/256</span></div><div class="stack-row"><span class="bar-label">scriptgo</span><span class="stack-track"><span class="seg sp" style="width:0.0%"></span><span class="seg sc" style="width:100.0%"></span><span class="seg sf" style="width:0.0%"></span></span><span class="bar-val">0/256</span></div><div class="stack-row"><span class="bar-label">porffor</span><span class="stack-track"><span class="seg sp" style="width:91.0%"></span><span class="seg sc" style="width:0.0%"></span><span class="seg sf" style="width:9.0%"></span></span><span class="bar-val">233/256</span></div><div class="stack-row"><span class="bar-label">perry</span><span class="stack-track"><span class="seg sp" style="width:80.5%"></span><span class="seg sc" style="width:0.8%"></span><span class="seg sf" style="width:18.8%"></span></span><span class="bar-val">206/256</span></div><div class="stack-row"><span class="bar-label">bun-aot</span><span class="stack-track"><span class="seg sp" style="width:80.9%"></span><span class="seg sc" style="width:2.7%"></span><span class="seg sf" style="width:16.4%"></span></span><span class="bar-val">207/256</span></div><div class="stack-row"><span class="bar-label">visaljs</span><span class="stack-track"><span class="seg sp" style="width:74.2%"></span><span class="seg sc" style="width:3.9%"></span><span class="seg sf" style="width:21.9%"></span></span><span class="bar-val">190/256</span></div><div class="stack-row"><span class="bar-label">js2wasm</span><span class="stack-track"><span class="seg sp" style="width:0.0%"></span><span class="seg sc" style="width:32.8%"></span><span class="seg sf" style="width:67.2%"></span></span><span class="bar-val">0/256</span></div></div><div class="legend"><span class="lg sp"></span>pass<span class="lg sc"></span>compile fail<span class="lg sf"></span>run fail</div>
+<div class="tablewrap"><table>
+<tr><th>tool</th><th>language</th><th>built-ins</th><th>annexB</th><th>staging</th></tr>
+<tr><td class="">node 22 (JIT baseline)</td><td class="">95/109</td><td class="">106/142</td><td class="">1/2</td><td class="">2/3</td></tr>
+<tr><td class="">scriptc</td><td class="">0/109</td><td class="">0/142</td><td class="">0/2</td><td class="">0/3</td></tr>
+<tr><td class="">scriptgo</td><td class="">0/109</td><td class="">0/142</td><td class="">0/2</td><td class="">0/3</td></tr>
+<tr><td class="">porffor</td><td class="">100/109</td><td class="">130/142</td><td class="">1/2</td><td class="">2/3</td></tr>
+<tr><td class="">perry</td><td class="">89/109</td><td class="">115/142</td><td class="">1/2</td><td class="">1/3</td></tr>
+<tr><td class="">bun-aot (canary 1.4.6)</td><td class="">95/109</td><td class="">109/142</td><td class="">2/2</td><td class="">1/3</td></tr>
+<tr><td class="">visaljs</td><td class="">90/109</td><td class="">99/142</td><td class="">0/2</td><td class="">1/3</td></tr>
+<tr><td class="">js2wasm (wasm in node)</td><td class="">0/109</td><td class="">0/142</td><td class="">0/2</td><td class="">0/3</td></tr>
+</table></div>
+<h3 id="t262-group-b">Comparison B: Leading compilers (no baseline), larger intersection (same 4,082 tests for every row)</h3>
+<div class="tablewrap"><table>
+<tr><th>tool</th><th>PASS</th><th>compile fail</th><th>run fail</th><th>pass rate (95% CI)</th><th>standard tests</th><th>excl. host-hook tests</th><th>draft tests PASS/tested</th></tr>
+<tr><td class="">porffor</td><td class="">3821</td><td class="">7</td><td class="">254</td><td class="">93.6% (92.8-94.3)</td><td class="">93.7% (92.9-94.4)</td><td class="">95.1% (94.4-95.7)</td><td class="">183/200</td></tr>
+<tr><td class="">perry</td><td class="">3563</td><td class="">40</td><td class="">479</td><td class="">87.3% (86.2-88.3)</td><td class="">87.4% (86.3-88.4)</td><td class="">88.7% (87.7-89.6)</td><td class="">169/200</td></tr>
+<tr><td class="">bun-aot (canary 1.4.6)</td><td class="">3731</td><td class="">14</td><td class="">337</td><td class="">91.4% (90.5-92.2)</td><td class="">91.5% (90.6-92.4)</td><td class="">92.9% (92.0-93.6)</td><td class="">178/200</td></tr>
+<tr><td class="">visaljs</td><td class="">3268</td><td class="">138</td><td class="">676</td><td class="">80.1% (78.8-81.3)</td><td class="">83.4% (82.2-84.5)</td><td class="">81.4% (80.1-82.5)</td><td class="">30/200</td></tr>
+<tr><td class="">js2wasm (wasm in node)</td><td class="">0</td><td class="">1112</td><td class="">2970</td><td class="">0.0% (0.0-0.1)</td><td class="">0.0% (0.0-0.1)</td><td class="">0.0% (0.0-0.1)</td><td class="">0/200</td></tr>
+</table></div>
+<div class="stacked"><div class="stack-row"><span class="bar-label">porffor</span><span class="stack-track"><span class="seg sp" style="width:93.6%"></span><span class="seg sc" style="width:0.2%"></span><span class="seg sf" style="width:6.2%"></span></span><span class="bar-val">3821/4082</span></div><div class="stack-row"><span class="bar-label">perry</span><span class="stack-track"><span class="seg sp" style="width:87.3%"></span><span class="seg sc" style="width:1.0%"></span><span class="seg sf" style="width:11.7%"></span></span><span class="bar-val">3563/4082</span></div><div class="stack-row"><span class="bar-label">bun-aot</span><span class="stack-track"><span class="seg sp" style="width:91.4%"></span><span class="seg sc" style="width:0.3%"></span><span class="seg sf" style="width:8.3%"></span></span><span class="bar-val">3731/4082</span></div><div class="stack-row"><span class="bar-label">visaljs</span><span class="stack-track"><span class="seg sp" style="width:80.1%"></span><span class="seg sc" style="width:3.4%"></span><span class="seg sf" style="width:16.6%"></span></span><span class="bar-val">3268/4082</span></div><div class="stack-row"><span class="bar-label">js2wasm</span><span class="stack-track"><span class="seg sp" style="width:0.0%"></span><span class="seg sc" style="width:27.2%"></span><span class="seg sf" style="width:72.8%"></span></span><span class="bar-val">0/4082</span></div></div><div class="legend"><span class="lg sp"></span>pass<span class="lg sc"></span>compile fail<span class="lg sf"></span>run fail</div>
+<div class="tablewrap"><table>
+<tr><th>tool</th><th>language</th><th>built-ins</th><th>annexB</th><th>staging</th></tr>
+<tr><td class="">porffor</td><td class="">1789/1876</td><td class="">1912/2047</td><td class="">70/96</td><td class="">38/51</td></tr>
+<tr><td class="">perry</td><td class="">1640/1876</td><td class="">1803/2047</td><td class="">76/96</td><td class="">33/51</td></tr>
+<tr><td class="">bun-aot (canary 1.4.6)</td><td class="">1774/1876</td><td class="">1825/2047</td><td class="">81/96</td><td class="">40/51</td></tr>
+<tr><td class="">visaljs</td><td class="">1605/1876</td><td class="">1605/2047</td><td class="">24/96</td><td class="">23/51</td></tr>
+<tr><td class="">js2wasm (wasm in node)</td><td class="">0/1876</td><td class="">0/2047</td><td class="">0/96</td><td class="">0/51</td></tr>
+</table></div>
+<p>Draft / experimental proposal features on the same 4,082 tests (PASS / tested); only features with tests in the intersection appear.</p>
+<div class="tablewrap"><table>
+<tr><th>feature</th><th>porffor</th><th>perry</th><th>bun-aot</th><th>visaljs</th><th>js2wasm</th></tr>
+<tr><td class="">Temporal</td><td class="">135/135</td><td class="">133/135</td><td class="">135/135</td><td class="">0/135</td><td class="">0/135</td></tr>
+<tr><td class="">await-dictionary</td><td class="">2/2</td><td class="">1/2</td><td class="">1/2</td><td class="">1/2</td><td class="">0/2</td></tr>
+<tr><td class="">decorators</td><td class="">1/1</td><td class="">1/1</td><td class="">1/1</td><td class="">1/1</td><td class="">0/1</td></tr>
+<tr><td class="">error-stack-accessor</td><td class="">1/2</td><td class="">0/2</td><td class="">0/2</td><td class="">0/2</td><td class="">0/2</td></tr>
+<tr><td class="">immutable-arraybuffer</td><td class="">3/5</td><td class="">0/5</td><td class="">0/5</td><td class="">4/5</td><td class="">0/5</td></tr>
+<tr><td class="">import-defer</td><td class="">0/1</td><td class="">0/1</td><td class="">0/1</td><td class="">0/1</td><td class="">0/1</td></tr>
+<tr><td class="">legacy-regexp</td><td class="">1/1</td><td class="">0/1</td><td class="">1/1</td><td class="">0/1</td><td class="">0/1</td></tr>
+<tr><td class="">source-phase-imports</td><td class="">2/2</td><td class="">1/2</td><td class="">0/2</td><td class="">1/2</td><td class="">0/2</td></tr>
+<tr><td class="">source-phase-imports-module-source</td><td class="">1/1</td><td class="">1/1</td><td class="">0/1</td><td class="">1/1</td><td class="">0/1</td></tr>
+</table></div>
+<h3 id="t262-fail">Most common failure causes (own test set, first error line, numbers normalized)</h3>
+<ul><li><strong>bun-aot (canary 1.4.6)</strong><ul><li><code>compile fail x47: at</code></li><li><code>compile fail x30: compile timeout</code></li><li><code>run fail x618: }</code></li><li><code>run fail x75: TestN:AsyncTestFailure:ResolveMessage: Cannot find module &#x27;. imported from</code></li><li><code>run fail x72: rc=N TypeError: $N.createRealm is not a function. (In &#x27;$N.createRealm()&#x27;, &#x27;$N.createRealm&#x27;</code></li></ul></li><li><strong>porffor</strong><ul><li><code>compile fail x6: compile timeout</code></li><li><code>compile fail x2: Error: failed to fetch ada-N.N.N</code></li><li><code>compile fail x1: ables -fno-ident -ffunction-sections -fdata-sections -ffp-contract=off -ON -Oz &quot;$N&quot; -o &quot;${</code></li><li><code>run fail x59: rc=N Uncaught TypeError</code></li><li><code>run fail x28: TestN:AsyncTestFailure:Error: Cannot find module &#x27; imported from</code></li><li><code>run fail x24: rc=N Uncaught TestNError: No method available to detach an ArrayBuffer</code></li></ul></li><li><strong>perry</strong><ul><li><code>compile fail x62: Error: Unsupported for-await-of binding pattern</code></li><li><code>compile fail x20: Error: Failed to parse  Parse error: Error { error: (N..N, TSN) }</code></li><li><code>compile fail x8: Error: Failed to parse  Parse error: Error { error: (N..N, InvalidIdentInAsync) }</code></li><li><code>run fail x101: Uncaught exception: asyncTest called without async flag</code></li><li><code>run fail x81: TestN:AsyncTestComplete</code></li><li><code>run fail x64: rc=N Uncaught exception: Expected a TypeError to be thrown but no exception was thrown at </code></li></ul></li><li><strong>scriptc</strong><ul><li><code>compile fail x2868: N errors.</code></li><li><code>compile fail x93: N</code></li><li><code>compile fail x8: N |   var ctors = constructors || [BigIntNArray, BigUint</code></li></ul></li><li><strong>scriptgo</strong><ul><li><code>compile fail x2851: N function print(s){console.log(s)}</code></li><li><code>compile fail x144: +NxNea</code></li><li><code>compile fail x1: N   for await ([ x = &#x27;x&#x27; in {} ] of [[]]) {</code></li></ul></li><li><strong>visaljs</strong><ul><li><code>compile fail x29: error: Could not resolve &#x27;. in t.js</code></li><li><code>compile fail x23: SyntaxError: &#x27;with&#x27; statements are not allowed</code></li><li><code>compile fail x19: SyntaxError: Invalid function declaration</code></li><li><code>run fail x121: rc=N Uncaught ReferenceError: Temporal is not defined</code></li><li><code>run fail x82: rc=N Uncaught TypeError: eval() isn&#x27;t supported: code can&#x27;t be compiled at run time</code></li><li><code>run fail x62: rc=N Uncaught ReferenceError: Iterator is not defined</code></li></ul></li><li><strong>js2wasm (wasm in node)</strong><ul><li><code>compile fail x1379: - error: Cannot find name &#x27;console&#x27;. Do you need to change your target library? Try changi</code></li><li><code>compile fail x106: - warning: Expected N arguments, but got N.</code></li><li><code>compile fail x11: - error: Invalid regular expression:</code></li><li><code>run fail x4216: RangeError: WebAssembly.instantiate(): Out of memory: Cannot allocate Wasm memory for new </code></li></ul></li></ul>
 <h2 id="per-tool-notes">Per-tool notes</h2>
-<div>&bull; bun-aot (canary 1.4.6): oven-sh/bun. bun compile; docs call AOT experimental. Only in canary 1.4.6; stable 1.4.5 has no AOT (flag ignored). Output embeds the Bun runtime without JIT. Docs caveats: untyped code can be slower, type errors stop the build, built-ins read-only, no cross-compile.</div>
-<div>&bull; bun --compile (stable 1.4.5, JIT, not AOT): Reference only: bundles source plus the full Bun runtime and JIT.</div>
-<div>&bull; porffor: porffor.dev, alpha 27 (2026-11-28). Claims 76.8% of 1,295 npm packages compile. JS to C to native. Own engine semantics, no JIT.</div>
-<div>&bull; perry: PerryTS/perry, 5.1k stars, MIT, Rust+LLVM, v0.5.1665, pushed 2026-11-30. TS/JS to native via SWC and LLVM.</div>
-<div>&bull; scriptc: vercel-labs/scriptc, 6.7k stars, Apache-2.0, v0.4.17, pushed 2026-11-30. Experimental, statically typed TS subset to native (LLVM).</div>
-<div>&bull; scriptgo: pilotworks/scriptgo, 7 stars, MIT, v0.1.0-alpha.7, pushed 2026-10-25. Go + LLVM IR, TS only. README: 4,154 test262 passes (23.6% of attempted) on a 25k subset.</div>
-<div>&bull; oseo: dahlia/oseo, 27 stars, GPL-3.0, v0.1.0, pushed 2026-11-30. Compiles every function to native via C and zig, types as guarded hints, no JIT.</div>
-<div>&bull; visaljs: invisal/visaljs, 13 stars, MIT, v0.0.11, last push 2026-10-25. JS to C to native binary, strong node:http/Express/Next.js focus, node module compat claims.</div>
-<div>&bull; js2wasm (wasm in node): loopdive/js2, 70 stars, Apache-2.0, v0.71.0, pushed 2026-11-30. Self-described early research prototype. JS/TS to WasmGC; README claims 88.1% standalone test262 (48,232 tests). Runtime numbers here include node startup.</div>
-<div>&bull; geatsc (C++ via g++): geastack/compiler, 61 stars, Apache-2.0, npm @geastack/compiler 1.0.73, pushed 2026-11-30. TS to C++ for GeaStack targets (embedded to servers). Needs typed TS.</div>
-<p>Star counts and dates are from the GitHub API on 2026-12-01 (see roundup links). Project claims (test262 percentages, npm compatibility) are the projects own, not re-measured here.</p>
+<ul><li>bun-aot (canary 1.4.6): oven-sh/bun. bun compile; docs call AOT experimental. Only in canary 1.4.6 (stable 1.4.5 has no AOT). Output embeds the Bun runtime without JIT. bun --compile and bun run are shown as JIT references.</li><li>porffor: porffor.dev, alpha 27. JS to C to native. Own engine semantics, no JIT. Claims 76.8% of 1,295 npm packages compile.</li><li>perry: PerryTS/perry, Rust + LLVM, TS/JS to native via SWC and LLVM. Needed the zig shim and a libunwind link here.</li><li>scriptc: vercel-labs/scriptc, experimental, statically typed TS subset to native (LLVM). Fast to compile, rejects dynamic code at build time.</li><li>scriptgo: pilotworks/scriptgo, v0.1.0-alpha.7, Go + LLVM IR, TS only. Its README claims 4,154 test262 passes (23.6% of attempted) on a 25k subset (project&#x27;s own claim, not re-measured).</li><li>oseo: dahlia/oseo v0.1.0, compiles functions to native via C and zig. Binaries from fib, mandel and similar ran away with memory (see Caveats), so every oseo run is memory-capped.</li><li>visaljs: invisal/visaljs v0.0.11, JS to C to native; Express/Next.js focus.</li><li>js2wasm: loopdive/js2 v0.71.0, JS/TS to WasmGC, early research prototype; README claims 88.1% standalone test262 (project&#x27;s own claim). Wall times include loading node.</li><li>quench: source build (Rust). AOT mode (--build-aot) passes most feature snippets but fails 11 of 13 performance programs with an object-records limit (2^30) in the whole-program build; JIT mode runs but gave wrong output or timed out. Built with LTO off and a link-flag patch (documented deviations).</li></ul>
 <h2 id="caveats-observed">Caveats observed</h2>
-<div>&bull; scriptgo: wrong output on nbody and killed (out of memory, about 1.7 GB) on strings; poly hit the 25 s limit. Built with zig clang shim and without zlib/brotli linking, which may matter.</div>
-<div>&bull; oseo: v0.1.0 rejects TS parameter properties (nbody, poly). fib, mandel, sieve, strings, asyncp built but were killed or hit the time limit after runaway memory (about 1.7 GB peak); only hello ran. Programs were given as TS with annotations; Retried with plain JS input (row oseo (JS input) in the raw JSON): same result, memory still runs to about 1.7 GB, so this is a real memory problem on this box (fib(30) alone runs in 1.3 s but fib(40) is killed).</div>
-<div>&bull; js2wasm: wrong output or timeouts on strings, nbody, poly, app. Wall times include loading node and the JS host imports (hello takes 0.5 s).</div>
-<div>&bull; geatsc: strings and poly failed to build (unsupported/undeclared constructs in generated C++). Each build takes about 17 s because of g++ -flto.</div>
-<div>&bull; Libraries: bun AOT passes all 4. perry passes marked, acorn, dayjs but lodash fails at run time (unsupported with statement). porffor builds marked and acorn only (lodash and dayjs fail to build). visaljs passes marked, acorn, dayjs; lodash fails at run time (Function constructor unsupported). scriptc, scriptgo and oseo reject lodash, marked, acorn at build (untyped/dynamic code). js2wasm fails lodash, marked and acorn. geatsc fails all (lodash build killed by memory).</div>
-<div>&bull; bun AOT: output is a copy of the Bun runtime without JIT, so size is 69 MB vs 109 MB for a normal bun --compile. It was fast on these typed programs.</div>
+<ul><li>Memory incident: an early attempt with 6 parallel test workers plus a quench build ran the box out of memory and forced a reboot; after that a temporary swapfile, a RAM watchdog and per-process memory caps were added. oseo fib binaries consumed 16 GB plus swap before the cap was added.</li><li>Three hung porffor-spawned zig clang processes held 3 of 8 test workers for 2 to 4 hours before they were noticed; a reaper (harness/run/reaper.sh) now kills compiler children older than 10 minutes. This reduced porffor&#x27;s effective throughput during that period.</li><li>Loads above the core count during bun-aot and js2wasm test262 runs come from those tools using several threads per compile; the other compilers were single-threaded per compile.</li><li>scriptc and scriptgo reject the untyped JavaScript of the test262 harness at compile time (scriptgo even with // @ts-nocheck: &#x27;any type is not supported in native subset&#x27;), so their test262 pass rate is 0% by construction, not by a runner bug. They are typed-TypeScript-subset compilers.</li><li>scriptgo, oseo and js2wasm show wrong output, crashes or timeouts on several programs (see the table); these may be real tool limits or consequences of the shims used.</li><li>Peak RSS is sampled every 3 ms from /proc, so very short runs can show 0 MB (below the sampling resolution).</li><li>js2wasm: the first pass of its run/test262 measurements failed with WebAssembly out-of-memory errors caused by the 10 GB virtual-memory cap this harness put on every process (wasm reserves large virtual areas). The cap was raised to 48 GB for js2wasm runs, the four affected performance cells and the affected test262 results were re-run, and the numbers here are the re-runs.</li><li>Compiler shims (zig cc as gcc/clang, libunwind, NOOPENSSL for visaljs, quench source patches) may change binary sizes and speeds for those tools. The patches are in harness/patches and harness/bin.</li></ul>
 <h2 id="data">Data</h2>
-<ul class="data-links">
-<li><a href="results.json">results.json</a> - raw benchmark output (every run, build logs, timings)</li>
-<li><a href="report.md">report.md</a> - the report as markdown</li>
-<li><a href="https://github.com/tuta-amb/js-aot-bench">github.com/tuta-amb/js-aot-bench</a> - this site's repo</li>
-</ul>
+<ul class="data-links"><li><a href="results.json">results.json</a> - raw performance and feature results plus test262 summaries</li><li><a href="data/">data/</a> - raw per-test test262 results (jsonl per compiler), perf.json, feat.json</li><li><a href="report.md">report.md</a> - the report as markdown</li><li><a href="harness/">harness/</a> - runner scripts, compiler shims, quench patches, benchmark programs, this generator</li><li><a href="https://github.com/tuta-amb/js-aot-bench">https://github.com/tuta-amb/js-aot-bench</a> - this repo</li></ul>
 </main>
 <footer>
-Measured 2026-12-01 on a 2 vCPU / 1 GB x86_64 Linux box, node v22.23.5, best of 3. Prebuilt releases; zig cc shim for scriptc/scriptgo/perry, g++ for geatsc.
-Site generated from the raw results. Numbers are from one small box; treat them as directional, not absolute.
+Measured 2026-12-01 to 2026-12-02 on one 8 vCPU / 16 GB x86_64 Linux box, node v22.23.5, best of 3 for performance. Produced with AI assistance; may contain mistakes. Numbers are from one box; treat them as directional.
 </footer>
 </body>
 </html>

@@ -4,7 +4,7 @@ export function runProc(cmd,args,{cwd,timeout=60000,env}={}) {
   return new Promise(res=>{
     const t0=performance.now(); let out='',err='',peak=0,done=false,timedOut=false;
     const capkb=(typeof timeout==='object'?0:0)||0;
-    const useCap=!arguments[2]||arguments[2].cap!==false; const kb=(arguments[2]&&arguments[2].capkb)||10485760;
+    const useCap=!arguments[2]||arguments[2].cap!==false; const kb=(arguments[2]&&arguments[2].capkb)||((args||[]).some(a=>String(a).includes('j2run'))?50331648:10485760);
     const sc=useCap?['sh',['-c','ulimit -v '+kb+'; exec "$@"','sh',cmd,...args]]:[cmd,args];
     const p=spawn(sc[0],sc[1],{cwd,env:env||process.env,stdio:['ignore','pipe','pipe']});
     p.stdout.on('data',d=>{ if(out.length<20000) out+=d }); p.stderr.on('data',d=>{ if(err.length<20000) err+=d });
