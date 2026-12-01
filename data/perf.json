@@ -1,0 +1,2945 @@
+{
+ "perf|node|hello": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 28,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.045,
+   "rss": 43,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-run|hello": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 28,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.007,
+   "rss": 8.7,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-compile|hello": {
+  "build": {
+   "rc": 0,
+   "wall": 0.31,
+   "size": 158550360,
+   "err": "   [4ms]  bundle  1 modules\n [300ms] compile  out\n"
+  },
+  "run": {
+   "wall": 0.006,
+   "rss": 8.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-aot|hello": {
+  "build": {
+   "rc": 0,
+   "wall": 0.14,
+   "size": 68943064,
+   "err": "   [39ms]  bundle  1 module\n    [7ms]   check  1 line\n   [82ms] compile  out  68.9 MB\n         build id  6376fd491e93fdbc66a5c5fe5363d0ef\n"
+  },
+  "run": {
+   "wall": 0.007,
+   "rss": 10.9,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|porffor|hello": {
+  "build": {
+   "rc": 0,
+   "wall": 5.32,
+   "size": 213400,
+   "err": "         1ms  parsed\n        49ms  generated IR\n        32ms  rendered C\n      5138ms  compiled C to native (using clang)\n[5.2s] compiled hello.js -> out (213.4KB)\n"
+  },
+  "run": {
+   "wall": 0.002,
+   "rss": 0,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|perry|hello": {
+  "build": {
+   "rc": 0,
+   "wall": 0.36,
+   "size": 12816,
+   "err": "perry: in-process LLVM backend active (LLVM 22.1.8)\n"
+  },
+  "run": {
+   "wall": 0.002,
+   "rss": 0,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptc|hello": {
+  "build": {
+   "rc": 0,
+   "wall": 0.22,
+   "size": 82992,
+   "err": "/root/jsbench/work/scriptc/hello/out\n"
+  },
+  "run": {
+   "wall": 0.002,
+   "rss": 0,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptgo|hello": {
+  "build": {
+   "rc": 0,
+   "wall": 0.52,
+   "size": 7590752,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.002,
+   "rss": 0,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|oseo|hello": {
+  "build": {
+   "rc": 0,
+   "wall": 1.12,
+   "size": 4391728,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.002,
+   "rss": 0,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|oseo-js|hello": {
+  "build": {
+   "rc": 0,
+   "wall": 0.46,
+   "size": 4391728,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.002,
+   "rss": 0,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|visaljs|hello": {
+  "build": {
+   "rc": 0,
+   "wall": 2.82,
+   "size": 297768,
+   "err": " 6 dead values\n      • infer-types: proved 8 objects, 1 boolean, 3 strings\n ✓ 📝 Emitted 244 lines of C code (13.2 kB)  15ms\n ✓ 📚 Runtime libraries ready (cached ⚡)  735ms\n ✓ 🔨 Compiled the binary with clang 22.1.8 (-O2, stripped)  387ms\n\n 🎉 Built out in 2.02s: 297.8 kB, fits on a floppy disk 💾\n"
+  },
+  "run": {
+   "wall": 0.003,
+   "rss": 0,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|js2wasm|hello": {
+  "build": {
+   "rc": 0,
+   "wall": 1.97,
+   "size": 169,
+   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
+  },
+  "run": {
+   "wall": 1.011,
+   "rss": 174,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|quench|hello": {
+  "build": {
+   "rc": 0,
+   "wall": 0.07,
+   "size": 1968,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.002,
+   "rss": 0,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|node|fib": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 90,
+   "err": ""
+  },
+  "run": {
+   "wall": 2.083,
+   "rss": 48.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-run|fib": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 90,
+   "err": ""
+  },
+  "run": {
+   "wall": 1.187,
+   "rss": 19.7,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-compile|fib": {
+  "build": {
+   "rc": 0,
+   "wall": 0.28,
+   "size": 158550360,
+   "err": "  [10ms]  bundle  1 modules\n [269ms] compile  out\n"
+  },
+  "run": {
+   "wall": 1.159,
+   "rss": 17.3,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-aot|fib": {
+  "build": {
+   "rc": 0,
+   "wall": 0.19,
+   "size": 68943064,
+   "err": "   [58ms]  bundle  1 module\n   [26ms]   check  4 lines\n   [99ms] compile  out  68.9 MB\n         build id  5e8e25f63c4254e855f4838510c03b80\n"
+  },
+  "run": {
+   "wall": 0.486,
+   "rss": 15.1,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|porffor|fib": {
+  "build": {
+   "rc": 0,
+   "wall": 8.61,
+   "size": 962640,
+   "err": "         0ms  parsed\n        66ms  generated IR\n        43ms  rendered C\n      8467ms  compiled C to native (using clang)\n[8.6s] compiled fib.js -> out (962.6KB)\n"
+  },
+  "run": {
+   "wall": 1.836,
+   "rss": 1.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|perry|fib": {
+  "build": {
+   "rc": 0,
+   "wall": 5.79,
+   "size": 10122640,
+   "err": "odegen: whole-program facts done in 0.0s (resident 68 MiB)\n[perry] codegen: module options (resident 68 MiB)\n[perry] codegen: module options done in 0.0s (resident 68 MiB)\nperry: in-process LLVM backend active (LLVM 22.1.8)\n[perry] codegen: modules finished 1/1 (100%; 0.0 min elapsed; ETA ~0.0 min)\n"
+  },
+  "run": {
+   "wall": 0.895,
+   "rss": 5.3,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptc|fib": {
+  "build": {
+   "rc": 0,
+   "wall": 0.43,
+   "size": 109160,
+   "err": "/root/jsbench/work/scriptc/fib/out\n"
+  },
+  "run": {
+   "wall": 0.482,
+   "rss": 1.9,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptgo|fib": {
+  "build": {
+   "rc": 0,
+   "wall": 0.37,
+   "size": 7591880,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.619,
+   "rss": 1.5,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|oseo|fib": {
+  "build": {
+   "rc": 0,
+   "wall": 1.65,
+   "size": 4400312,
+   "err": ""
+  },
+  "run": {
+   "wall": 28.845,
+   "rss": 6142.3,
+   "rc": 1,
+   "timeout": false,
+   "out": "",
+   "err": "fib.ts:1:1: error[OSEO2001]: Environment allocation failed.\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|oseo-js|fib": {
+  "build": {
+   "rc": 0,
+   "wall": 0.55,
+   "size": 4400280,
+   "err": ""
+  },
+  "run": {
+   "wall": 31.475,
+   "rss": 6142.3,
+   "rc": 1,
+   "timeout": false,
+   "out": "",
+   "err": "fib.js:1:1: error[OSEO2001]: Binding cell allocation failed.\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|visaljs|fib": {
+  "build": {
+   "rc": 0,
+   "wall": 3.57,
+   "size": 298248,
+   "err": "ators\n      • unbox: unboxed 4 bools, 2 int32s, 20 doubles, 1 return value\n ✓ 📝 Emitted 374 lines of C code (16.6 kB)  16ms\n ✓ 📚 Runtime libraries ready (cached ⚡)  807ms\n ✓ 🔨 Compiled the binary with clang 22.1.8 (-O2, stripped)  1.08s\n\n 🎉 Built out in 2.78s: 298.2 kB, fits on a floppy disk 💾\n"
+  },
+  "run": {
+   "wall": 0.945,
+   "rss": 2.6,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|js2wasm|fib": {
+  "build": {
+   "rc": 0,
+   "wall": 2.1,
+   "size": 242,
+   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
+  },
+  "run": {
+   "wall": 2.172,
+   "rss": 170.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|quench|fib": {
+  "build": {
+   "rc": 0,
+   "wall": 21.29,
+   "size": 7120,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.002,
+   "rss": 0,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|node|mandel": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 427,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.292,
+   "rss": 50.5,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-run|mandel": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 427,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.246,
+   "rss": 21.3,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-compile|mandel": {
+  "build": {
+   "rc": 0,
+   "wall": 0.45,
+   "size": 158550360,
+   "err": "  [29ms]  bundle  1 modules\n [421ms] compile  out\n"
+  },
+  "run": {
+   "wall": 0.245,
+   "rss": 19.3,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-aot|mandel": {
+  "build": {
+   "rc": 0,
+   "wall": 0.2,
+   "size": 68943064,
+   "err": "   [51ms]  bundle  1 module\n   [31ms]   check  16 lines\n  [104ms] compile  out  68.9 MB\n         build id  946b538e227ce93798f575c6ef621015\n"
+  },
+  "run": {
+   "wall": 0.248,
+   "rss": 14.9,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|porffor|mandel": {
+  "build": {
+   "rc": 0,
+   "wall": 9.12,
+   "size": 969688,
+   "err": "         1ms  parsed\n        70ms  generated IR\n        48ms  rendered C\n      8935ms  compiled C to native (using clang)\n[9.1s] compiled mandel.js -> out (969.7KB)\n"
+  },
+  "run": {
+   "wall": 0.784,
+   "rss": 1.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|perry|mandel": {
+  "build": {
+   "rc": 0,
+   "wall": 5.76,
+   "size": 10113792,
+   "err": "odegen: whole-program facts done in 0.0s (resident 65 MiB)\n[perry] codegen: module options (resident 65 MiB)\n[perry] codegen: module options done in 0.0s (resident 65 MiB)\nperry: in-process LLVM backend active (LLVM 22.1.8)\n[perry] codegen: modules finished 1/1 (100%; 0.0 min elapsed; ETA ~0.0 min)\n"
+  },
+  "run": {
+   "wall": 0.232,
+   "rss": 5.2,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptc|mandel": {
+  "build": {
+   "rc": 0,
+   "wall": 0.95,
+   "size": 83672,
+   "err": "/root/jsbench/work/scriptc/mandel/out\n"
+  },
+  "run": {
+   "wall": 0.161,
+   "rss": 1.6,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptgo|mandel": {
+  "build": {
+   "rc": 0,
+   "wall": 0.51,
+   "size": 7592640,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.449,
+   "rss": 1.5,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|oseo|mandel": {
+  "build": {
+   "rc": 0,
+   "wall": 0.7,
+   "size": 4423152,
+   "err": ""
+  },
+  "run": {
+   "wall": 55.334,
+   "rss": 4711.5,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|oseo-js|mandel": {
+  "build": {
+   "rc": 0,
+   "wall": 0.73,
+   "size": 4423080,
+   "err": ""
+  },
+  "run": {
+   "wall": 55.56,
+   "rss": 4711.4,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|visaljs|mandel": {
+  "build": {
+   "rc": 0,
+   "wall": 2.23,
+   "size": 298152,
+   "err": "d 24 number operators\n      • unbox: unboxed 4 int32s, 23 doubles, 5 bools\n ✓ 📝 Emitted 344 lines of C code (15.8 kB)  14ms\n ✓ 📚 Runtime libraries ready (cached ⚡)  268ms\n ✓ 🔨 Compiled the binary with clang 22.1.8 (-O2, stripped)  348ms\n\n 🎉 Built out in 1.49s: 298.2 kB, fits on a floppy disk 💾\n"
+  },
+  "run": {
+   "wall": 0.228,
+   "rss": 2.5,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|js2wasm|mandel": {
+  "build": {
+   "rc": 0,
+   "wall": 2.18,
+   "size": 488,
+   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
+  },
+  "run": {
+   "wall": 1.475,
+   "rss": 167.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|node|sieve": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 455,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.65,
+   "rss": 97.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-run|sieve": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 455,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.78,
+   "rss": 71.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-compile|sieve": {
+  "build": {
+   "rc": 0,
+   "wall": 0.28,
+   "size": 158550360,
+   "err": "   [7ms]  bundle  1 modules\n [268ms] compile  out\n"
+  },
+  "run": {
+   "wall": 0.683,
+   "rss": 69.4,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-aot|sieve": {
+  "build": {
+   "rc": 0,
+   "wall": 0.17,
+   "size": 69230040,
+   "err": "   [46ms]  bundle  1 module\n   [19ms]   check  18 lines\n  [100ms] compile  out  69.2 MB\n         build id  c7a0f34dbe3fa85bedd9f1e4eb8c0588\n"
+  },
+  "run": {
+   "wall": 0.602,
+   "rss": 70.3,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|porffor|sieve": {
+  "build": {
+   "rc": 0,
+   "wall": 14.13,
+   "size": 1650160,
+   "err": "         1ms  parsed\n       110ms  generated IR\n        56ms  rendered C\n     13929ms  compiled C to native (using clang)\n[14.1s] compiled sieve.js -> out (1.7MB)\n"
+  },
+  "run": {
+   "wall": 1.108,
+   "rss": 94.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|perry|sieve": {
+  "build": {
+   "rc": 0,
+   "wall": 5.48,
+   "size": 10291160,
+   "err": "odegen: whole-program facts done in 0.0s (resident 70 MiB)\n[perry] codegen: module options (resident 70 MiB)\n[perry] codegen: module options done in 0.0s (resident 70 MiB)\nperry: in-process LLVM backend active (LLVM 22.1.8)\n[perry] codegen: modules finished 1/1 (100%; 0.0 min elapsed; ETA ~0.0 min)\n"
+  },
+  "run": {
+   "wall": 0.712,
+   "rss": 55.7,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptc|sieve": {
+  "build": {
+   "rc": 0,
+   "wall": 0.47,
+   "size": 281872,
+   "err": "/root/jsbench/work/scriptc/sieve/out\n"
+  },
+  "run": {
+   "wall": 0.458,
+   "rss": 11.6,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptgo|sieve": {
+  "build": {
+   "rc": 0,
+   "wall": 0.39,
+   "size": 7604120,
+   "err": ""
+  },
+  "run": {
+   "wall": 2.968,
+   "rss": 65.5,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|oseo|sieve": {
+  "build": {
+   "rc": 0,
+   "wall": 0.96,
+   "size": 4448976,
+   "err": ""
+  },
+  "run": {
+   "wall": 60.287,
+   "rss": 4787.6,
+   "rc": "timeout",
+   "timeout": true,
+   "out": "",
+   "err": "",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|oseo-js|sieve": {
+  "build": {
+   "rc": 0,
+   "wall": 0.92,
+   "size": 4449096,
+   "err": ""
+  },
+  "run": {
+   "wall": 60.288,
+   "rss": 5157.8,
+   "rc": "timeout",
+   "timeout": true,
+   "out": "",
+   "err": "",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|visaljs|sieve": {
+  "build": {
+   "rc": 0,
+   "wall": 2.24,
+   "size": 373032,
+   "err": "rison\n      • unbox: unboxed 6 int32s, 15 doubles, 5 bools, 1 return value\n ✓ 📝 Emitted 418 lines of C code (19.4 kB)  15ms\n ✓ 📚 Runtime libraries ready (cached ⚡)  243ms\n ✓ 🔨 Compiled the binary with clang 22.1.8 (-O2, stripped)  477ms\n\n 🎉 Built out in 1.57s: 373.0 kB, fits on a floppy disk 💾\n"
+  },
+  "run": {
+   "wall": 0.918,
+   "rss": 57.7,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|js2wasm|sieve": {
+  "build": {
+   "rc": 0,
+   "wall": 2.09,
+   "size": 3530,
+   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
+  },
+  "run": {
+   "wall": 12.59,
+   "rss": 529.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|node|strings": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 441,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.207,
+   "rss": 101.6,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-run|strings": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 441,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.249,
+   "rss": 66.3,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-compile|strings": {
+  "build": {
+   "rc": 0,
+   "wall": 0.23,
+   "size": 158550360,
+   "err": "   [5ms]  bundle  1 modules\n [215ms] compile  out\n"
+  },
+  "run": {
+   "wall": 0.226,
+   "rss": 64.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-aot|strings": {
+  "build": {
+   "rc": 0,
+   "wall": 0.2,
+   "size": 69271000,
+   "err": "   [52ms]  bundle  1 module\n   [20ms]   check  15 lines\n  [121ms] compile  out  69.3 MB\n         build id  03dbd3a7ff0c32abed0ddf689e77da2b\n"
+  },
+  "run": {
+   "wall": 0.077,
+   "rss": 41.6,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|porffor|strings": {
+  "build": {
+   "rc": 0,
+   "wall": 18.15,
+   "size": 2355472,
+   "err": "         1ms  parsed\n       214ms  generated IR\n       120ms  rendered C\n     17776ms  compiled C to native (using clang)\n[18.1s] compiled strings.js -> out (2.4MB)\n"
+  },
+  "run": {
+   "wall": 0.112,
+   "rss": 27.1,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|perry|strings": {
+  "build": {
+   "rc": 0,
+   "wall": 5.69,
+   "size": 11277736,
+   "err": "odegen: whole-program facts done in 0.0s (resident 70 MiB)\n[perry] codegen: module options (resident 70 MiB)\n[perry] codegen: module options done in 0.0s (resident 70 MiB)\nperry: in-process LLVM backend active (LLVM 22.1.8)\n[perry] codegen: modules finished 1/1 (100%; 0.0 min elapsed; ETA ~0.0 min)\n"
+  },
+  "run": {
+   "wall": 0.183,
+   "rss": 50.9,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptc|strings": {
+  "build": {
+   "rc": 0,
+   "wall": 0.4,
+   "size": 303496,
+   "err": "/root/jsbench/work/scriptc/strings/out\n"
+  },
+  "run": {
+   "wall": 0.046,
+   "rss": 18.2,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptgo|strings": {
+  "build": {
+   "rc": 0,
+   "wall": 7.69,
+   "size": 7613448,
+   "err": ""
+  },
+  "run": {
+   "wall": 8.267,
+   "rss": 10234.5,
+   "rc": "sig:SIGABRT",
+   "timeout": false,
+   "out": "",
+   "err": "scriptgo string allocation failed\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|oseo|strings": {
+  "build": {
+   "rc": 0,
+   "wall": 1.78,
+   "size": 4447872,
+   "err": ""
+  },
+  "run": {
+   "wall": 5.217,
+   "rss": 6141.3,
+   "rc": 1,
+   "timeout": false,
+   "out": "",
+   "err": "strings.ts:2:34: error[OSEO2001]: String allocation failed.\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|oseo-js|strings": {
+  "build": {
+   "rc": 0,
+   "wall": 0.86,
+   "size": 4447864,
+   "err": ""
+  },
+  "run": {
+   "wall": 5.466,
+   "rss": 6141.2,
+   "rc": 1,
+   "timeout": false,
+   "out": "",
+   "err": "strings.js:2:32: error[OSEO2001]: String allocation failed.\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|visaljs|strings": {
+  "build": {
+   "rc": 0,
+   "wall": 4.07,
+   "size": 456136,
+   "err": "implified 1 comparison\n      • unbox: unboxed 4 int32s, 3 bools, 2 doubles\n ✓ 📝 Emitted 455 lines of C code (22.2 kB)  26ms\n ✓ 📚 Runtime libraries ready (cached ⚡)  1.07s\n ✓ 🔨 Compiled the binary with clang 22.1.8 (-O2, stripped)  617ms\n\n 🎉 Built out in 2.85s: 456.1 kB, fits on a floppy disk 💾\n"
+  },
+  "run": {
+   "wall": 0.193,
+   "rss": 26.9,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|js2wasm|strings": {
+  "build": {
+   "rc": 0,
+   "wall": 2.25,
+   "size": 2761,
+   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
+  },
+  "run": {
+   "wall": 1.327,
+   "rss": 176.5,
+   "rc": 1,
+   "timeout": false,
+   "out": "",
+   "err": "                   ^\n\nRangeError: WebAssembly.instantiate(): Out of memory: Cannot allocate Wasm memory for new instance\n    at lazyllhttp (node:internal/deps/undici/undici:6054:32)\n\nNode.js v22.23.5\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|node|nbody": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 2655,
+   "err": ""
+  },
+  "run": {
+   "wall": 1.328,
+   "rss": 51.9,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-run|nbody": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 2655,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.258,
+   "rss": 24,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-compile|nbody": {
+  "build": {
+   "rc": 0,
+   "wall": 0.51,
+   "size": 158550360,
+   "err": "  [29ms]  bundle  1 modules\n [476ms] compile  out\n"
+  },
+  "run": {
+   "wall": 0.255,
+   "rss": 21.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-aot|nbody": {
+  "build": {
+   "rc": 0,
+   "wall": 0.23,
+   "size": 69381720,
+   "err": "   [52ms]  bundle  1 module\n   [24ms]   check  74 lines\n  [140ms] compile  out  69.4 MB\n         build id  7058a4a79ef5e47ff82623e44d7bd582\n"
+  },
+  "run": {
+   "wall": 0.165,
+   "rss": 16.1,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|porffor|nbody": {
+  "build": {
+   "rc": 0,
+   "wall": 10.65,
+   "size": 1299096,
+   "err": "         2ms  parsed\n       101ms  generated IR\n        58ms  rendered C\n     10419ms  compiled C to native (using clang)\n[10.6s] compiled nbody.js -> out (1.3MB)\n"
+  },
+  "run": {
+   "wall": 2.869,
+   "rss": 2.3,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|perry|nbody": {
+  "build": {
+   "rc": 0,
+   "wall": 6.69,
+   "size": 10393368,
+   "err": "odegen: whole-program facts done in 0.1s (resident 68 MiB)\n[perry] codegen: module options (resident 68 MiB)\n[perry] codegen: module options done in 0.0s (resident 68 MiB)\nperry: in-process LLVM backend active (LLVM 22.1.8)\n[perry] codegen: modules finished 1/1 (100%; 0.0 min elapsed; ETA ~0.0 min)\n"
+  },
+  "run": {
+   "wall": 0.466,
+   "rss": 7,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptc|nbody": {
+  "build": {
+   "rc": 0,
+   "wall": 1.24,
+   "size": 301928,
+   "err": "/root/jsbench/work/scriptc/nbody/out\n"
+  },
+  "run": {
+   "wall": 0.142,
+   "rss": 2.1,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptgo|nbody": {
+  "build": {
+   "rc": 0,
+   "wall": 0.51,
+   "size": 7613752,
+   "err": ""
+  },
+  "run": {
+   "wall": 1.671,
+   "rss": 2.4,
+   "rc": 0,
+   "timeout": false,
+   "out": "-0.169075164\n-0.168833802\n",
+   "err": "",
+   "n": 3,
+   "correct": false
+  }
+ },
+ "perf|oseo|nbody": {
+  "build": {
+   "rc": 1,
+   "wall": 0.31,
+   "size": 0,
+   "err": "nbody.ts:1:26: error[OSEO1001]: This TypeScript syntax requires runtime transformation.\n"
+  },
+  "run": null
+ },
+ "perf|oseo-js|nbody": {
+  "build": {
+   "rc": 0,
+   "wall": 2.38,
+   "size": 4686000,
+   "err": ""
+  },
+  "run": {
+   "wall": 60.285,
+   "rss": 5424.4,
+   "rc": "timeout",
+   "timeout": true,
+   "out": "",
+   "err": "",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|visaljs|nbody": {
+  "build": {
+   "rc": 0,
+   "wall": 3.3,
+   "size": 389456,
+   "err": "ths\n      • unbox: unboxed 6 bools, 20 doubles, 2 int32s, 1 return value\n ✓ 📝 Emitted 1,422 lines of C code (67.5 kB)  19ms\n ✓ 📚 Runtime libraries ready (cached ⚡)  255ms\n ✓ 🔨 Compiled the binary with clang 22.1.8 (-O2, stripped)  1.51s\n\n 🎉 Built out in 2.66s: 389.5 kB, fits on a floppy disk 💾\n"
+  },
+  "run": {
+   "wall": 3.199,
+   "rss": 7.5,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|js2wasm|nbody": {
+  "build": {
+   "rc": 0,
+   "wall": 2.51,
+   "size": 6527,
+   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
+  },
+  "run": {
+   "wall": 1.267,
+   "rss": 179.3,
+   "rc": 1,
+   "timeout": false,
+   "out": "",
+   "err": "                   ^\n\nRangeError: WebAssembly.instantiate(): Out of memory: Cannot allocate Wasm memory for new instance\n    at lazyllhttp (node:internal/deps/undici/undici:6054:32)\n\nNode.js v22.23.5\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|node|poly": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 2357,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.622,
+   "rss": 54.2,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-run|poly": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 2357,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.572,
+   "rss": 43.9,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-compile|poly": {
+  "build": {
+   "rc": 0,
+   "wall": 0.19,
+   "size": 158550360,
+   "err": "   [6ms]  bundle  1 modules\n [175ms] compile  out\n"
+  },
+  "run": {
+   "wall": 0.537,
+   "rss": 41.4,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-aot|poly": {
+  "build": {
+   "rc": 0,
+   "wall": 0.23,
+   "size": 69246424,
+   "err": "   [59ms]  bundle  1 module\n   [24ms]   check  97 lines\n  [140ms] compile  out  69.2 MB\n         build id  b6d0eda523220b48bc9791d7283892a1\n"
+  },
+  "run": {
+   "wall": 0.148,
+   "rss": 15.5,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|porffor|poly": {
+  "build": {
+   "rc": 0,
+   "wall": 11.84,
+   "size": 1298000,
+   "err": "         1ms  parsed\n        96ms  generated IR\n        81ms  rendered C\n     11623ms  compiled C to native (using clang)\n[11.8s] compiled poly.js -> out (1.3MB)\n"
+  },
+  "run": {
+   "wall": 6.693,
+   "rss": 3.1,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|perry|poly": {
+  "build": {
+   "rc": 0,
+   "wall": 5.99,
+   "size": 10413456,
+   "err": "odegen: whole-program facts done in 0.0s (resident 71 MiB)\n[perry] codegen: module options (resident 71 MiB)\n[perry] codegen: module options done in 0.0s (resident 71 MiB)\nperry: in-process LLVM backend active (LLVM 22.1.8)\n[perry] codegen: modules finished 1/1 (100%; 0.0 min elapsed; ETA ~0.0 min)\n"
+  },
+  "run": {
+   "wall": 3.332,
+   "rss": 16.2,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptc|poly": {
+  "build": {
+   "rc": 0,
+   "wall": 0.44,
+   "size": 131432,
+   "err": "/root/jsbench/work/scriptc/poly/out\n"
+  },
+  "run": {
+   "wall": 0.173,
+   "rss": 2.1,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptgo|poly": {
+  "build": {
+   "rc": 0,
+   "wall": 0.4,
+   "size": 7609816,
+   "err": ""
+  },
+  "run": {
+   "wall": 60.004,
+   "rss": 23.2,
+   "rc": "timeout",
+   "timeout": true,
+   "out": "",
+   "err": "",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|oseo|poly": {
+  "build": {
+   "rc": 1,
+   "wall": 0.34,
+   "size": 0,
+   "err": "poly.ts:1:25: error[OSEO1001]: This TypeScript syntax requires runtime transformation.\n"
+  },
+  "run": null
+ },
+ "perf|oseo-js|poly": {
+  "build": {
+   "rc": 0,
+   "wall": 2.04,
+   "size": 4641240,
+   "err": ""
+  },
+  "run": {
+   "wall": 28.277,
+   "rss": 6142.3,
+   "rc": 1,
+   "timeout": false,
+   "out": "",
+   "err": "poly.js:79:19: error[OSEO2001]: Binding cell allocation failed.\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|visaljs|poly": {
+  "build": {
+   "rc": 0,
+   "wall": 3.49,
+   "size": 394448,
+   "err": " number fast paths\n      • unbox: unboxed 29 bools, 4 int32s, 8 doubles\n ✓ 📝 Emitted 2,512 lines of C code (118.7 kB)  28ms\n ✓ 📚 Runtime libraries ready (cached ⚡)  246ms\n ✓ 🔨 Compiled the binary with clang 22.1.8 (-O2, stripped)  1.63s\n\n 🎉 Built out in 2.78s: 394.4 kB, fits on a floppy disk 💾\n"
+  },
+  "run": {
+   "wall": 8.291,
+   "rss": 7.7,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|js2wasm|poly": {
+  "build": {
+   "rc": 0,
+   "wall": 2.32,
+   "size": 5011,
+   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
+  },
+  "run": {
+   "wall": 1.206,
+   "rss": 179.2,
+   "rc": 1,
+   "timeout": false,
+   "out": "",
+   "err": "                   ^\n\nRangeError: WebAssembly.instantiate(): Out of memory: Cannot allocate Wasm memory for new instance\n    at lazyllhttp (node:internal/deps/undici/undici:6054:32)\n\nNode.js v22.23.5\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|node|app": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 1149,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.619,
+   "rss": 159.2,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-run|app": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 1149,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.393,
+   "rss": 138.9,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-compile|app": {
+  "build": {
+   "rc": 0,
+   "wall": 0.25,
+   "size": 158550360,
+   "err": "   [6ms]  bundle  1 modules\n [234ms] compile  out\n"
+  },
+  "run": {
+   "wall": 0.426,
+   "rss": 139.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-aot|app": {
+  "build": {
+   "rc": 0,
+   "wall": 0.27,
+   "size": 69631576,
+   "err": "   [58ms]  bundle  1 module\n   [66ms]   check  51 lines\n  [129ms] compile  out  69.6 MB\n         build id  3595fb439063c8b414e16d3ff1c84c14\n"
+  },
+  "run": {
+   "wall": 0.416,
+   "rss": 118.6,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|porffor|app": {
+  "build": {
+   "rc": 0,
+   "wall": 17.24,
+   "size": 2146720,
+   "err": "         1ms  parsed\n       153ms  generated IR\n        79ms  rendered C\n     16973ms  compiled C to native (using clang)\n[17.2s] compiled app.js -> out (2.1MB)\n"
+  },
+  "run": {
+   "wall": 1.034,
+   "rss": 134,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|perry|app": {
+  "build": {
+   "rc": 0,
+   "wall": 5.64,
+   "size": 10822664,
+   "err": "odegen: whole-program facts done in 0.0s (resident 71 MiB)\n[perry] codegen: module options (resident 71 MiB)\n[perry] codegen: module options done in 0.0s (resident 71 MiB)\nperry: in-process LLVM backend active (LLVM 22.1.8)\n[perry] codegen: modules finished 1/1 (100%; 0.0 min elapsed; ETA ~0.0 min)\n"
+  },
+  "run": {
+   "wall": 0.554,
+   "rss": 154.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptc|app": {
+  "build": {
+   "rc": 0,
+   "wall": 1.58,
+   "size": 671480,
+   "err": "/root/jsbench/work/scriptc/app/out\n"
+  },
+  "run": {
+   "wall": 0.146,
+   "rss": 112.5,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptgo|app": {
+  "build": {
+   "rc": 0,
+   "wall": 0.42,
+   "size": 7765048,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.529,
+   "rss": 89.9,
+   "rc": 1,
+   "timeout": false,
+   "out": "",
+   "err": "Uncaught exception: TypeError: SG4002: cannot cast number to object at __closure_1\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|oseo|app": {
+  "build": {
+   "rc": 0,
+   "wall": 1.48,
+   "size": 4563144,
+   "err": ""
+  },
+  "run": {
+   "wall": 60.015,
+   "rss": 162.1,
+   "rc": "timeout",
+   "timeout": true,
+   "out": "",
+   "err": "",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|oseo-js|app": {
+  "build": {
+   "rc": 0,
+   "wall": 1.51,
+   "size": 4563112,
+   "err": ""
+  },
+  "run": {
+   "wall": 60.01,
+   "rss": 168,
+   "rc": "timeout",
+   "timeout": true,
+   "out": "",
+   "err": "",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|visaljs|app": {
+  "build": {
+   "rc": 0,
+   "wall": 2.79,
+   "size": 404144,
+   "err": "arison\n      • unbox: unboxed 2 int32s, 3 bools, 3 doubles, 1 return value\n ✓ 📝 Emitted 959 lines of C code (46.9 kB)  26ms\n ✓ 📚 Runtime libraries ready (cached ⚡)  288ms\n ✓ 🔨 Compiled the binary with clang 22.1.8 (-O2, stripped)  796ms\n\n 🎉 Built out in 2.09s: 404.1 kB, fits on a floppy disk 💾\n"
+  },
+  "run": {
+   "wall": 1.361,
+   "rss": 126.9,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|js2wasm|app": {
+  "build": {
+   "rc": 1,
+   "wall": 2.66,
+   "size": 0,
+   "err": "ge or add wasm-opt to PATH. Skipping optimization.\n/root/jsbench/work/js2wasm/app/app.ts: error: emitted WebAssembly failed validation and was not written — WebAssembly.Module(): Compiling function #37:\"__closure_0\" failed: call_ref[1] expected type (ref null 24), found local.get of type f64 @+5905\n"
+  },
+  "run": null
+ },
+ "perf|node|asyncp": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 311,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.081,
+   "rss": 50.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-run|asyncp": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 311,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.035,
+   "rss": 32.2,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-compile|asyncp": {
+  "build": {
+   "rc": 0,
+   "wall": 0.21,
+   "size": 158550360,
+   "err": "   [5ms]  bundle  1 modules\n [202ms] compile  out\n"
+  },
+  "run": {
+   "wall": 0.033,
+   "rss": 29.9,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-aot|asyncp": {
+  "build": {
+   "rc": 0,
+   "wall": 0.26,
+   "size": 69385880,
+   "err": "   [70ms]  bundle  1 module\n   [70ms]   check  12 lines\n  [111ms] compile  out  69.4 MB\n         build id  3a5b972f6f99494af7a8c71431518bd5\n"
+  },
+  "run": {
+   "wall": 0.009,
+   "rss": 15.4,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|porffor|asyncp": {
+  "build": {
+   "rc": 0,
+   "wall": 15.3,
+   "size": 1855352,
+   "err": "         0ms  parsed\n       115ms  generated IR\n        66ms  rendered C\n     15082ms  compiled C to native (using clang)\n[15.3s] compiled asyncp.js -> out (1.9MB)\n"
+  },
+  "run": {
+   "wall": 0.072,
+   "rss": 3.1,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|perry|asyncp": {
+  "build": {
+   "rc": 0,
+   "wall": 5.44,
+   "size": 10361712,
+   "err": "odegen: whole-program facts done in 0.0s (resident 70 MiB)\n[perry] codegen: module options (resident 70 MiB)\n[perry] codegen: module options done in 0.0s (resident 70 MiB)\nperry: in-process LLVM backend active (LLVM 22.1.8)\n[perry] codegen: modules finished 1/1 (100%; 0.0 min elapsed; ETA ~0.0 min)\n"
+  },
+  "run": {
+   "wall": 0.045,
+   "rss": 15.5,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptc|asyncp": {
+  "build": {
+   "rc": 0,
+   "wall": 0.37,
+   "size": 189856,
+   "err": "/root/jsbench/work/scriptc/asyncp/out\n"
+  },
+  "run": {
+   "wall": 0.004,
+   "rss": 0,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptgo|asyncp": {
+  "build": {
+   "rc": 0,
+   "wall": 0.38,
+   "size": 7612208,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.225,
+   "rss": 54.4,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|oseo|asyncp": {
+  "build": {
+   "rc": 0,
+   "wall": 0.79,
+   "size": 4440360,
+   "err": ""
+  },
+  "run": {
+   "wall": 3.352,
+   "rss": 1220.2,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|oseo-js|asyncp": {
+  "build": {
+   "rc": 0,
+   "wall": 0.83,
+   "size": 4440232,
+   "err": ""
+  },
+  "run": {
+   "wall": 3.143,
+   "rss": 1220.1,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|visaljs|asyncp": {
+  "build": {
+   "rc": 0,
+   "wall": 2.22,
+   "size": 313800,
+   "err": "s\n      • specialize: inlined 4 number operators; added 1 number fast path\n ✓ 📝 Emitted 433 lines of C code (22.4 kB)  17ms\n ✓ 📚 Runtime libraries ready (cached ⚡)  234ms\n ✓ 🔨 Compiled the binary with clang 22.1.8 (-O2, stripped)  405ms\n\n 🎉 Built out in 1.47s: 313.8 kB, fits on a floppy disk 💾\n"
+  },
+  "run": {
+   "wall": 0.056,
+   "rss": 7.5,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|js2wasm|asyncp": {
+  "build": {
+   "rc": 0,
+   "wall": 2.12,
+   "size": 5121,
+   "err": "warning: wasm-opt not available: install the 'binaryen' npm package or add wasm-opt to PATH. Skipping optimization.\n"
+  },
+  "run": {
+   "wall": 1.238,
+   "rss": 176.6,
+   "rc": 1,
+   "timeout": false,
+   "out": "",
+   "err": "                   ^\n\nRangeError: WebAssembly.instantiate(): Out of memory: Cannot allocate Wasm memory for new instance\n    at lazyllhttp (node:internal/deps/undici/undici:6054:32)\n\nNode.js v22.23.5\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|node|lib_acorn": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 178421,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.312,
+   "rss": 80.7,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-run|lib_acorn": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 178421,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.161,
+   "rss": 64.3,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-compile|lib_acorn": {
+  "build": {
+   "rc": 0,
+   "wall": 0.21,
+   "size": 158742872,
+   "err": "  [13ms]  bundle  1 modules\n [188ms] compile  out\n"
+  },
+  "run": {
+   "wall": 0.169,
+   "rss": 62.3,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-aot|lib_acorn": {
+  "build": {
+   "rc": 0,
+   "wall": 0.64,
+   "size": 76331800,
+   "err": "4905 | \t\tvalue = new RegExp(pattern, flags);\n                     ^\nwarn: TS100058: the pattern of this regular expression isn't a constant, so it may be compiled when the program runs\n   at /root/jsbench/work/bun-aot/lib_acorn/lib_acorn.js:4905:15\n"
+  },
+  "run": {
+   "wall": 0.129,
+   "rss": 37.3,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|porffor|lib_acorn": {
+  "build": {
+   "rc": 0,
+   "wall": 40.46,
+   "size": 8878088,
+   "err": "       274ms  parsed\n      1466ms  generated IR\n       962ms  rendered C\n     37582ms  compiled 3/3 units (using clang)\n        74ms  linked native (using clang)\n[40.4s] compiled lib_acorn.js -> out (8.9MB)\n"
+  },
+  "run": {
+   "wall": 1.106,
+   "rss": 18.1,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|perry|lib_acorn": {
+  "build": {
+   "rc": 1,
+   "wall": 24.76,
+   "size": 0,
+   "err": " above (search for `Error compiling module`)\nand re-run. The driver previously emitted an empty `<prefix>__init`\nstub here and continued to link, which produced the misleading\n`Undefined symbols: \"_main\"` error far downstream.\n\nError: entry module 'lib_acorn.ts' failed to compile (see errors above)\n"
+  },
+  "run": null
+ },
+ "perf|scriptc|lib_acorn": {
+  "build": {
+   "rc": 1,
+   "wall": 0.47,
+   "size": 0,
+   "err": "n (this.currentVarScope().flags & SCOPE_FUNCTION) > 0;\n       |               ^~~~~~~~~~~~~~~\n  1396 | };\n\n/root/jsbench/work/scriptc/lib_acorn/lib_acorn.ts:1397:32 - error SC0001: Property 'get' does not exist on type '{ configurable: boolean; }'.\n\n  1396 | };\n  1397 | prototypeAccessors.inGenerato"
+  },
+  "run": null
+ },
+ "perf|scriptgo|lib_acorn": {
+  "build": {
+   "rc": 1,
+   "wall": 0.37,
+   "size": 0,
+   "err": "lib_acorn.ts:1002:24 - error TS7006: Parameter 'code' implicitly has an 'any' type.\n\n1002 function isInAstralSet(code, set) {\n                            ~~~~\n"
+  },
+  "run": null
+ },
+ "perf|oseo|lib_acorn": {
+  "build": {
+   "rc": 1,
+   "wall": 2.53,
+   "size": 0,
+   "err": "lib_acorn.ts:1276:41: error[OSEO1001]: typeof runtime intrinsic binding 'console' is outside the admitted global-object profile.\n"
+  },
+  "run": null
+ },
+ "perf|oseo-js|lib_acorn": {
+  "build": {
+   "rc": 1,
+   "wall": 2.53,
+   "size": 0,
+   "err": "lib_acorn.js:1276:41: error[OSEO1001]: typeof runtime intrinsic binding 'console' is outside the admitted global-object profile.\n"
+  },
+  "run": null
+ },
+ "perf|visaljs|lib_acorn": {
+  "build": {
+   "rc": 0,
+   "wall": 40.5,
+   "size": 2156200,
+   "err": "  • unbox: unboxed 1,325 bools, 69 doubles, 24 int32s, 21 return values\n ✓ 📝 Emitted 52,380 lines of C code (2.6 MB)  290ms\n ✓ 📚 Runtime libraries ready (cached ⚡)  317ms\n ✓ 🔨 Compiled the binary with clang 22.1.8 (-O2, stripped)  36.55s\n\n 🎉 Built out in 39.78s: 2.2 MB, 2 floppy disks' worth 💾\n"
+  },
+  "run": {
+   "wall": 1.2,
+   "rss": 15.2,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|js2wasm|lib_acorn": {
+  "build": {
+   "rc": 1,
+   "wall": 3.43,
+   "size": 0,
+   "err": "ch/work/js2wasm/lib_acorn/lib_acorn.ts:1439:15 - warning: Property 'currentVarScope' does not exist on type '{ configurable: boolean; }'.\n/root/jsbench/work/js2wasm/lib_acorn/lib_acorn.ts:1441:8 - warning: Property 'extend' does not exist on type '(options: any, input: any, startPos: any) => void'.\n"
+  },
+  "run": null
+ },
+ "perf|node|lib_dayjs": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 11512,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.341,
+   "rss": 54.1,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-run|lib_dayjs": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 11512,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.226,
+   "rss": 45.4,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-compile|lib_dayjs": {
+  "build": {
+   "rc": 0,
+   "wall": 0.2,
+   "size": 158562648,
+   "err": "   [5ms]  bundle  1 modules\n [188ms] compile  out\n"
+  },
+  "run": {
+   "wall": 0.22,
+   "rss": 44.3,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-aot|lib_dayjs": {
+  "build": {
+   "rc": 0,
+   "wall": 0.76,
+   "size": 70966616,
+   "err": "   [95ms]  bundle  1 module\n  [356ms]   check  326 lines\n  [293ms] compile  out  71.0 MB\n         build id  cdc346ee316818a5de109f64a2825359\n"
+  },
+  "run": {
+   "wall": 0.231,
+   "rss": 33,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|porffor|lib_dayjs": {
+  "build": {
+   "rc": 1,
+   "wall": 2.77,
+   "size": 0,
+   "err": "Error: failed to fetch ada-4.0.0\n\nNode.js v26.12.0\n"
+  },
+  "run": null
+ },
+ "perf|perry|lib_dayjs": {
+  "build": {
+   "rc": 0,
+   "wall": 10.23,
+   "size": 24216496,
+   "err": " module options (resident 89 MiB)\n[perry] codegen: module options done in 0.0s (resident 89 MiB)\nperry: in-process LLVM backend active (LLVM 22.1.8)\n[perry] codegen: modules finished 1/2 (50%; 0.0 min elapsed; ETA ~0.0 min)\n[perry] codegen: modules finished 2/2 (100%; 0.1 min elapsed; ETA ~0.0 min)\n"
+  },
+  "run": {
+   "wall": 1.462,
+   "rss": 21.9,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|scriptc|lib_dayjs": {
+  "build": {
+   "rc": 1,
+   "wall": 0.25,
+   "size": 0,
+   "err": "~\n  321 | \t}));\n\n/root/jsbench/work/scriptc/lib_dayjs/lib_dayjs.ts:320:31 - error SC0001: Property 'p' does not exist on type '(t: any, e: any) => any'.\n\n  319 | \t\t\treturn O(1e3 * t);\n  320 | \t\t}, O.en = D[g], O.Ls = D, O.p = {}, O;\n      |                               ^\n  321 | \t}));\n\n137 errors.\n"
+  },
+  "run": null
+ },
+ "perf|scriptgo|lib_dayjs": {
+  "build": {
+   "rc": 1,
+   "wall": 0.18,
+   "size": 0,
+   "err": "lib_dayjs.ts:8:22 - error TS7006: Parameter 'cb' implicitly has an 'any' type.\n\n8 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);\n                       ~~\n"
+  },
+  "run": null
+ },
+ "perf|oseo|lib_dayjs": {
+  "build": {
+   "rc": 0,
+   "wall": 5.22,
+   "size": 5755272,
+   "err": ""
+  },
+  "run": {
+   "wall": 18.999,
+   "rss": 6142,
+   "rc": 1,
+   "timeout": false,
+   "out": "",
+   "err": "lib_dayjs.ts:219:18: error[OSEO2001]: Environment allocation failed.\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|oseo-js|lib_dayjs": {
+  "build": {
+   "rc": 0,
+   "wall": 5.05,
+   "size": 5755272,
+   "err": ""
+  },
+  "run": {
+   "wall": 16.206,
+   "rss": 6142,
+   "rc": 1,
+   "timeout": false,
+   "out": "",
+   "err": "lib_dayjs.js:219:18: error[OSEO2001]: Environment allocation failed.\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|visaljs|lib_dayjs": {
+  "build": {
+   "rc": 0,
+   "wall": 4.77,
+   "size": 643408,
+   "err": "ied 12 comparisons\n      • unbox: unboxed 2 int32s, 73 bools, 4 doubles\n ✓ 📝 Emitted 5,465 lines of C code (269.2 kB)  42ms\n ✓ 📚 Runtime libraries ready (cached ⚡)  251ms\n ✓ 🔨 Compiled the binary with clang 22.1.8 (-O2, stripped)  2.68s\n\n 🎉 Built out in 4.05s: 643.4 kB, fits on a floppy disk 💾\n"
+  },
+  "run": {
+   "wall": 0.903,
+   "rss": 8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|js2wasm|lib_dayjs": {
+  "build": {
+   "rc": 1,
+   "wall": 2,
+   "size": 0,
+   "err": "sm/lib_dayjs/lib_dayjs.ts:320:31 - warning: Property 'p' does not exist on type '(t: any, e: any) => any'.\n/root/jsbench/work/js2wasm/lib_dayjs/lib_dayjs.ts:326:1 - error: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.\n"
+  },
+  "run": null
+ },
+ "perf|node|lib_lodash": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 491535,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.267,
+   "rss": 111.7,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-run|lib_lodash": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 491535,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.218,
+   "rss": 98.1,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-compile|lib_lodash": {
+  "build": {
+   "rc": 0,
+   "wall": 0.14,
+   "size": 158755160,
+   "err": "  [17ms]  bundle  1 modules\n [116ms] compile  out\n"
+  },
+  "run": {
+   "wall": 0.204,
+   "rss": 92.8,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-aot|lib_lodash": {
+  "build": {
+   "rc": 0,
+   "wall": 1.83,
+   "size": 79444760,
+   "err": "   [95ms]  bundle  1 module\n  [213ms]   check  14,629 lines\n  [1.50s] compile  out  79.4 MB  8.1k lines/s\n         build id  eec5a4cdb6ff567ec7b5adaeff3c14b0\n"
+  },
+  "run": {
+   "wall": 0.216,
+   "rss": 68.4,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|porffor|lib_lodash": {
+  "build": {
+   "rc": 1,
+   "wall": 4.02,
+   "size": 0,
+   "err": "Error: failed to fetch ada-4.0.0\n\nNode.js v26.12.0\n"
+  },
+  "run": null
+ },
+ "perf|perry|lib_lodash": {
+  "build": {
+   "rc": 1,
+   "wall": 31.23,
+   "size": 0,
+   "err": "above (search for `Error compiling module`)\nand re-run. The driver previously emitted an empty `<prefix>__init`\nstub here and continued to link, which produced the misleading\n`Undefined symbols: \"_main\"` error far downstream.\n\nError: entry module 'lib_lodash.ts' failed to compile (see errors above)\n"
+  },
+  "run": null
+ },
+ "perf|scriptc|lib_lodash": {
+  "build": {
+   "rc": 1,
+   "wall": 1.2,
+   "size": 0,
+   "err": "arameter 'value' implicitly has an 'any' type.\n\n  582 | \t\t*/\n  583 | \t\tfunction arrayIncludes(array, value) {\n      |                                 ^~~~~\n  584 | \t\t\treturn !!(array == null ? 0 : array.length) && baseIndexOf(array, value, 0) > -1;\n\n/root/jsbench/work/scriptc/lib_lodash/lib_lodash.t"
+  },
+  "run": null
+ },
+ "perf|scriptgo|lib_lodash": {
+  "build": {
+   "rc": 1,
+   "wall": 0.44,
+   "size": 0,
+   "err": "lib_lodash.ts:8:22 - error TS7006: Parameter 'cb' implicitly has an 'any' type.\n\n8 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);\n                       ~~\n"
+  },
+  "run": null
+ },
+ "perf|oseo|lib_lodash": {
+  "build": {
+   "rc": 1,
+   "wall": 3.16,
+   "size": 0,
+   "err": "lib_lodash.ts:459:40: error[OSEO1001]: The Function constructor requires dynamic source and is unsupported in M5.\n"
+  },
+  "run": null
+ },
+ "perf|oseo-js|lib_lodash": {
+  "build": {
+   "rc": 1,
+   "wall": 2.97,
+   "size": 0,
+   "err": "lib_lodash.js:459:40: error[OSEO1001]: The Function constructor requires dynamic source and is unsupported in M5.\n"
+  },
+  "run": null
+ },
+ "perf|visaljs|lib_lodash": {
+  "build": {
+   "rc": 0,
+   "wall": 31.98,
+   "size": 2912320,
+   "err": "doubles, 13 int32s, 12 return values\n ✓ 📝 Emitted 111,578 lines of C code (5.9 MB, in 4 files)  540ms\n ✓ 📚 Runtime libraries ready (cached ⚡)  247ms\n ✓ 🔨 Compiled the binary with clang 22.1.8 (-O2, 3 files, 3 at a time, stripped)  26.90s\n\n 🎉 Built out in 31.26s: 2.9 MB, 2 floppy disks' worth 💾\n"
+  },
+  "run": {
+   "wall": 0.493,
+   "rss": 56,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|js2wasm|lib_lodash": {
+  "build": {
+   "rc": 1,
+   "wall": 4.55,
+   "size": 0,
+   "err": "h/work/js2wasm/lib_lodash/lib_lodash.ts:2910:24 - warning: Expected 1 arguments, but got 0.\n/root/jsbench/work/js2wasm/lib_lodash/lib_lodash.ts:2947:56 - warning: Expected 2 arguments, but got 1.\n/root/jsbench/work/js2wasm/lib_lodash/lib_lodash.ts:3040:34 - warning: Expected 4 arguments, but got 3.\n"
+  },
+  "run": null
+ },
+ "perf|node|lib_marked": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 70219,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.423,
+   "rss": 59.1,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-run|lib_marked": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 70219,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.346,
+   "rss": 60.4,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-compile|lib_marked": {
+  "build": {
+   "rc": 0,
+   "wall": 0.21,
+   "size": 158624088,
+   "err": "  [10ms]  bundle  1 modules\n [197ms] compile  out\n"
+  },
+  "run": {
+   "wall": 0.316,
+   "rss": 53.4,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|bun-aot|lib_marked": {
+  "build": {
+   "rc": 0,
+   "wall": 0.59,
+   "size": 71794008,
+   "err": "125:31\n\n126 | \tblockquoteBeginRegex: j((l) => new RegExp(`^ {0,${l}}>`)),\n                                          ^\nwarn: TS100058: the pattern of this regular expression isn't a constant, so it may be compiled when the program runs\n   at /root/jsbench/work/bun-aot/lib_marked/lib_marked.js:126:37\n"
+  },
+  "run": {
+   "wall": 0.239,
+   "rss": 31.4,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|porffor|lib_marked": {
+  "build": {
+   "rc": 0,
+   "wall": 60.13,
+   "size": 6997528,
+   "err": "        29ms  parsed\n       952ms  generated IR\n       407ms  rendered C\n     58675ms  compiled C to native (using clang)\n[1m 0s] compiled lib_marked.js -> out (7.0MB)\n"
+  },
+  "run": {
+   "wall": 0.71,
+   "rss": 9.6,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|perry|lib_marked": {
+  "build": {
+   "rc": 1,
+   "wall": 24.94,
+   "size": 0,
+   "err": "above (search for `Error compiling module`)\nand re-run. The driver previously emitted an empty `<prefix>__init`\nstub here and continued to link, which produced the misleading\n`Undefined symbols: \"_main\"` error far downstream.\n\nError: entry module 'lib_marked.ts' failed to compile (see errors above)\n"
+  },
+  "run": null
+ },
+ "perf|scriptc|lib_marked": {
+  "build": {
+   "rc": 1,
+   "wall": 0.39,
+   "size": 0,
+   "err": " | \t\tlet r = this.state.lastToken;\n       |                      ^~~~~~~~~\n  1156 | \t\tthis.options.pedantic && (e = e.replace(b.tabCharGlobal, \"    \").replace(b.spaceLine, \"\"));\n\n/root/jsbench/work/scriptc/lib_marked/lib_marked.ts:1164:15 - error SC0001: Property 'lastToken' does not exist on type '"
+  },
+  "run": null
+ },
+ "perf|scriptgo|lib_marked": {
+  "build": {
+   "rc": 1,
+   "wall": 0.29,
+   "size": 0,
+   "err": "lib_marked.ts:27:13 - error TS7006: Parameter 'l' implicitly has an 'any' type.\n\n27 function ge(l) {\n               ~\n"
+  },
+  "run": null
+ },
+ "perf|oseo|lib_marked": {
+  "build": {
+   "rc": 1,
+   "wall": 1.59,
+   "size": 0,
+   "err": "lib_marked.ts:1431:28: error[OSEO1001]: Unknown binding 'console'.\n"
+  },
+  "run": null
+ },
+ "perf|oseo-js|lib_marked": {
+  "build": {
+   "rc": 1,
+   "wall": 1.77,
+   "size": 0,
+   "err": "lib_marked.js:1431:28: error[OSEO1001]: Unknown binding 'console'.\n"
+  },
+  "run": null
+ },
+ "perf|visaljs|lib_marked": {
+  "build": {
+   "rc": 0,
+   "wall": 27.72,
+   "size": 1378696,
+   "err": "     • unbox: unboxed 706 bools, 9 int32s, 102 doubles, 3 return values\n ✓ 📝 Emitted 36,532 lines of C code (1.9 MB)  194ms\n ✓ 📚 Runtime libraries ready (cached ⚡)  275ms\n ✓ 🔨 Compiled the binary with clang 22.1.8 (-O2, stripped)  24.71s\n\n 🎉 Built out in 27.02s: 1.4 MB, fits on a floppy disk 💾\n"
+  },
+  "run": {
+   "wall": 0.894,
+   "rss": 9.9,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|js2wasm|lib_marked": {
+  "build": {
+   "rc": 1,
+   "wall": 2.4,
+   "size": 0,
+   "err": "/root/jsbench/work/js2wasm/lib_marked/lib_marked.ts:2039:38 - warning: Expected 2 arguments, but got 1.\n/root/jsbench/work/js2wasm/lib_marked/lib_marked.ts:2040:1 - error: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.\n"
+  },
+  "run": null
+ },
+ "perf|quench|mandel": {
+  "build": {
+   "rc": 1,
+   "wall": 0.01,
+   "size": 0,
+   "err": "build-time evaluation failed (signal: 6 (SIGABRT)):\n\nthread '<unnamed>' (342721) panicked at crates/quench-runtime/src/heap.rs:1795:13:\nobject records exhausted: the object space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n"
+  },
+  "run": null
+ },
+ "perf|quench|sieve": {
+  "build": {
+   "rc": 1,
+   "wall": 0.02,
+   "size": 0,
+   "err": "build-time evaluation failed (signal: 6 (SIGABRT)):\n\nthread '<unnamed>' (342735) panicked at crates/quench-runtime/src/heap.rs:1795:13:\nobject records exhausted: the object space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n"
+  },
+  "run": null
+ },
+ "perf|quench|strings": {
+  "build": {
+   "rc": 1,
+   "wall": 0.02,
+   "size": 0,
+   "err": "build-time evaluation failed (signal: 6 (SIGABRT)):\n\nthread '<unnamed>' (342747) panicked at crates/quench-runtime/src/heap.rs:1795:13:\nobject records exhausted: the object space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n"
+  },
+  "run": null
+ },
+ "perf|quench|nbody": {
+  "build": {
+   "rc": 1,
+   "wall": 0.02,
+   "size": 0,
+   "err": "build-time evaluation failed (signal: 6 (SIGABRT)):\n\nthread '<unnamed>' (342759) panicked at crates/quench-runtime/src/heap.rs:1795:13:\nobject records exhausted: the object space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n"
+  },
+  "run": null
+ },
+ "perf|quench|poly": {
+  "build": {
+   "rc": 1,
+   "wall": 0.02,
+   "size": 0,
+   "err": "build-time evaluation failed (signal: 6 (SIGABRT)):\n\nthread '<unnamed>' (342771) panicked at crates/quench-runtime/src/heap.rs:1795:13:\nobject records exhausted: the object space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n"
+  },
+  "run": null
+ },
+ "perf|quench|app": {
+  "build": {
+   "rc": 1,
+   "wall": 0.02,
+   "size": 0,
+   "err": "build-time evaluation failed (signal: 6 (SIGABRT)):\n\nthread '<unnamed>' (342785) panicked at crates/quench-runtime/src/heap.rs:1795:13:\nobject records exhausted: the object space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n"
+  },
+  "run": null
+ },
+ "perf|quench|asyncp": {
+  "build": {
+   "rc": 1,
+   "wall": 0.01,
+   "size": 0,
+   "err": "build-time evaluation failed (signal: 6 (SIGABRT)):\n\nthread '<unnamed>' (342797) panicked at crates/quench-runtime/src/heap.rs:1795:13:\nobject records exhausted: the object space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n"
+  },
+  "run": null
+ },
+ "perf|quench|lib_acorn": {
+  "build": {
+   "rc": 1,
+   "wall": 0.03,
+   "size": 0,
+   "err": "build-time evaluation failed (signal: 6 (SIGABRT)):\n\nthread '<unnamed>' (342809) panicked at crates/quench-runtime/src/heap.rs:1795:13:\nobject records exhausted: the object space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n"
+  },
+  "run": null
+ },
+ "perf|quench|lib_dayjs": {
+  "build": {
+   "rc": 1,
+   "wall": 0.02,
+   "size": 0,
+   "err": "build-time evaluation failed (signal: 6 (SIGABRT)):\n\nthread '<unnamed>' (342821) panicked at crates/quench-runtime/src/heap.rs:1795:13:\nobject records exhausted: the object space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n"
+  },
+  "run": null
+ },
+ "perf|quench|lib_lodash": {
+  "build": {
+   "rc": 1,
+   "wall": 0.04,
+   "size": 0,
+   "err": "build-time evaluation failed (signal: 6 (SIGABRT)):\n\nthread '<unnamed>' (342833) panicked at crates/quench-runtime/src/heap.rs:1795:13:\nobject records exhausted: the object space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n"
+  },
+  "run": null
+ },
+ "perf|quench|lib_marked": {
+  "build": {
+   "rc": 1,
+   "wall": 0.02,
+   "size": 0,
+   "err": "build-time evaluation failed (signal: 6 (SIGABRT)):\n\nthread '<unnamed>' (342846) panicked at crates/quench-runtime/src/heap.rs:1795:13:\nobject records exhausted: the object space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n"
+  },
+  "run": null
+ },
+ "perf|quench-jit|hello": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 28,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.004,
+   "rss": 0,
+   "rc": 0,
+   "timeout": false,
+   "out": null,
+   "err": "",
+   "n": 3,
+   "correct": true
+  }
+ },
+ "perf|quench-jit|fib": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 90,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.02,
+   "rss": 9.4,
+   "rc": "sig:SIGABRT",
+   "timeout": false,
+   "out": "",
+   "err": " panicked at crates/quench-runtime/src/heap.rs:1857:13:\nfunction records exhausted: the function space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|quench-jit|mandel": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 427,
+   "err": ""
+  },
+  "run": {
+   "wall": 60.005,
+   "rss": 5.2,
+   "rc": "timeout",
+   "timeout": true,
+   "out": "",
+   "err": "",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|quench-jit|sieve": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 455,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.017,
+   "rss": 9.4,
+   "rc": "sig:SIGABRT",
+   "timeout": false,
+   "out": "",
+   "err": " panicked at crates/quench-runtime/src/heap.rs:1857:13:\nfunction records exhausted: the function space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|quench-jit|strings": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 441,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.019,
+   "rss": 9.4,
+   "rc": "sig:SIGABRT",
+   "timeout": false,
+   "out": "",
+   "err": " panicked at crates/quench-runtime/src/heap.rs:1857:13:\nfunction records exhausted: the function space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|quench-jit|nbody": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 2655,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.016,
+   "rss": 9.5,
+   "rc": "sig:SIGABRT",
+   "timeout": false,
+   "out": "",
+   "err": " panicked at crates/quench-runtime/src/heap.rs:1857:13:\nfunction records exhausted: the function space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|quench-jit|poly": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 2357,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.016,
+   "rss": 9.5,
+   "rc": "sig:SIGABRT",
+   "timeout": false,
+   "out": "",
+   "err": " panicked at crates/quench-runtime/src/heap.rs:1857:13:\nfunction records exhausted: the function space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|quench-jit|app": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 1149,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.014,
+   "rss": 10.2,
+   "rc": "sig:SIGABRT",
+   "timeout": false,
+   "out": "",
+   "err": " panicked at crates/quench-runtime/src/heap.rs:1857:13:\nfunction records exhausted: the function space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|quench-jit|asyncp": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 311,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.015,
+   "rss": 9.4,
+   "rc": "sig:SIGABRT",
+   "timeout": false,
+   "out": "",
+   "err": " panicked at crates/quench-runtime/src/heap.rs:1857:13:\nfunction records exhausted: the function space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|quench-jit|lib_acorn": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 178421,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.089,
+   "rss": 10.8,
+   "rc": "sig:SIGABRT",
+   "timeout": false,
+   "out": "",
+   "err": " panicked at crates/quench-runtime/src/heap.rs:1857:13:\nfunction records exhausted: the function space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|quench-jit|lib_dayjs": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 11512,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.024,
+   "rss": 9.5,
+   "rc": "sig:SIGABRT",
+   "timeout": false,
+   "out": "",
+   "err": " panicked at crates/quench-runtime/src/heap.rs:1857:13:\nfunction records exhausted: the function space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|quench-jit|lib_lodash": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 491535,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.08,
+   "rss": 10.2,
+   "rc": "sig:SIGABRT",
+   "timeout": false,
+   "out": "",
+   "err": "/quench-jit/lib_lodash/lib_lodash.js does not compile again: the function's source does not parse alone: Unexpected token\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+   "n": 1,
+   "correct": false
+  }
+ },
+ "perf|quench-jit|lib_marked": {
+  "build": {
+   "rc": 0,
+   "wall": 0,
+   "size": 70219,
+   "err": ""
+  },
+  "run": {
+   "wall": 0.073,
+   "rss": 12.8,
+   "rc": "sig:SIGABRT",
+   "timeout": false,
+   "out": "",
+   "err": " panicked at crates/quench-runtime/src/heap.rs:1857:13:\nfunction records exhausted: the function space holds 2^30 records\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+   "n": 1,
+   "correct": false
+  }
+ }
+}

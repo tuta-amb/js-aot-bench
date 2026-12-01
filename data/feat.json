@@ -1,0 +1,2450 @@
+{
+ "feat|node|draft_array_zip_pattern_matching_pipeline": {
+  "st": "F",
+  "why": "rc=1 /root/jsbench/work/feat_node_0/t.js:1 / const a=[1,2,3],b=['a','b','c'];const z=Array.zip?Array.zip([a,b]):null; if(!z||z.length!==3) throw new Error('no Array.zip'); console.log('PASS');"
+ },
+ "feat|node|draft_arraybuffer_immutable_upsert": {
+  "st": "F",
+  "why": "rc=1 /root/jsbench/work/feat_node_1/t.js:1 / const m=new Map(); const v=m.getOrInsert('k',5); const w=m.getOrInsertComputed('j',()=>7); const ab=new ArrayBuffer(8); if(typeof ab.transferToImmutable!=='function') throw new Error('no immutable ab'); if(v!=="
+ },
+ "feat|node|draft_async_context_iter_sequencing": {
+  "st": "F",
+  "why": "rc=1 /root/jsbench/work/feat_node_0/t.js:1 / if(typeof AsyncContext==='undefined') throw new Error('no AsyncContext'); const it=Iterator.concat([1],[2]); if([...it].join()!=='1,2') throw new Error('concat'); console.log('PASS');"
+ },
+ "feat|node|draft_await_dictionary_iter_concat": {
+  "st": "F",
+  "why": "rc=1 FAIL no allKeyed"
+ },
+ "feat|node|draft_decorators": {
+  "st": "F",
+  "why": "rc=1 /root/jsbench/work/feat_node_0/t.js:1 / function d(v,ctx){ return function(...a){ return v.apply(this,a)+1 } } class C { @d m(){ return 1 } } if(new C().m()!==2) throw new Error('bad'); console.log('PASS');"
+ },
+ "feat|node|draft_error_isError": {
+  "st": "F",
+  "why": "rc=1 /root/jsbench/work/feat_node_1/t.js:1 / if(!Error.isError(new TypeError('x'))||Error.isError({})) throw new Error('bad'); console.log('PASS');"
+ },
+ "feat|node|draft_json_parse_source": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|draft_math_sumPrecise": {
+  "st": "F",
+  "why": "rc=1 /root/jsbench/work/feat_node_1/t.js:1 / if(Math.sumPrecise([1e20,0.1,-1e20])!==0.1) throw new Error('bad'); console.log('PASS');"
+ },
+ "feat|node|draft_shadowrealm": {
+  "st": "F",
+  "why": "rc=1 /root/jsbench/work/feat_node_0/t.js:1 / const r=new ShadowRealm(); if(r.evaluate('1+1')!==2) throw new Error('bad'); console.log('PASS');"
+ },
+ "feat|node|draft_temporal": {
+  "st": "F",
+  "why": "rc=1 /root/jsbench/work/feat_node_1/t.js:1 / const d=Temporal.PlainDate.from('2024-02-28').add({days:2}); if(d.toString()!=='2024-03-01') throw new Error(d.toString()); console.log('PASS');"
+ },
+ "feat|node|draft_using_declarations": {
+  "st": "F",
+  "why": "rc=1 /root/jsbench/work/feat_node_0/t.js:1 / let log=[]; { using x={[Symbol.dispose](){log.push('d')}}; log.push('b'); } if(log.join()!=='b,d') throw new Error('bad'); console.log('PASS');"
+ },
+ "feat|node|dyn_arguments_callee_getter": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|dyn_error_stack_and_throw_types": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|dyn_eval": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|dyn_date_intl": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|dyn_json_roundtrip": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|dyn_label_getter_setter_inherit": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|dyn_new_function": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|dyn_prototype_mutation_defineProperty": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|dyn_regex_backtracking_sticky": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|dyn_timers_microtask_order": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|dyn_with_statement": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2015_classes_getters_static": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2015_destructuring_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2015_generators": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2015_labeled_loops_switch": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2015_map_set_weak": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2015_proxy_reflect": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2015_symbol_iterator_custom": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2015_tagged_template": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2015_typedarrays": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2016_exponent": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2017_async_await": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2017_object_entries_values": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2017_sharedarraybuffer_atomics": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2018_async_generators_forawait": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2018_object_rest_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2018_regex_named_lookbehind": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2019_array_sort_stable": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2019_flat_fromEntries": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2019_optional_catch_binding": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2020_bigint": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2020_dynamic_import": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2020_matchAll_replaceAll": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2020_optional_chaining_nullish": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2020_promise_allSettled_globalThis": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2021_logical_assign_numsep": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2021_promise_any_aggregate": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2021_weakref_finalization": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2022_class_fields_private_static_block": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2022_regex_d_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2022_toplevel_await_at_error_cause": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2023_array_copy_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2023_hashbang_symbols_weakmap": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2024_array_buffer_resize_transfer": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2024_groupby_withResolvers": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2024_regex_v_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2024_string_wellformed_atomics_waitasync": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2025_array_fromAsync": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2025_float16_math_f16round": {
+  "st": "F",
+  "why": "rc=1 /root/jsbench/work/feat_node_1/t.js:1 / if(Math.f16round(1.337)!==1.3369140625) throw new Error('f16round'); const a=new Float16Array([1.5]); if(a[0]!==1.5) throw new Error('f16'); console.log('PASS');"
+ },
+ "feat|node|es2025_iterator_helpers": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2025_json_modules_import_attributes": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|es2025_promise_try": {
+  "st": "F",
+  "why": "rc=1 /root/jsbench/work/feat_node_0/t.js:1 / Promise.try(()=>5).then(v=>{ if(v!==5) throw new Error('bad'); console.log('PASS') });"
+ },
+ "feat|node|es2025_regexp_escape": {
+  "st": "F",
+  "why": "rc=1 /root/jsbench/work/feat_node_1/t.js:1 / if(RegExp.escape('a.b*')!=='\\\\x61\\\\.b\\\\*') throw new Error(RegExp.escape('a.b*')); console.log('PASS');"
+ },
+ "feat|node|es2025_regexp_modifiers_duplicate_named": {
+  "st": "F",
+  "why": "rc=1 /root/jsbench/work/feat_node_0/t.js:1 / if(!/(?i:a)b/.test('Ab')||/(?i:a)b/.test('AB')) throw new Error('mod'); const m=/(?<n>a)|(?<n>b)/.exec('b'); if(m.groups.n!=='b') throw new Error('dup'); console.log('PASS');"
+ },
+ "feat|node|es2025_uint8array_base64": {
+  "st": "F",
+  "why": "rc=1 /root/jsbench/work/feat_node_0/t.js:1 / if(new Uint8Array([104,105]).toBase64()!=='aGk='||Uint8Array.fromBase64('aGk=').length!==2) throw new Error('bad'); console.log('PASS');"
+ },
+ "feat|node|es2025_set_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|node|node_process_argv_env_fs": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|draft_arraybuffer_immutable_upsert": {
+  "st": "F",
+  "why": "rc=1 error: no immutable ab /       at ./t.js:1:178"
+ },
+ "feat|bun-aot|draft_array_zip_pattern_matching_pipeline": {
+  "st": "F",
+  "why": "rc=1 error: no Array.zip /       at ./t.js:1:105"
+ },
+ "feat|bun-aot|draft_async_context_iter_sequencing": {
+  "st": "F",
+  "why": "rc=1 error: no AsyncContext /       at ./t.js:1:49"
+ },
+ "feat|bun-aot|draft_await_dictionary_iter_concat": {
+  "st": "F",
+  "why": "rc=1 FAIL no allKeyed"
+ },
+ "feat|bun-aot|draft_error_isError": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|draft_decorators": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|draft_json_parse_source": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|draft_math_sumPrecise": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|draft_shadowrealm": {
+  "st": "F",
+  "why": "rc=1 ReferenceError: ShadowRealm is not defined /       at ./t.js:1:13"
+ },
+ "feat|bun-aot|draft_temporal": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|draft_using_declarations": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|dyn_arguments_callee_getter": {
+  "st": "F",
+  "why": "rc=1 TypeError: 'arguments', 'callee', and 'caller' cannot be accessed in this context. /       at f (./t.js:1:22)"
+ },
+ "feat|bun-aot|dyn_date_intl": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|dyn_error_stack_and_throw_types": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|dyn_json_roundtrip": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|dyn_eval": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|dyn_label_getter_setter_inherit": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|dyn_prototype_mutation_defineProperty": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|dyn_regex_backtracking_sticky": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|dyn_new_function": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|dyn_timers_microtask_order": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|dyn_with_statement": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2015_classes_getters_static": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2015_destructuring_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2015_generators": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2015_labeled_loops_switch": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2015_map_set_weak": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2015_symbol_iterator_custom": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2015_proxy_reflect": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2015_tagged_template": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2015_typedarrays": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2016_exponent": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2017_async_await": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2017_object_entries_values": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2017_sharedarraybuffer_atomics": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2018_object_rest_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2018_async_generators_forawait": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2018_regex_named_lookbehind": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2019_array_sort_stable": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2019_flat_fromEntries": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2019_optional_catch_binding": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2020_bigint": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2020_dynamic_import": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2020_matchAll_replaceAll": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2020_optional_chaining_nullish": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2020_promise_allSettled_globalThis": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2021_logical_assign_numsep": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2021_weakref_finalization": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2021_promise_any_aggregate": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2022_class_fields_private_static_block": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2022_regex_d_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2022_toplevel_await_at_error_cause": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2023_array_copy_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2023_hashbang_symbols_weakmap": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2024_array_buffer_resize_transfer": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2024_regex_v_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2024_groupby_withResolvers": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2024_string_wellformed_atomics_waitasync": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2025_array_fromAsync": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2025_float16_math_f16round": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2025_iterator_helpers": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2025_promise_try": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2025_regexp_escape": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2025_regexp_modifiers_duplicate_named": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2025_set_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2025_uint8array_base64": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|es2025_json_modules_import_attributes": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|bun-aot|node_process_argv_env_fs": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|draft_array_zip_pattern_matching_pipeline": {
+  "st": "C",
+  "why": "ot exist on type 'ArrayConstructor'. /   1 | const a=[1,2,3],b=['a','b','c'];const z=Array.zip?Array.zip([a,b]):null; if(!z||z.length!==3) throw new Error('no Array.zip'); console.log('PASS'); /     |                                               ^~~"
+ },
+ "feat|scriptc|draft_arraybuffer_immutable_upsert": {
+  "st": "C",
+  "why": "sertComputed('j',()=>7); const ab=new ArrayBuffer(8); if(typeof ab.transferToImmutable!=='function') throw new Error('no immutable ab'); if(v!==5||w!==7) throw new Error('upsert'); console.log('PASS'); /     |                              ^~~~~~~~~~~"
+ },
+ "feat|scriptc|draft_await_dictionary_iter_concat": {
+  "st": "C",
+  "why": "Keyed'); const r=await Promise.allKeyed({a:Promise.resolve(1),b:2}); if(r.a!==1||r.b!==2) throw new Error('bad'); console.log('PASS'); })().catch(e=>{console.log('FAIL '+e.message); process.exitCode=1}); /     |                               ^~~~~~~~"
+ },
+ "feat|scriptc|draft_async_context_iter_sequencing": {
+  "st": "C",
+  "why": "t find name 'AsyncContext'. /   1 | if(typeof AsyncContext==='undefined') throw new Error('no AsyncContext'); const it=Iterator.concat([1],[2]); if([...it].join()!=='1,2') throw new Error('concat'); console.log('PASS'); /     |           ^~~~~~~~~~~~"
+ },
+ "feat|scriptc|draft_decorators": {
+  "st": "C",
+  "why": "or SC0001: Parameter 'v' implicitly has an 'any' type. /   1 | function d(v,ctx){ return function(...a){ return v.apply(this,a)+1 } } class C { @d m(){ return 1 } } if(new C().m()!==2) throw new Error('bad'); console.log('PASS'); /     |            ^"
+ },
+ "feat|scriptc|draft_json_parse_source": {
+  "st": "C",
+  "why": "alue: any) => any'. /   Target signature provides too few arguments. Expected 3 or more, but got 2. /   1 | const r=JSON.parse('[1.0,2]',(k,v,c)=>c&&c.source!==undefined?c.source:v); if(r[0]!=='1.0') throw new Error('no source'); console.log('PASS');"
+ },
+ "feat|scriptc|draft_math_sumPrecise": {
+  "st": "C",
+  "why": "/root/jsbench/work/feat_scriptc_1/t.ts:1:9 - error SC0001: Property 'sumPrecise' does not exist on type 'Math'. /   1 | if(Math.sumPrecise([1e20,0.1,-1e20])!==0.1) throw new Error('bad'); console.log('PASS'); /     |         ^~~~~~~~~~"
+ },
+ "feat|scriptc|draft_shadowrealm": {
+  "st": "C",
+  "why": "/root/jsbench/work/feat_scriptc_1/t.ts:1:13 - error SC0001: Cannot find name 'ShadowRealm'. /   1 | const r=new ShadowRealm(); if(r.evaluate('1+1')!==2) throw new Error('bad'); console.log('PASS'); /     |             ^~~~~~~~~~~"
+ },
+ "feat|scriptc|draft_temporal": {
+  "st": "F",
+  "why": "rc=1 Uncaught ReferenceError: Temporal is not defined"
+ },
+ "feat|scriptc|draft_error_isError": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|dyn_arguments_callee_getter": {
+  "st": "C",
+  "why": "has no scriptc lowering yet /   1 | function f(){ return arguments.callee===f } if(!f()) throw new Error('callee'); const o={get x(){return 5}}; if(o.x!==5) throw new Error('getter'); console.log('PASS'); /     |                      ^~~~~~~~~~~~~~~~"
+ },
+ "feat|scriptc|draft_using_declarations": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|dyn_error_stack_and_throw_types": {
+  "st": "C",
+  "why": "not be used here. /   1 | try{ null.x }catch(e){ if(!(e instanceof TypeError)||typeof e.stack!=='string') throw new Error('stack'); } try{ throw new RangeError('r') }catch(e){ if(e.name!=='RangeError') throw e } console.log('PASS'); /     |      ^~~~"
+ },
+ "feat|scriptc|dyn_eval": {
+  "st": "F",
+  "why": "rc=1 Uncaught EvalError: Code generation from strings disallowed for this context"
+ },
+ "feat|scriptc|dyn_date_intl": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|dyn_label_getter_setter_inherit": {
+  "st": "C",
+  "why": "+1} set v(x){super.v=x} } const b=new B(); b.v=5; if(b.v!==6) throw new Error('inh'); outer: for(let i=0;i<3;i++){ for(let j=0;j<3;j++){ if(j===1) continue outer; if(i===2) break outer; } } console.log('PASS'); /     |                              ^~"
+ },
+ "feat|scriptc|dyn_new_function": {
+  "st": "C",
+  "why": "k/feat_scriptc_0/t.ts:1:7 - error SC2020: 'Function' is part of the standard library types but has no scriptc lowering yet /   1 | const f=new Function('a','b','return a*b'); if(f(6,7)!==42) throw new Error('nf'); console.log('PASS'); /     |       ^"
+ },
+ "feat|scriptc|dyn_prototype_mutation_defineProperty": {
+  "st": "C",
+  "why": "t.setPrototypeOf(o,p); if(o.x!==3||o.y!==1||Object.keys(o).length!==0) throw new Error('bad'); console.log('PASS'); /     |                                                                                                                              ^"
+ },
+ "feat|scriptc|dyn_json_roundtrip": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|dyn_timers_microtask_order": {
+  "st": "C",
+  "why": "nnot be determined. /   1 | const out=[]; setTimeout(()=>{out.push('t'); if(out.join()!=='s,m,t') {console.log('FAIL '+out); process.exitCode=1} else console.log('PASS')},0); Promise.resolve().then(()=>out.push('m')); out.push('s'); /     |       ^~~"
+ },
+ "feat|scriptc|dyn_with_statement": {
+  "st": "C",
+  "why": "/root/jsbench/work/feat_scriptc_1/t.ts:1:21 - error SC0001: 'with' statements are not allowed in strict mode. /   1 | var o={a:1}; var r; with(o){ r=a+1 } if(r!==2) throw new Error('with'); console.log('PASS'); /     |                     ^~~~"
+ },
+ "feat|scriptc|es2015_classes_getters_static": {
+  "st": "C",
+  "why": "xist on type 'A'. /   1 | class A{ static s(){return 1} get g(){return 2} constructor(){this.x=3} } if(A.s()!==1||new A().g!==2) throw new Error('bad'); console.log('PASS'); /     |                                                                    ^"
+ },
+ "feat|scriptc|dyn_regex_backtracking_sticky": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2015_destructuring_spread": {
+  "st": "C",
+  "why": " 'null | undefined' fields as 'number' is not supported yet /   1 | const [a,,b=5,...r]=[1,2,undefined,4,5]; const {x,y:{z}}={x:1,y:{z:2}}; if(a!==1||b!==5||r.join()!=='4,5'||x+z!==3) throw new Error('bad'); console.log('PASS'); /     |           ^~~"
+ },
+ "feat|scriptc|es2015_generators": {
+  "st": "C",
+  "why": "because its containing generator lacks a return-type annotation. /   1 | function* g(){ const x=yield 1; yield x*2; } const it=g(); it.next(); if(it.next(5).value!==10) throw new Error('bad'); console.log('PASS'); /     |                        ^~~~~"
+ },
+ "feat|scriptc|es2015_labeled_loops_switch": {
+  "st": "C",
+  "why": "/root/jsbench/work/feat_scriptc_1/t.ts:1:113 - error SC0001: No overload matches this call. /   The last overload gave the following error. /     Argument of type 'number' is not assignable to parameter of type 'string'."
+ },
+ "feat|scriptc|es2015_proxy_reflect": {
+  "st": "C",
+  "why": "get:(t,k)=>k.toString()+'!'}); if(p.foo!=='foo!') throw new Error('proxy'); if(Reflect.ownKeys({a:1,[Symbol.iterator]:2}).length!==2) throw new Error('refl'); console.log('PASS'); /     |                                                            ^~~"
+ },
+ "feat|scriptc|es2015_map_set_weak": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2015_tagged_template": {
+  "st": "C",
+  "why": "tc_0/t.ts:1:12 - error SC0001: Parameter 's' implicitly has an 'any' type. /   1 | function t(s,...v){ return s.raw.join('|')+v.join(',') } if(t`a${1}b\\n${2}`!=='a|b\\\\n|1,2') throw new Error(t`a${1}b\\n${2}`); console.log('PASS'); /     |            ^"
+ },
+ "feat|scriptc|es2015_typedarrays": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2015_symbol_iterator_custom": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2016_exponent": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2017_object_entries_values": {
+  "st": "C",
+  "why": " supported yet /   1 | const o={a:1,b:2}; if(Object.entries(o).join('|')!=='a,1|b,2'||Object.values(o).join()!=='1,2'||'5'.padStart(3,'0')!=='005') throw new Error('bad'); console.log('PASS'); /     |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ },
+ "feat|scriptc|es2017_async_await": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2017_sharedarraybuffer_atomics": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2018_async_generators_forawait": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2018_regex_named_lookbehind": {
+  "st": "C",
+  "why": "null'. /   1 | const m=/(?<y>\\d{4})-(?<m>\\d\\d)/.exec('on 2024-05'); if(m.groups.y!=='2024'||!/(?<=\\$)\\d+/.test('$42')||!/\\p{L}/u.test('é')) throw new Error('bad'); console.log('PASS'); /     |                                                         ^"
+ },
+ "feat|scriptc|es2018_object_rest_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2019_flat_fromEntries": {
+  "st": "C",
+  "why": "rd library types but has no scriptc lowering yet /   1 | if([1,[2,[3]]].flat(Infinity).join()!=='1,2,3'||Object.fromEntries([['a',1]]).a!==1||' x '.trimStart()!=='x ') throw new Error('bad'); console.log('PASS'); /     |    ^~~~~~~~~~~~~~~~~~~~~~~~~~"
+ },
+ "feat|scriptc|es2019_array_sort_stable": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2019_optional_catch_binding": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2020_bigint": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2020_dynamic_import": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2020_optional_chaining_nullish": {
+  "st": "C",
+  "why": "riptc_0/t.ts:1:35 - error SC0001: Property 'c' does not exist on type 'never'. /   1 | const o={a:{b:null}}; if(o?.a?.b?.c!==undefined||(o.x??5)!==5||(0??1)!==0) throw new Error('bad'); console.log('PASS'); /     |                                   ^"
+ },
+ "feat|scriptc|es2020_matchAll_replaceAll": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2021_logical_assign_numsep": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2021_promise_any_aggregate": {
+  "st": "C",
+  "why": "solve(2)]).then(v=>{ if(v!==2) throw new Error('bad'); return Promise.any([Promise.reject(1)]).catch(e=>{ if(!(e instanceof AggregateError)) throw new Error('agg'); console.log('PASS') }) }); /     |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ },
+ "feat|scriptc|es2020_promise_allSettled_globalThis": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2022_class_fields_private_static_block": {
+  "st": "C",
+  "why": "ly has an 'any' type. /   1 | class A{ #p=1; static s; static { A.s=2 } get(){return this.#p} static has(o){return #p in o} } if(new A().get()!==1||A.s!==2||!A.has(new A())) throw new Error('bad'); console.log('PASS'); /     |                       ^"
+ },
+ "feat|scriptc|es2022_regex_d_flag": {
+  "st": "C",
+  "why": "/root/jsbench/work/feat_scriptc_0/t.ts:1:33 - error SC0001: 'm' is possibly 'null'. /   1 | const m=/a(b)/d.exec('xab'); if(m.indices[1][0]!==2) throw new Error('bad'); console.log('PASS'); /     |                                 ^"
+ },
+ "feat|scriptc|es2021_weakref_finalization": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2022_toplevel_await_at_error_cause": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2023_array_copy_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2023_hashbang_symbols_weakmap": {
+  "st": "F",
+  "why": "rc=1 Uncaught TypeError: Invalid value used as weak map key"
+ },
+ "feat|scriptc|es2024_groupby_withResolvers": {
+  "st": "C",
+  "why": "roupBy([1],x=>x).size!==1) throw new Error('bad'); promise.then(v=>{ if(v!==4) throw new Error('bad'); console.log('PASS') }); /     |                                                                                                                 ^~~"
+ },
+ "feat|scriptc|es2024_array_buffer_resize_transfer": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2024_regex_v_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2025_array_fromAsync": {
+  "st": "C",
+  "why": "ables' is part of the standard library types but has no scriptc lowering yet /   1 | Array.fromAsync([Promise.resolve(1),2]).then(a=>{ if(a.join()!=='1,2') throw new Error('bad'); console.log('PASS') }); /     |                 ^~~~~~~~~~~~~~~~~~~~~~"
+ },
+ "feat|scriptc|es2024_string_wellformed_atomics_waitasync": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2025_iterator_helpers": {
+  "st": "C",
+  "why": ", functions, classes, records, unions of those, and 'unknown') /   1 | const r=[1,2,3,4].values().filter(x=>x%2).map(x=>x*2).toArray(); if(r.join()!=='2,6') throw new Error('bad'); console.log('PASS'); /     |                                   ^~~~~~"
+ },
+ "feat|scriptc|es2025_json_modules_import_attributes": {
+  "st": "C",
+  "why": "on/json,{\"a\":1}' or its corresponding type declarations. /   1 | import('data:application/json,{\"a\":1}',{with:{type:'json'}}).then(m=>{ if(m.default.a!==1) throw new Error('bad'); console.log('PASS') }); /     |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ },
+ "feat|scriptc|es2025_float16_math_f16round": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2025_promise_try": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2025_regexp_escape": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|es2025_regexp_modifiers_duplicate_named": {
+  "st": "C",
+  "why": ") throw new Error('mod'); const m=/(?<n>a)|(?<n>b)/.exec('b'); if(m.groups.n!=='b') throw new Error('dup'); console.log('PASS'); /     |                                                                                                                 ^"
+ },
+ "feat|scriptc|es2025_uint8array_base64": {
+  "st": "C",
+  "why": "toBase64' does not exist on type 'Uint8Array<ArrayBuffer>'. /   1 | if(new Uint8Array([104,105]).toBase64()!=='aGk='||Uint8Array.fromBase64('aGk=').length!==2) throw new Error('bad'); console.log('PASS'); /     |                              ^~~~~~~~"
+ },
+ "feat|scriptc|es2025_set_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptc|node_process_argv_env_fs": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|draft_array_zip_pattern_matching_pipeline": {
+  "st": "F",
+  "why": "rc=1 Uncaught Error: no Array.zip"
+ },
+ "feat|porffor|draft_arraybuffer_immutable_upsert": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|draft_async_context_iter_sequencing": {
+  "st": "F",
+  "why": "rc=1 Uncaught Error: no AsyncContext"
+ },
+ "feat|porffor|draft_decorators": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|draft_await_dictionary_iter_concat": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|draft_error_isError": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|draft_json_parse_source": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|draft_math_sumPrecise": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|draft_shadowrealm": {
+  "st": "F",
+  "why": "rc=1 Uncaught ReferenceError: ShadowRealm is not defined"
+ },
+ "feat|porffor|draft_using_declarations": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|dyn_arguments_callee_getter": {
+  "st": "F",
+  "why": "rc=1 Uncaught Error: callee"
+ },
+ "feat|porffor|draft_temporal": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|dyn_error_stack_and_throw_types": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|dyn_eval": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|dyn_json_roundtrip": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|dyn_date_intl": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|dyn_label_getter_setter_inherit": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|dyn_new_function": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|dyn_prototype_mutation_defineProperty": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|dyn_regex_backtracking_sticky": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|dyn_with_statement": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2015_classes_getters_static": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|dyn_timers_microtask_order": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2015_destructuring_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2015_generators": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2015_labeled_loops_switch": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2015_map_set_weak": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2015_proxy_reflect": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2015_symbol_iterator_custom": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2015_tagged_template": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2015_typedarrays": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2016_exponent": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2017_object_entries_values": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2017_async_await": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2017_sharedarraybuffer_atomics": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2018_async_generators_forawait": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2018_object_rest_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2018_regex_named_lookbehind": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2019_array_sort_stable": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2019_optional_catch_binding": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2019_flat_fromEntries": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2020_bigint": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2020_dynamic_import": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2020_optional_chaining_nullish": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2020_matchAll_replaceAll": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2021_logical_assign_numsep": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2020_promise_allSettled_globalThis": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2021_promise_any_aggregate": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2021_weakref_finalization": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2022_class_fields_private_static_block": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2022_regex_d_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2022_toplevel_await_at_error_cause": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2023_array_copy_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2023_hashbang_symbols_weakmap": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2024_array_buffer_resize_transfer": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2024_groupby_withResolvers": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2024_regex_v_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2024_string_wellformed_atomics_waitasync": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2025_array_fromAsync": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2025_float16_math_f16round": {
+  "st": "F",
+  "why": "rc=1 Uncaught ReferenceError: Float16Array is not defined"
+ },
+ "feat|porffor|es2025_iterator_helpers": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2025_json_modules_import_attributes": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2025_regexp_escape": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2025_promise_try": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2025_regexp_modifiers_duplicate_named": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2025_set_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|es2025_uint8array_base64": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|porffor|node_process_argv_env_fs": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptgo|draft_arraybuffer_immutable_upsert": {
+  "st": "C",
+  "why": "ew Error('no immutable ab'); if(v!==5||w!==7) throw new Error('upsert'); console.log('PASS'); /                                                                                                                                        ~~~~~~~~~~~~~~~~~~~"
+ },
+ "feat|scriptgo|draft_array_zip_pattern_matching_pipeline": {
+  "st": "C",
+  "why": "' does not exist on type 'ArrayConstructor'. / 1 const a=[1,2,3],b=['a','b','c'];const z=Array.zip?Array.zip([a,b]):null; if(!z||z.length!==3) throw new Error('no Array.zip'); console.log('PASS'); /                                                 ~~~"
+ },
+ "feat|scriptgo|draft_async_context_iter_sequencing": {
+  "st": "C",
+  "why": "4: Cannot find name 'AsyncContext'. / 1 if(typeof AsyncContext==='undefined') throw new Error('no AsyncContext'); const it=Iterator.concat([1],[2]); if([...it].join()!=='1,2') throw new Error('concat'); console.log('PASS'); /             ~~~~~~~~~~~~"
+ },
+ "feat|scriptgo|draft_await_dictionary_iter_concat": {
+  "st": "C",
+  "why": " allKeyed'); const r=await Promise.allKeyed({a:Promise.resolve(1),b:2}); if(r.a!==1||r.b!==2) throw new Error('bad'); console.log('PASS'); })().catch(e=>{console.log('FAIL '+e.message); process.exitCode=1}); /                                 ~~~~~~~~"
+ },
+ "feat|scriptgo|draft_decorators": {
+  "st": "C",
+  "why": "12 - error TS7006: Parameter 'v' implicitly has an 'any' type. / 1 function d(v,ctx){ return function(...a){ return v.apply(this,a)+1 } } class C { @d m(){ return 1 } } if(new C().m()!==2) throw new Error('bad'); console.log('PASS'); /              ~"
+ },
+ "feat|scriptgo|draft_error_isError": {
+  "st": "C",
+  "why": "scriptgo: lower if: unknown function \"Error.isError\""
+ },
+ "feat|scriptgo|draft_json_parse_source": {
+  "st": "C",
+  "why": "ring, value: any) => any'. / 1 const r=JSON.parse('[1.0,2]',(k,v,c)=>c&&c.source!==undefined?c.source:v); if(r[0]!=='1.0') throw new Error('no source'); console.log('PASS'); /                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ },
+ "feat|scriptgo|draft_math_sumPrecise": {
+  "st": "C",
+  "why": "t.ts:1:9 - error TS2339: Property 'sumPrecise' does not exist on type 'Math'. / 1 if(Math.sumPrecise([1e20,0.1,-1e20])!==0.1) throw new Error('bad'); console.log('PASS'); /           ~~~~~~~~~~"
+ },
+ "feat|scriptgo|draft_shadowrealm": {
+  "st": "C",
+  "why": "t.ts:1:13 - error TS2304: Cannot find name 'ShadowRealm'. / 1 const r=new ShadowRealm(); if(r.evaluate('1+1')!==2) throw new Error('bad'); console.log('PASS'); /               ~~~~~~~~~~~"
+ },
+ "feat|scriptgo|draft_temporal": {
+  "st": "C",
+  "why": "scriptgo: lower variable: unsupported call target (kind: call, leftKind: property, leftText: add, recvKind: call, recvText: , args: 1)"
+ },
+ "feat|scriptgo|draft_using_declarations": {
+  "st": "C",
+  "why": "t.ts:1:4 - error SG1001: The any type is not supported in native subset. / 1 let log=[]; { using x={[Symbol.dispose](){log.push('d')}}; log.push('b'); } if(log.join()!=='b,d') throw new Error('bad'); console.log('PASS'); /      ~~~~~~~"
+ },
+ "feat|scriptgo|dyn_arguments_callee_getter": {
+  "st": "C",
+  "why": "scriptgo: lower function \"f\": unknown identifier \"arguments\""
+ },
+ "feat|scriptgo|dyn_error_stack_and_throw_types": {
+  "st": "C",
+  "why": "ull' cannot be used here. / 1 try{ null.x }catch(e){ if(!(e instanceof TypeError)||typeof e.stack!=='string') throw new Error('stack'); } try{ throw new RangeError('r') }catch(e){ if(e.name!=='RangeError') throw e } console.log('PASS'); /        ~~~~"
+ },
+ "feat|scriptgo|dyn_eval": {
+  "st": "C",
+  "why": "t.ts:1:15 - error SG1001: The any type is not supported in native subset. / 1 var x=1; const r=eval('x+41'); if(r!==42) throw new Error('eval'); console.log('PASS'); /                 ~~~~~~~~~~~~~~~"
+ },
+ "feat|scriptgo|dyn_date_intl": {
+  "st": "F",
+  "why": "rc=1 Uncaught exception object: 0x7fecce4aa110"
+ },
+ "feat|scriptgo|dyn_label_getter_setter_inherit": {
+  "st": "C",
+  "why": "er.v+1} set v(x){super.v=x} } const b=new B(); b.v=5; if(b.v!==6) throw new Error('inh'); outer: for(let i=0;i<3;i++){ for(let j=0;j<3;j++){ if(j===1) continue outer; if(i===2) break outer; } } console.log('PASS'); /                                ~~"
+ },
+ "feat|scriptgo|dyn_json_roundtrip": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptgo|dyn_new_function": {
+  "st": "C",
+  "why": "t.ts:1:9 - error SG1004: Dynamic constructor target is not supported in native subset. / 1 const f=new Function('a','b','return a*b'); if(f(6,7)!==42) throw new Error('nf'); console.log('PASS'); /           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ },
+ "feat|scriptgo|dyn_prototype_mutation_defineProperty": {
+  "st": "C",
+  "why": "bject.setPrototypeOf(o,p); if(o.x!==3||o.y!==1||Object.keys(o).length!==0) throw new Error('bad'); console.log('PASS'); /                                                                                                                                ~"
+ },
+ "feat|scriptgo|dyn_timers_microtask_order": {
+  "st": "C",
+  "why": " type cannot be determined. / 1 const out=[]; setTimeout(()=>{out.push('t'); if(out.join()!=='s,m,t') {console.log('FAIL '+out); process.exitCode=1} else console.log('PASS')},0); Promise.resolve().then(()=>out.push('m')); out.push('s'); /         ~~~"
+ },
+ "feat|scriptgo|dyn_with_statement": {
+  "st": "C",
+  "why": "t.ts:1:21 - error TS1101: 'with' statements are not allowed in strict mode. / 1 var o={a:1}; var r; with(o){ r=a+1 } if(r!==2) throw new Error('with'); console.log('PASS'); /                       ~~~~"
+ },
+ "feat|scriptgo|dyn_regex_backtracking_sticky": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptgo|es2015_classes_getters_static": {
+  "st": "C",
+  "why": "es not exist on type 'A'. / 1 class A{ static s(){return 1} get g(){return 2} constructor(){this.x=3} } if(A.s()!==1||new A().g!==2) throw new Error('bad'); console.log('PASS'); /                                                                      ~"
+ },
+ "feat|scriptgo|es2015_destructuring_spread": {
+  "st": "C",
+  "why": "scriptgo: lower if: assignment type mismatch for \"b\": number := void"
+ },
+ "feat|scriptgo|es2015_generators": {
+  "st": "C",
+  "why": "y' type because its containing generator lacks a return-type annotation. / 1 function* g(){ const x=yield 1; yield x*2; } const it=g(); it.next(); if(it.next(5).value!==10) throw new Error('bad'); console.log('PASS'); /                          ~~~~~"
+ },
+ "feat|scriptgo|es2015_map_set_weak": {
+  "st": "C",
+  "why": "tive subset / 1 const m=new Map([[1,2]]),s=new Set([1,1,2]),w=new WeakMap(),k={}; w.set(k,1); if(m.get(1)!==2||s.size!==2||w.get(k)!==1) throw new Error('bad'); console.log('PASS'); /                                                               ~~~~"
+ },
+ "feat|scriptgo|es2015_labeled_loops_switch": {
+  "st": "C",
+  "why": "c=0; a: for(const i of [1,2,3]){ switch(i){ case 2: continue a; default: c+=i } } if(c!==4) throw new Error(c); console.log('PASS'); /                                                                                                                   ~"
+ },
+ "feat|scriptgo|es2015_proxy_reflect": {
+  "st": "C",
+  "why": "panic: Unhandled case in Node.Text: *ast.ComputedPropertyName / goroutine 1 [running]: / github.com/microsoft/TypeScript/tsc/internal/ast.(*Node).Text(0x0?)"
+ },
+ "feat|scriptgo|es2015_tagged_template": {
+  "st": "C",
+  "why": "t.ts:1:12 - error TS7006: Parameter 's' implicitly has an 'any' type. / 1 function t(s,...v){ return s.raw.join('|')+v.join(',') } if(t`a${1}b\\n${2}`!=='a|b\\\\n|1,2') throw new Error(t`a${1}b\\n${2}`); console.log('PASS'); /              ~"
+ },
+ "feat|scriptgo|es2015_symbol_iterator_custom": {
+  "st": "F",
+  "why": "rc=sig:SIGSEGV "
+ },
+ "feat|scriptgo|es2015_typedarrays": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptgo|es2016_exponent": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptgo|es2017_async_await": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptgo|es2017_object_entries_values": {
+  "st": "F",
+  "why": "rc=1 Uncaught exception object: 0x7f17a8b3e110"
+ },
+ "feat|scriptgo|es2018_async_generators_forawait": {
+  "st": "C",
+  "why": "scriptgo: function \"__closure_1\" contains instruction after return"
+ },
+ "feat|scriptgo|es2017_sharedarraybuffer_atomics": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptgo|es2018_regex_named_lookbehind": {
+  "st": "C",
+  "why": "ssibly 'null'. / 1 const m=/(?<y>\\d{4})-(?<m>\\d\\d)/.exec('on 2024-05'); if(m.groups.y!=='2024'||!/(?<=\\$)\\d+/.test('$42')||!/\\p{L}/u.test('é')) throw new Error('bad'); console.log('PASS'); /                                                           ~"
+ },
+ "feat|scriptgo|es2018_object_rest_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptgo|es2019_array_sort_stable": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptgo|es2019_flat_fromEntries": {
+  "st": "F",
+  "why": "rc=1 Uncaught exception object: 0x7fecee101110"
+ },
+ "feat|scriptgo|es2019_optional_catch_binding": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptgo|es2020_dynamic_import": {
+  "st": "C",
+  "why": "t.ts:1:1 - error SG1004: Dynamic call target is not supported in native subset. / 1 import('node:path').then(m=>{ if(typeof (m.default||m).join!=='function') throw new Error('bad'); console.log('PASS') }); /   ~~~~~~~~~~~~~~~~~~~"
+ },
+ "feat|scriptgo|es2020_bigint": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptgo|es2020_optional_chaining_nullish": {
+  "st": "C",
+  "why": "t.ts:1:35 - error TS2339: Property 'c' does not exist on type 'never'. / 1 const o={a:{b:null}}; if(o?.a?.b?.c!==undefined||(o.x??5)!==5||(0??1)!==0) throw new Error('bad'); console.log('PASS'); /                                     ~"
+ },
+ "feat|scriptgo|es2020_matchAll_replaceAll": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptgo|es2020_promise_allSettled_globalThis": {
+  "st": "C",
+  "why": "/root/jsbench/openssl/include' [-Wunused-command-line-argument] / /root/jsbench/tmp/scriptgo-build-116680940/module.ll:1058:64: error: use of undefined value '%t2' /  1058 |   %object.field.6.boxed.6 = insertvalue { i32, i32, i64, i64 } %t2, i32 0, 1"
+ },
+ "feat|scriptgo|es2021_logical_assign_numsep": {
+  "st": "C",
+  "why": "t.ts:1:4 - error SG1001: The any type is not supported in native subset. / 1 let a=null,b=1,c=0; a??=5; b&&=2; c||=3; if(a!==5||b!==2||c!==3||1_000!==1000) throw new Error('bad'); console.log('PASS'); /      ~~~~~~~"
+ },
+ "feat|scriptgo|es2021_weakref_finalization": {
+  "st": "C",
+  "why": "G2005: unannotated empty object literal is not supported in native subset / 1 const o={}; const w=new WeakRef(o); const f=new FinalizationRegistry(()=>{}); f.register(o,1); if(w.deref()!==o) throw new Error('bad'); console.log('PASS'); /        ~~~~~"
+ },
+ "feat|scriptgo|es2022_class_fields_private_static_block": {
+  "st": "C",
+  "why": "implicitly has an 'any' type. / 1 class A{ #p=1; static s; static { A.s=2 } get(){return this.#p} static has(o){return #p in o} } if(new A().get()!==1||A.s!==2||!A.has(new A())) throw new Error('bad'); console.log('PASS'); /                         ~"
+ },
+ "feat|scriptgo|es2021_promise_any_aggregate": {
+  "st": "F",
+  "why": "rc=0 "
+ },
+ "feat|scriptgo|es2022_regex_d_flag": {
+  "st": "C",
+  "why": "t.ts:1:33 - error TS18047: 'm' is possibly 'null'. / 1 const m=/a(b)/d.exec('xab'); if(m.indices[1][0]!==2) throw new Error('bad'); console.log('PASS'); /                                   ~"
+ },
+ "feat|scriptgo|es2022_toplevel_await_at_error_cause": {
+  "st": "C",
+  "why": "scriptgo: lower if: operator \"!==\" does not support string and number"
+ },
+ "feat|scriptgo|es2023_array_copy_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptgo|es2023_hashbang_symbols_weakmap": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|scriptgo|es2024_array_buffer_resize_transfer": {
+  "st": "C",
+  "why": "scriptgo: lower expression: unknown function \"b.resize\""
+ },
+ "feat|scriptgo|es2024_groupby_withResolvers": {
+  "st": "C",
+  "why": "ap.groupBy([1],x=>x).size!==1) throw new Error('bad'); promise.then(v=>{ if(v!==4) throw new Error('bad'); console.log('PASS') }); /                                                                                                                   ~~~"
+ },
+ "feat|scriptgo|es2024_string_wellformed_atomics_waitasync": {
+  "st": "C",
+  "why": "scriptgo: lower if: unknown identifier \"Atomics\""
+ },
+ "feat|scriptgo|es2024_regex_v_flag": {
+  "st": "F",
+  "why": "rc=sig:SIGABRT invalid regular expression"
+ },
+ "feat|scriptgo|es2025_array_fromAsync": {
+  "st": "F",
+  "why": "rc=sig:SIGABRT scriptgo array access failed"
+ },
+ "feat|scriptgo|es2025_float16_math_f16round": {
+  "st": "C",
+  "why": "scriptgo: lower if: unknown function \"Math.f16round\""
+ },
+ "feat|scriptgo|es2025_json_modules_import_attributes": {
+  "st": "C",
+  "why": "pplication/json,{\"a\":1}' or its corresponding type declarations. / 1 import('data:application/json,{\"a\":1}',{with:{type:'json'}}).then(m=>{ if(m.default.a!==1) throw new Error('bad'); console.log('PASS') }); /          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ },
+ "feat|scriptgo|es2025_promise_try": {
+  "st": "C",
+  "why": "scriptgo: lower expression: unsupported call target (kind: call, leftKind: property, leftText: then, recvKind: call, recvText: , args: 1)"
+ },
+ "feat|scriptgo|es2025_iterator_helpers": {
+  "st": "F",
+  "why": "rc=sig:SIGABRT scriptgo array access failed"
+ },
+ "feat|scriptgo|es2025_regexp_escape": {
+  "st": "C",
+  "why": "scriptgo: lower if: unknown function \"RegExp.escape\""
+ },
+ "feat|scriptgo|es2025_regexp_modifiers_duplicate_named": {
+  "st": "C",
+  "why": "AB')) throw new Error('mod'); const m=/(?<n>a)|(?<n>b)/.exec('b'); if(m.groups.n!=='b') throw new Error('dup'); console.log('PASS'); /                                                                                                                   ~"
+ },
+ "feat|scriptgo|es2025_uint8array_base64": {
+  "st": "C",
+  "why": "scriptgo: lower if: unsupported call target (kind: call, leftKind: property, leftText: toBase64, recvKind: new, recvText: , args: 0)"
+ },
+ "feat|scriptgo|node_process_argv_env_fs": {
+  "st": "C",
+  "why": "ileSync('/tmp/_sn_'+process.pid,'utf8')!=='x') throw new Error('fs'); fs.unlinkSync('/tmp/_sn_'+process.pid); if(!Array.isArray(process.argv)||typeof process.env!=='object') throw new Error('proc'); console.log('PASS'); /                           ~~"
+ },
+ "feat|scriptgo|es2025_set_methods": {
+  "st": "F",
+  "why": "rc=sig:SIGSEGV "
+ },
+ "feat|js2wasm|draft_array_zip_pattern_matching_pipeline": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/run_main:123 /     triggerUncaughtException("
+ },
+ "feat|js2wasm|draft_arraybuffer_immutable_upsert": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/run_main:123 /     triggerUncaughtException("
+ },
+ "feat|js2wasm|draft_async_context_iter_sequencing": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/run_main:123 /     triggerUncaughtException("
+ },
+ "feat|js2wasm|draft_await_dictionary_iter_concat": {
+  "st": "F",
+  "why": "rc=1 FAIL no allKeyed"
+ },
+ "feat|js2wasm|draft_decorators": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/run_main:123 /     triggerUncaughtException("
+ },
+ "feat|js2wasm|draft_error_isError": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|draft_json_parse_source": {
+  "st": "C",
+  "why": "gnature provides too few arguments. Expected 3 or more, but got 2. / /root/jsbench/work/feat_js2wasm_0/t.ts:1:123 - error: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'."
+ },
+ "feat|js2wasm|draft_math_sumPrecise": {
+  "st": "F",
+  "why": "rc=1 file:///root/jsbench/npm/lib/node_modules/js2wasm/node_modules/@loopdive/js2/dist/runtime-bqepnT-R.js:405137 /             throw new TypeError(method + \" is not a function\");"
+ },
+ "feat|js2wasm|draft_shadowrealm": {
+  "st": "F",
+  "why": "rc=1 file:///root/jsbench/npm/lib/node_modules/js2wasm/node_modules/@loopdive/js2/dist/runtime-bqepnT-R.js:404082 /           throw new ReferenceError(msg == null ? \"\" : String(msg));"
+ },
+ "feat|js2wasm|draft_temporal": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|draft_using_declarations": {
+  "st": "C",
+  "why": "ment of type '\"b\"' is not assignable to parameter of type 'never'. / /root/jsbench/work/feat_js2wasm_0/t.ts:1:124 - error: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'."
+ },
+ "feat|js2wasm|dyn_date_intl": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/run_main:123 /     triggerUncaughtException("
+ },
+ "feat|js2wasm|dyn_arguments_callee_getter": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/run_main:123 /     triggerUncaughtException("
+ },
+ "feat|js2wasm|dyn_eval": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|dyn_error_stack_and_throw_types": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|dyn_json_roundtrip": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/run_main:123 /     triggerUncaughtException("
+ },
+ "feat|js2wasm|dyn_label_getter_setter_inherit": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|dyn_new_function": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|dyn_prototype_mutation_defineProperty": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/run_main:123 /     triggerUncaughtException("
+ },
+ "feat|js2wasm|dyn_timers_microtask_order": {
+  "st": "C",
+  "why": "or: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'. / /root/jsbench/work/feat_js2wasm_0/t.ts:1:106 - warning: Property 'exitCode' does not exist on type 'NodeJS_Process'."
+ },
+ "feat|js2wasm|dyn_regex_backtracking_sticky": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|dyn_with_statement": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2015_classes_getters_static": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2015_destructuring_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2015_generators": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2015_labeled_loops_switch": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2015_map_set_weak": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2015_proxy_reflect": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/run_main:123 /     triggerUncaughtException("
+ },
+ "feat|js2wasm|es2015_symbol_iterator_custom": {
+  "st": "F",
+  "why": "rc=1 file:///root/jsbench/npm/lib/node_modules/js2wasm/node_modules/@loopdive/js2/dist/runtime-bqepnT-R.js:406470 /           throw new TypeError("
+ },
+ "feat|js2wasm|es2015_tagged_template": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/run_main:123 /     triggerUncaughtException("
+ },
+ "feat|js2wasm|es2015_typedarrays": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/run_main:123 /     triggerUncaughtException("
+ },
+ "feat|js2wasm|es2016_exponent": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2017_async_await": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2017_object_entries_values": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/run_main:123 /     triggerUncaughtException("
+ },
+ "feat|js2wasm|es2017_sharedarraybuffer_atomics": {
+  "st": "F",
+  "why": "rc=1 file:///root/jsbench/npm/lib/node_modules/js2wasm/node_modules/@loopdive/js2/dist/runtime-bqepnT-R.js:405141 /           const ret2 = Reflect.apply(fn2, dispatchRecv, wrappedArgs);"
+ },
+ "feat|js2wasm|es2018_async_generators_forawait": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2018_object_rest_spread": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/run_main:123 /     triggerUncaughtException("
+ },
+ "feat|js2wasm|es2018_regex_named_lookbehind": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2019_array_sort_stable": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2019_flat_fromEntries": {
+  "st": "F",
+  "why": "rc=1 file:///root/jsbench/npm/lib/node_modules/js2wasm/node_modules/@loopdive/js2/dist/runtime-bqepnT-R.js:406831 /           return depth == null ? jsArr.flat() : jsArr.flat(depth);"
+ },
+ "feat|js2wasm|es2019_optional_catch_binding": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2020_bigint": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2020_dynamic_import": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2020_matchAll_replaceAll": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2020_optional_chaining_nullish": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2021_logical_assign_numsep": {
+  "st": "C",
+  "why": "sm_1/t.ts:1:21 - error: Type '5' is not assignable to type 'null'. / /root/jsbench/work/feat_js2wasm_1/t.ts:1:104 - error: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'."
+ },
+ "feat|js2wasm|es2020_promise_allSettled_globalThis": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2021_weakref_finalization": {
+  "st": "F",
+  "why": "rc=1 file:///root/jsbench/npm/lib/node_modules/js2wasm/node_modules/@loopdive/js2/dist/runtime-bqepnT-R.js:402911 /             throw new Error(`No dependency provided for extern class \"${intent.className}\"`);"
+ },
+ "feat|js2wasm|es2021_promise_any_aggregate": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2022_regex_d_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2022_class_fields_private_static_block": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2022_toplevel_await_at_error_cause": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/run_main:123 /     triggerUncaughtException("
+ },
+ "feat|js2wasm|es2023_array_copy_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2023_hashbang_symbols_weakmap": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2024_array_buffer_resize_transfer": {
+  "st": "F",
+  "why": "rc=1 file:///root/jsbench/npm/lib/node_modules/js2wasm/node_modules/@loopdive/js2/dist/runtime-bqepnT-R.js:405137 /             throw new TypeError(method + \" is not a function\");"
+ },
+ "feat|js2wasm|es2024_groupby_withResolvers": {
+  "st": "F",
+  "why": "rc=1 file:///root/jsbench/npm/lib/node_modules/js2wasm/node_modules/@loopdive/js2/dist/runtime-bqepnT-R.js:405346 /         return (iterable, keyFn) => Object.groupBy(iterable, _maybeWrapCallable(keyFn, 2, callbackState));"
+ },
+ "feat|js2wasm|es2024_regex_v_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2024_string_wellformed_atomics_waitasync": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2025_array_fromAsync": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2025_float16_math_f16round": {
+  "st": "F",
+  "why": "rc=1 file:///root/jsbench/npm/lib/node_modules/js2wasm/node_modules/@loopdive/js2/dist/runtime-bqepnT-R.js:405137 /             throw new TypeError(method + \" is not a function\");"
+ },
+ "feat|js2wasm|es2025_iterator_helpers": {
+  "st": "F",
+  "why": "rc=1 file:///root/jsbench/npm/lib/node_modules/js2wasm/node_modules/@loopdive/js2/dist/runtime-bqepnT-R.js:405137 /             throw new TypeError(method + \" is not a function\");"
+ },
+ "feat|js2wasm|es2025_json_modules_import_attributes": {
+  "st": "F",
+  "why": "rc=1 node:internal/modules/esm/assert:88 /         throw new ERR_IMPORT_ATTRIBUTE_MISSING(url, 'type', validType);"
+ },
+ "feat|js2wasm|es2025_promise_try": {
+  "st": "F",
+  "why": "rc=1 file:///root/jsbench/npm/lib/node_modules/js2wasm/node_modules/@loopdive/js2/dist/runtime-bqepnT-R.js:405137 /             throw new TypeError(method + \" is not a function\");"
+ },
+ "feat|js2wasm|es2025_regexp_modifiers_duplicate_named": {
+  "st": "C",
+  "why": "s2wasm_0/t.ts:1:113 - warning: 'm.groups' is possibly 'undefined'. / /root/jsbench/work/feat_js2wasm_0/t.ts:1:155 - error: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'."
+ },
+ "feat|js2wasm|es2025_regexp_escape": {
+  "st": "F",
+  "why": "rc=1 file:///root/jsbench/npm/lib/node_modules/js2wasm/node_modules/@loopdive/js2/dist/runtime-bqepnT-R.js:405137 /             throw new TypeError(method + \" is not a function\");"
+ },
+ "feat|js2wasm|es2025_set_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|js2wasm|es2025_uint8array_base64": {
+  "st": "F",
+  "why": "rc=1 file:///root/jsbench/npm/lib/node_modules/js2wasm/node_modules/@loopdive/js2/dist/runtime-bqepnT-R.js:405137 /             throw new TypeError(method + \" is not a function\");"
+ },
+ "feat|js2wasm|node_process_argv_env_fs": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|draft_array_zip_pattern_matching_pipeline": {
+  "st": "F",
+  "why": "rc=sig:SIGSEGV "
+ },
+ "feat|perry|draft_arraybuffer_immutable_upsert": {
+  "st": "F",
+  "why": "rc=sig:SIGSEGV "
+ },
+ "feat|perry|draft_async_context_iter_sequencing": {
+  "st": "F",
+  "why": "rc=sig:SIGSEGV "
+ },
+ "feat|perry|draft_await_dictionary_iter_concat": {
+  "st": "F",
+  "why": "rc=1 FAIL no allKeyed"
+ },
+ "feat|perry|draft_error_isError": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|draft_decorators": {
+  "st": "F",
+  "why": "rc=1 Error: bad /     at <anonymous>"
+ },
+ "feat|perry|draft_json_parse_source": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|draft_math_sumPrecise": {
+  "st": "F",
+  "why": "rc=sig:SIGSEGV "
+ },
+ "feat|perry|draft_shadowrealm": {
+  "st": "F",
+  "why": "rc=sig:SIGSEGV "
+ },
+ "feat|perry|draft_temporal": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|draft_using_declarations": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|dyn_arguments_callee_getter": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|dyn_error_stack_and_throw_types": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|dyn_date_intl": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|dyn_json_roundtrip": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|dyn_eval": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|dyn_new_function": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|dyn_label_getter_setter_inherit": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|dyn_regex_backtracking_sticky": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|dyn_prototype_mutation_defineProperty": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|dyn_timers_microtask_order": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|dyn_with_statement": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2015_classes_getters_static": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2015_destructuring_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2015_generators": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2015_labeled_loops_switch": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2015_proxy_reflect": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2015_map_set_weak": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2015_symbol_iterator_custom": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2015_tagged_template": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2016_exponent": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2015_typedarrays": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2017_async_await": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2017_object_entries_values": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2017_sharedarraybuffer_atomics": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2018_async_generators_forawait": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2018_object_rest_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2018_regex_named_lookbehind": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2019_array_sort_stable": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2019_flat_fromEntries": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2020_bigint": {
+  "st": "F",
+  "why": "rc=sig:SIGSEGV "
+ },
+ "feat|perry|es2019_optional_catch_binding": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2020_matchAll_replaceAll": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2020_dynamic_import": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2020_optional_chaining_nullish": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2020_promise_allSettled_globalThis": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2021_logical_assign_numsep": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2021_promise_any_aggregate": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2021_weakref_finalization": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2022_class_fields_private_static_block": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2022_regex_d_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2022_toplevel_await_at_error_cause": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2023_array_copy_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2023_hashbang_symbols_weakmap": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2024_array_buffer_resize_transfer": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2024_groupby_withResolvers": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2024_regex_v_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2024_string_wellformed_atomics_waitasync": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2025_array_fromAsync": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2025_float16_math_f16round": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2025_iterator_helpers": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2025_json_modules_import_attributes": {
+  "st": "F",
+  "why": "rc=1 Uncaught (in promise) Error: Cannot find module 'data:application/json,{\"a\":1}': loading JavaScript modules at runtime is not available in this native build (including runtime plugins, custom tools, and non-bundled providers). Use the application's B"
+ },
+ "feat|perry|es2025_promise_try": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2025_regexp_escape": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2025_regexp_modifiers_duplicate_named": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2025_set_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|es2025_uint8array_base64": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|perry|node_process_argv_env_fs": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|draft_arraybuffer_immutable_upsert": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|draft_array_zip_pattern_matching_pipeline": {
+  "st": "F",
+  "why": "rc=1 Uncaught Error: no Array.zip"
+ },
+ "feat|visaljs|draft_async_context_iter_sequencing": {
+  "st": "F",
+  "why": "rc=1 Uncaught Error: no AsyncContext"
+ },
+ "feat|visaljs|draft_await_dictionary_iter_concat": {
+  "st": "F",
+  "why": "rc=1 FAIL no allKeyed"
+ },
+ "feat|visaljs|draft_decorators": {
+  "st": "C",
+  "why": " ✓ 🔍 Detected 3 C compilers (tried in this order, falling back to the next if one fails):  29ms /       1. clang 22.1.8 /       2. clang 22.1.8"
+ },
+ "feat|visaljs|draft_error_isError": {
+  "st": "F",
+  "why": "rc=1 Uncaught TypeError: Error.isError is not a function"
+ },
+ "feat|visaljs|draft_json_parse_source": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|draft_math_sumPrecise": {
+  "st": "F",
+  "why": "rc=1 Uncaught TypeError: Math.sumPrecise is not a function"
+ },
+ "feat|visaljs|draft_shadowrealm": {
+  "st": "F",
+  "why": "rc=1 Uncaught ReferenceError: ShadowRealm is not defined"
+ },
+ "feat|visaljs|draft_temporal": {
+  "st": "F",
+  "why": "rc=1 Uncaught ReferenceError: Temporal is not defined"
+ },
+ "feat|visaljs|draft_using_declarations": {
+  "st": "C",
+  "why": " ✓ 🔍 Detected 3 C compilers (tried in this order, falling back to the next if one fails):  31ms /       1. clang 22.1.8 /       2. clang 22.1.8"
+ },
+ "feat|visaljs|dyn_arguments_callee_getter": {
+  "st": "F",
+  "why": "rc=1 Uncaught TypeError: 'caller', 'callee', and 'arguments' properties may not be accessed on strict mode functions or the arguments objects for calls to them"
+ },
+ "feat|visaljs|dyn_date_intl": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|dyn_error_stack_and_throw_types": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|dyn_eval": {
+  "st": "F",
+  "why": "rc=1 Uncaught TypeError: eval() isn't supported: code can't be compiled at run time"
+ },
+ "feat|visaljs|dyn_json_roundtrip": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|dyn_label_getter_setter_inherit": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|dyn_new_function": {
+  "st": "F",
+  "why": "rc=1 Uncaught TypeError: Function() constructor needs eval, which isn't supported"
+ },
+ "feat|visaljs|dyn_prototype_mutation_defineProperty": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|dyn_regex_backtracking_sticky": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|dyn_with_statement": {
+  "st": "C",
+  "why": " ✓ 🔍 Detected 3 C compilers (tried in this order, falling back to the next if one fails):  29ms /       1. clang 22.1.8 /       2. clang 22.1.8"
+ },
+ "feat|visaljs|dyn_timers_microtask_order": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2015_classes_getters_static": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2015_destructuring_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2015_generators": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2015_labeled_loops_switch": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2015_map_set_weak": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2015_proxy_reflect": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2015_symbol_iterator_custom": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2015_tagged_template": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2015_typedarrays": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2016_exponent": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2017_async_await": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2017_object_entries_values": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2017_sharedarraybuffer_atomics": {
+  "st": "F",
+  "why": "rc=1 Uncaught ReferenceError: SharedArrayBuffer is not defined"
+ },
+ "feat|visaljs|es2018_async_generators_forawait": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2018_object_rest_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2018_regex_named_lookbehind": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2019_array_sort_stable": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2019_flat_fromEntries": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2019_optional_catch_binding": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2020_bigint": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2020_matchAll_replaceAll": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2020_optional_chaining_nullish": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2020_promise_allSettled_globalThis": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2020_dynamic_import": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2021_logical_assign_numsep": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2021_promise_any_aggregate": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2021_weakref_finalization": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2022_class_fields_private_static_block": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2022_regex_d_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2022_toplevel_await_at_error_cause": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2023_array_copy_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2023_hashbang_symbols_weakmap": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2024_array_buffer_resize_transfer": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2024_groupby_withResolvers": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2024_regex_v_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2024_string_wellformed_atomics_waitasync": {
+  "st": "F",
+  "why": "rc=1 Uncaught ReferenceError: Atomics is not defined"
+ },
+ "feat|visaljs|es2025_array_fromAsync": {
+  "st": "F",
+  "why": "rc=1 Uncaught (in promise) TypeError: undefined is not a function"
+ },
+ "feat|visaljs|es2025_float16_math_f16round": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2025_json_modules_import_attributes": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2025_promise_try": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2025_regexp_escape": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2025_regexp_modifiers_duplicate_named": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2025_set_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|visaljs|es2025_uint8array_base64": {
+  "st": "F",
+  "why": "rc=1 Uncaught TypeError: (intermediate value).toBase64 is not a function"
+ },
+ "feat|visaljs|es2025_iterator_helpers": {
+  "st": "F",
+  "why": "rc=1 Uncaught TypeError: (intermediate value).values(...).filter is not a function"
+ },
+ "feat|visaljs|node_process_argv_env_fs": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|draft_arraybuffer_immutable_upsert": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|draft_await_dictionary_iter_concat": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|draft_error_isError": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|draft_json_parse_source": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|draft_math_sumPrecise": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|draft_shadowrealm": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|draft_temporal": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|draft_using_declarations": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|dyn_arguments_callee_getter": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|dyn_date_intl": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|dyn_error_stack_and_throw_types": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|dyn_eval": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|dyn_json_roundtrip": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|dyn_label_getter_setter_inherit": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|dyn_new_function": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|dyn_prototype_mutation_defineProperty": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|dyn_regex_backtracking_sticky": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2015_classes_getters_static": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2015_destructuring_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2015_generators": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2015_labeled_loops_switch": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2015_map_set_weak": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2015_proxy_reflect": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2015_symbol_iterator_custom": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2015_tagged_template": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2015_typedarrays": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2016_exponent": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2017_async_await": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2017_object_entries_values": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2017_sharedarraybuffer_atomics": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2018_async_generators_forawait": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2018_object_rest_spread": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2018_regex_named_lookbehind": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2019_array_sort_stable": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2019_flat_fromEntries": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2019_optional_catch_binding": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2020_bigint": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2020_dynamic_import": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2020_matchAll_replaceAll": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2020_optional_chaining_nullish": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2021_logical_assign_numsep": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2020_promise_allSettled_globalThis": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2021_promise_any_aggregate": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2021_weakref_finalization": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2022_class_fields_private_static_block": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2022_regex_d_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2022_toplevel_await_at_error_cause": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2023_array_copy_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2023_hashbang_symbols_weakmap": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2024_array_buffer_resize_transfer": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2024_groupby_withResolvers": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2024_regex_v_flag": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2024_string_wellformed_atomics_waitasync": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2025_array_fromAsync": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2025_float16_math_f16round": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2025_iterator_helpers": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2025_promise_try": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2025_regexp_escape": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2025_regexp_modifiers_duplicate_named": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2025_set_methods": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|es2025_uint8array_base64": {
+  "st": "P",
+  "why": ""
+ },
+ "feat|quench|draft_array_zip_pattern_matching_pipeline": {
+  "st": "C",
+  "why": "build-time evaluation failed (signal: 6 (SIGABRT)): / thread '<unnamed>' (342660) panicked at crates/quench-runtime/src/heap.rs:1795:13: / object records exhausted: the object space holds 2^30 records"
+ },
+ "feat|quench|draft_async_context_iter_sequencing": {
+  "st": "C",
+  "why": "build-time evaluation failed (signal: 6 (SIGABRT)): / thread '<unnamed>' (342664) panicked at crates/quench-runtime/src/heap.rs:1795:13: / object records exhausted: the object space holds 2^30 records"
+ },
+ "feat|quench|draft_decorators": {
+  "st": "C",
+  "why": "build-time evaluation failed (signal: 6 (SIGABRT)): / thread '<unnamed>' (342671) panicked at crates/quench-runtime/src/heap.rs:1795:13: / object records exhausted: the object space holds 2^30 records"
+ },
+ "feat|quench|dyn_timers_microtask_order": {
+  "st": "C",
+  "why": "build-time evaluation failed (signal: 6 (SIGABRT)): / thread '<unnamed>' (342674) panicked at crates/quench-runtime/src/heap.rs:1795:13: / object records exhausted: the object space holds 2^30 records"
+ },
+ "feat|quench|dyn_with_statement": {
+  "st": "C",
+  "why": "build-time evaluation failed (signal: 6 (SIGABRT)): / thread '<unnamed>' (342681) panicked at crates/quench-runtime/src/heap.rs:1795:13: / object records exhausted: the object space holds 2^30 records"
+ },
+ "feat|quench|es2025_json_modules_import_attributes": {
+  "st": "C",
+  "why": " unresolved requirements: / [{\"kind\":\"unresolved\",\"from\":\"/root/jsbench/work/feat_quench_1/t.js\",\"specifier\":\"data:application/json,{\\\"a\\\":1}\",\"diagnostic\":\"Cannot find package 'data:application' imported from /root/jsbench/work/feat_quench_1/t.js\"}]"
+ },
+ "feat|quench|node_process_argv_env_fs": {
+  "st": "C",
+  "why": "build-time evaluation failed (signal: 6 (SIGABRT)): / thread '<unnamed>' (342686) panicked at crates/quench-runtime/src/heap.rs:1795:13: / object records exhausted: the object space holds 2^30 records"
+ }
+}
