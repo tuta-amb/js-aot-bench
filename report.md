@@ -1,5 +1,23 @@
 # JS/TS AOT compiler benchmark report
 
+
+## Synopsis: which one to use
+
+tl;dr: porffor for correctness and small binaries, bun-aot for speed, perry for TypeScript-native output. Numbers below are from this run; test262 is the same 9,867-test intersection for every row (Comparison C).
+
+| tool | test262 | features /68 | fib | poly | app size | app build |
+|---|---|---|---|---|---|---|
+| porffor | 93.8% | 63 | 1.84s | 6.69s | 2.15 MB | 17.2s |
+| bun-aot | 91.4% | 62 | 0.49s | 0.15s | 69.63 MB | 0.3s |
+| perry | 88.0% | 59 | 0.90s | 3.33s | 10.82 MB | 5.6s |
+| visaljs | 81.7% | 50 | 0.95s | 8.29s | 0.40 MB | 2.8s |
+| node 22 (JIT ref) | 91.1% | 53 | 2.08s | 0.62s | n/a | n/a |
+
+- porffor (best correctness): 93.8% test262 vs node 91.1%, 63/68 feature snippets, 0.21 MB hello and 2.15 MB app, 2-3 MB RAM on most programs. Costs: slowest builds (17.2s for the app), fib 1.84s, poly 6.69s, and 2 of 4 library builds failed.
+- bun-aot (fastest): fib 0.49s, poly 0.15s, asyncp 0.009s, 91.4% test262, 0.3s builds. Costs: 69 MB binaries, canary 1.4.6 only (stable 1.4.5 has no AOT), experimental.
+- perry (TypeScript-native): 88.0% test262, 59/68 features, mandel 0.23s, 0.01 MB hello. Costs: 3 of 4 library builds failed, needed shims, the most compile errors.
+- The rest: visaljs 81.7% test262, poly 8.3s, but builds all 4 libraries. js2wasm is 49.1% and not viable. scriptc and scriptgo are typed subsets and score 0% test262 by design. quench and oseo are broken.
+
 Machine: 8 vCPU, 16 GB RAM (plus a temporary 8 GB swapfile that stayed essentially unused), x86_64 Debian 13, node v22.23.5. Run 2026-12-01 to 2026-12-02. Everything was re-run on this one box so the numbers are consistent with each other. Performance is the best of 3 runs (wall seconds / peak RSS), measured while the box was otherwise idle (before the test262 runs started). Outputs are checked against the Bun JIT output for each program.
 
 Prebuilt releases were used where they exist. Where a tool needs clang, a shim around zig cc (pip ziglang) was used for scriptc, scriptgo and perry (with a libunwind built from zig's bundled sources for perry); oseo used its own zig 0.16; visaljs ran with its OpenSSL feature disabled (NOOPENSSL=1); quench was built from source with two small patches (see Caveats). The shims and patches are in the repo under harness/.
