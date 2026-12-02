@@ -97,13 +97,14 @@ code,pre{font-family:"IBM Plex Mono",monospace;font-size:12px}
 <h2 id="synopsis">Synopsis: which one to use</h2>
 <p>tl;dr: porffor for correctness and small binaries, bun-aot for speed, perry for TypeScript-native output. Numbers below are from this run; test262 is the same 9,867-test intersection for every row (Comparison C).</p>
 <div class="tablewrap"><table>
-<tr><th>tool</th><th>test262</th><th>features /68</th><th>fib</th><th>poly</th><th>app size</th><th>app build</th></tr>
-<tr><td class="">porffor</td><td class="">93.8%</td><td class="">63</td><td class="">1.84s</td><td class="">6.69s</td><td class="">2.15 MB</td><td class="">17.2s</td></tr>
-<tr><td class="">bun-aot</td><td class="">91.4%</td><td class="">62</td><td class="">0.49s</td><td class="">0.15s</td><td class="">69.63 MB</td><td class="">0.3s</td></tr>
-<tr><td class="">perry</td><td class="">88.0%</td><td class="">59</td><td class="">0.90s</td><td class="">3.33s</td><td class="">10.82 MB</td><td class="">5.6s</td></tr>
-<tr><td class="">visaljs</td><td class="">81.7%</td><td class="">50</td><td class="">0.95s</td><td class="">8.29s</td><td class="">0.40 MB</td><td class="">2.8s</td></tr>
-<tr><td class="">node 22 (JIT ref)</td><td class="">91.1%</td><td class="">53</td><td class="">2.08s</td><td class="">0.62s</td><td class="">n/a</td><td class="">n/a</td></tr>
+<tr><th>tool</th><th>t262</th><th>feat</th><th>fib</th><th>poly</th><th>size</th></tr>
+<tr><td class="">porffor</td><td class="">93.8%</td><td class="">63</td><td class="">1.84s</td><td class="">6.69s</td><td class="">2.2MB</td></tr>
+<tr><td class="">bun-aot</td><td class="">91.4%</td><td class="">62</td><td class="">0.49s</td><td class="">0.15s</td><td class="">70MB</td></tr>
+<tr><td class="">perry</td><td class="">88.0%</td><td class="">59</td><td class="">0.90s</td><td class="">3.33s</td><td class="">11MB</td></tr>
+<tr><td class="">visaljs</td><td class="">81.7%</td><td class="">50</td><td class="">0.95s</td><td class="">8.29s</td><td class="">0.4MB</td></tr>
+<tr><td class="">node (JIT)</td><td class="">91.1%</td><td class="">53</td><td class="">2.08s</td><td class="">0.62s</td><td class="">n/a</td></tr>
 </table></div>
+<p>Columns: t262 = test262 pass rate; feat = feature snippets passed of 68; fib and poly = run time; size = app binary size.</p>
 <ul><li>porffor (best correctness): 93.8% test262 vs node 91.1%, 63/68 feature snippets, 0.21 MB hello and 2.15 MB app, 2-3 MB RAM on most programs. Costs: slowest builds (17.2s for the app), fib 1.84s, poly 6.69s, and 2 of 4 library builds failed.</li><li>bun-aot (fastest): fib 0.49s, poly 0.15s, asyncp 0.009s, 91.4% test262, 0.3s builds. Costs: 69 MB binaries, canary 1.4.6 only (stable 1.4.5 has no AOT), experimental.</li><li>perry (TypeScript-native): 88.0% test262, 59/68 features, mandel 0.23s, 0.01 MB hello. Costs: 3 of 4 library builds failed, needed shims, the most compile errors.</li><li>The rest: visaljs 81.7% test262, poly 8.3s, but builds all 4 libraries. js2wasm is 49.1% and not viable. scriptc and scriptgo are typed subsets and score 0% test262 by design. quench and oseo are broken.</li></ul>
 <p>Machine: 8 vCPU, 16 GB RAM (plus a temporary 8 GB swapfile that stayed essentially unused), x86_64 Debian 13, node v22.23.5. Run 2026-12-01 to 2026-12-02. Everything was re-run on this one box so the numbers are consistent with each other. Performance is the best of 3 runs (wall seconds / peak RSS), measured while the box was otherwise idle (before the test262 runs started). Outputs are checked against the Bun JIT output for each program.</p>
 <p>Prebuilt releases were used where they exist. Where a tool needs clang, a shim around zig cc (pip ziglang) was used for scriptc, scriptgo and perry (with a libunwind built from zig&#x27;s bundled sources for perry); oseo used its own zig 0.16; visaljs ran with its OpenSSL feature disabled (NOOPENSSL=1); quench was built from source with two small patches (see Caveats). The shims and patches are in the repo under harness/.</p>

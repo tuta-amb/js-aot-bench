@@ -81,12 +81,13 @@ ntests=sum(len(v) for v in T262.values())
 tools_perf=[t for t in ORDER if any(k.startswith(f'perf|{t}|') for k in perf)]
 h2('synopsis','Synopsis: which one to use')
 p("tl;dr: porffor for correctness and small binaries, bun-aot for speed, perry for TypeScript-native output. Numbers below are from this run; test262 is the same 9,867-test intersection for every row (Comparison C).")
-table(['tool','test262','features /68','fib','poly','app size','app build'],[
-['porffor','93.8%','63','1.84s','6.69s','2.15 MB','17.2s'],
-['bun-aot','91.4%','62','0.49s','0.15s','69.63 MB','0.3s'],
-['perry','88.0%','59','0.90s','3.33s','10.82 MB','5.6s'],
-['visaljs','81.7%','50','0.95s','8.29s','0.40 MB','2.8s'],
-['node 22 (JIT ref)','91.1%','53','2.08s','0.62s','n/a','n/a']])
+table(['tool','t262','feat','fib','poly','size'],[
+['porffor','93.8%','63','1.84s','6.69s','2.2MB'],
+['bun-aot','91.4%','62','0.49s','0.15s','70MB'],
+['perry','88.0%','59','0.90s','3.33s','11MB'],
+['visaljs','81.7%','50','0.95s','8.29s','0.4MB'],
+['node (JIT)','91.1%','53','2.08s','0.62s','n/a']])
+p("Columns: t262 = test262 pass rate; feat = feature snippets passed of 68; fib and poly = run time; size = app binary size.")
 li(["porffor (best correctness): 93.8% test262 vs node 91.1%, 63/68 feature snippets, 0.21 MB hello and 2.15 MB app, 2-3 MB RAM on most programs. Costs: slowest builds (17.2s for the app), fib 1.84s, poly 6.69s, and 2 of 4 library builds failed.",
 "bun-aot (fastest): fib 0.49s, poly 0.15s, asyncp 0.009s, 91.4% test262, 0.3s builds. Costs: 69 MB binaries, canary 1.4.6 only (stable 1.4.5 has no AOT), experimental.",
 "perry (TypeScript-native): 88.0% test262, 59/68 features, mandel 0.23s, 0.01 MB hello. Costs: 3 of 4 library builds failed, needed shims, the most compile errors.",
