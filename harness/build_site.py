@@ -140,7 +140,8 @@ for t in [x for x in ORDER if x in T262]:
 table(['tool','tests run','% of suite','PASS','compile fail','run fail','pass rate (95% CI)','mean s/test'],rows)
 p("Rates in this table are on each compiler's own test set, so they are not directly comparable across rows. Use the intersection tables below to compare.")
 GROUPS=[('A','All compilers with a full-size run, baseline included',['node','scriptc','scriptgo','porffor','perry','bun-aot','visaljs','js2wasm']),
-        ('B','Leading compilers (no baseline), larger intersection',['porffor','perry','bun-aot','visaljs','js2wasm'])]
+        ('B','Leading compilers (no baseline), larger intersection',['porffor','perry','bun-aot','visaljs','js2wasm']),
+        ('C','Leading compilers without js2wasm (js2wasm has the smallest coverage), baseline included',['node','porffor','perry','bun-aot','visaljs'])]
 SUM={}
 for gid,gname,gt in GROUPS:
     gt=[t for t in gt if t in T262]
@@ -195,6 +196,7 @@ h2('caveats-observed','Caveats observed')
 li(["Memory incident: an early attempt with 6 parallel test workers plus a quench build ran the box out of memory and forced a reboot; after that a temporary swapfile, a RAM watchdog and per-process memory caps were added. oseo fib binaries consumed 16 GB plus swap before the cap was added.",
 "Three hung porffor-spawned zig clang processes held 3 of 8 test workers for 2 to 4 hours before they were noticed; a reaper (harness/run/reaper.sh) now kills compiler children older than 10 minutes. This reduced porffor's effective throughput during that period.",
 "Loads above the core count during bun-aot and js2wasm test262 runs come from those tools using several threads per compile; the other compilers were single-threaded per compile.",
+"quench (JIT mode) fails every test262 test at run time (every test ends in a Rust panic, so 0 of 45,063; its feature snippets also crash; its 0% is a tool failure here, not a measurement of spec conformance. oseo (JS input) only reached 3,087 tests and is listed in the coverage table only. "
 "scriptc and scriptgo reject the untyped JavaScript of the test262 harness at compile time (scriptgo even with // @ts-nocheck: 'any type is not supported in native subset'), so their test262 pass rate is 0% by construction, not by a runner bug. They are typed-TypeScript-subset compilers.",
 "scriptgo, oseo and js2wasm show wrong output, crashes or timeouts on several programs (see the table); these may be real tool limits or consequences of the shims used.",
 "Peak RSS is sampled every 3 ms from /proc, so very short runs can show 0 MB (below the sampling resolution).",
